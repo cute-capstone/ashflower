@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d0c0b">
+<title>祈願殿｜灰燼生花</title>
+<meta name="description" content="淨心、擇神、點香、擲筊、求籤、解籤，最後讓籤詩化為灰燼——灰燼生花線上祈願。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@200;300;400;600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/pray.css">
+</head>
+<body data-page="pray" data-tone="dark" data-nometer>
+<main>
+  <section class="shrine" id="shrine" data-tone="dark">
+    <ol class="rite" id="rite" aria-label="祈願步驟">
+      <li>淨心</li><li>擇神</li><li>許願</li><li>點香</li><li>擲筊</li><li>求籤</li><li>解籤</li><li>化灰</li>
+    </ol>
+
+    <!-- 0 淨心 -->
+    <div class="scene on" data-s="0">
+      <div class="sc-copy">
+        <p class="sc-no">第一步・淨心</p>
+        <h1 class="sc-t">先讓心，<br><strong>靜下來。</strong></h1>
+        <p class="sc-p">進廟之前，人們會先整理衣著、靜一靜心。跟著光圈呼吸兩次，讓剛剛的匆忙慢慢沉下去。</p>
+        <div class="sc-btns"><button class="btn btn-fill" id="breathGo">開始呼吸</button><button class="btn" id="breathSkip">略過</button></div>
+      </div>
+      <div class="breath" id="breath" aria-live="polite">
+        <i class="br-ring"></i><i class="br-ring r2"></i><i class="br-core" id="brCore"></i>
+        <span class="br-txt" id="brTxt">準備</span><span class="br-n" id="brN">0 / 2</span>
+      </div>
+    </div>
+
+    <!-- 1 擇神 -->
+    <div class="scene" data-s="1">
+      <div class="sc-head">
+        <p class="sc-no">第二步・擇神</p>
+        <h2 class="sc-t sm">今天，想請哪一位神明<strong>聽你說話？</strong></h2>
+      </div>
+      <div class="gods" id="gods" role="radiogroup" aria-label="選擇神明"></div>
+      <div class="sc-foot"><span class="pick-hint">先點選一位神明</span><button class="btn btn-fill" id="godNext" disabled>就是祂了 →</button></div>
+    </div>
+
+    <!-- 2 許願 -->
+    <div class="scene" data-s="2">
+      <div class="wish-grid">
+        <div class="sc-copy">
+          <p class="sc-no">第三步・許願</p>
+          <h2 class="sc-t sm">在心裡，<br><strong>把願望說清楚。</strong></h2>
+          <p class="sc-p">傳統上，稟告神明時會先說出自己的名字與來意。這裡的文字只留在你的瀏覽器裡。</p>
+          <label class="fld"><span>怎麼稱呼你（選填）</span><input id="wName" maxlength="10" placeholder="例如：小灰"></label>
+          <div class="fld"><span>祈求的方向</span><div class="topics" id="topics"></div></div>
+          <label class="fld"><span>你的心願（選填，40 字內）</span><textarea id="wText" maxlength="40" rows="2" placeholder="寫下一句想對神明、也想對自己說的話"></textarea></label>
+          <div class="sc-btns"><button class="btn btn-fill" id="wishNext">寫好了，去點香 →</button></div>
+        </div>
+        <div class="paper" id="paper" aria-hidden="true">
+          <span class="pp-top">祈願文</span>
+          <div class="pp-body" id="ppBody"></div>
+          <span class="pp-seal" id="ppSeal">願</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 點香 -->
+    <div class="scene" data-s="3">
+      <div class="sc-copy">
+        <p class="sc-no">第四步・點香</p>
+        <h2 class="sc-t sm" id="incT">取三炷香，<br><strong>就著燭火點燃。</strong></h2>
+        <p class="sc-p" id="incP">長按下方按鈕，把香靠近燭火。三炷香都點著之後，再向神明三拜。</p>
+        <div class="sc-btns">
+          <button class="hold" id="lightBtn"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" class="hold-bg"/><circle cx="40" cy="40" r="37" class="hold-fg"/></svg><span>長按<br>點香</span></button>
+          <button class="btn" id="bowBtn" hidden>拜 <b id="bowN">0</b> / 3</button>
+        </div>
+      </div>
+      <div class="altar3" id="altar3">
+        <img class="a3-deity" id="a3Deity" src="assets/deity-mazu.png" alt="">
+        <div class="hand" id="hand"><i class="ic"><b></b></i><i class="ic"><b></b></i><i class="ic"><b></b></i></div>
+        <div class="candle"><i class="flame"></i><i class="wax"></i></div>
+        <svg class="burner3" viewBox="0 0 260 90" aria-hidden="true"><path d="M8 18h244M20 18c8 40 40 60 110 60s102-20 110-60M88 78l-10 10M172 78l10 10" fill="none" stroke="currentColor" stroke-width=".9"/></svg>
+      </div>
+    </div>
+
+    <!-- 4 擲筊 -->
+    <div class="scene" data-s="4">
+      <div class="sc-copy">
+        <p class="sc-no">第五步・擲筊</p>
+        <h2 class="sc-t sm">求籤之前，<br><strong>先問神明可不可以。</strong></h2>
+        <p class="sc-p ask" id="askLine"></p>
+        <dl class="jiao-key"><div><dt>聖筊</dt><dd>一平一凸，神明應允</dd></div><div><dt>笑筊</dt><dd>兩平，神明笑而不答</dd></div><div><dt>陰筊</dt><dd>兩凸，神明不同意</dd></div></dl>
+        <div class="sc-btns"><button class="btn btn-fill" id="tossBtn">擲筊</button><button class="btn" id="tossNext" hidden>得到聖筊，去求籤 →</button></div>
+      </div>
+      <div class="floor" id="floor">
+        <div class="jiao" id="j1"><svg viewBox="0 0 120 60"><path class="flat" d="M6 30 Q60 -8 114 30 Q60 18 6 30Z"/><path class="round" d="M6 30 Q60 70 114 30 Q60 18 6 30Z"/></svg></div>
+        <div class="jiao" id="j2"><svg viewBox="0 0 120 60"><path class="flat" d="M6 30 Q60 -8 114 30 Q60 18 6 30Z"/><path class="round" d="M6 30 Q60 70 114 30 Q60 18 6 30Z"/></svg></div>
+        <p class="jiao-res" id="jiaoRes" aria-live="polite"></p>
+        <p class="jiao-cnt" id="jiaoCnt"></p>
+      </div>
+    </div>
+
+    <!-- 5 求籤 -->
+    <div class="scene" data-s="5">
+      <div class="sc-copy">
+        <p class="sc-no">第六步・求籤</p>
+        <h2 class="sc-t sm">搖動籤筒，<br><strong>直到一支籤落下。</strong></h2>
+        <p class="sc-p">按住籤筒左右拖曳搖晃（手機也可以直接搖手機），心裡默念你的願望。</p>
+        <div class="shake-meter"><i id="shakeBar"></i></div>
+        <div class="sc-btns"><button class="btn" id="shakeBtn">不方便拖曳？點這裡搖</button><button class="btn btn-fill" id="takeBtn" hidden>取籤，看籤詩 →</button></div>
+      </div>
+      <div class="tube-stage" id="tubeStage" data-cur="搖">
+        <div class="tube" id="tube">
+          <svg class="tube-back" viewBox="0 0 160 260" aria-hidden="true"><defs><radialGradient id="tbIn" cx=".5" cy=".9" r=".8"><stop offset="0" stop-color="#0d0806"/><stop offset="1" stop-color="#3a2219"/></radialGradient></defs><ellipse cx="80" cy="20" rx="70" ry="10" fill="url(#tbIn)" stroke="#c9a865" stroke-width=".9"/></svg>
+          <div class="sticks" id="sticks"></div>
+          <svg class="tube-body" viewBox="0 0 160 260" aria-hidden="true"><defs><linearGradient id="tb" x1="0" x2="1"><stop offset="0" stop-color="#3e2218"/><stop offset=".3" stop-color="#7c3f2a"/><stop offset=".5" stop-color="#9a5539"/><stop offset="1" stop-color="#2e1912"/></linearGradient></defs><path d="M10 20 A70 10 0 0 0 150 20 L140 250 Q80 262 20 250 Z" fill="url(#tb)"/><path d="M10 20 A70 10 0 0 0 150 20" fill="none" stroke="#e2c27e" stroke-width="1.6"/><path d="M12.5 34 Q80 46 147.5 34" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="3"/><path d="M18 72 Q80 84 142 72M21.5 200 Q80 212 138.5 200" fill="none" stroke="#c9a865" stroke-width=".9"/><text x="80" y="148" text-anchor="middle" fill="#e9cf98" font-size="26" font-family="Noto Serif TC,serif" letter-spacing="6">籤</text></svg>
+        </div>
+        <div class="fallen" id="fallen"><span id="fallenNo">第 一 籤</span></div>
+      </div>
+    </div>
+
+    <!-- 6 解籤 -->
+    <div class="scene" data-s="6">
+      <div class="slip-wrap">
+        <article class="slip" id="slip">
+          <header class="sl-head"><span class="sl-brand">灰燼生花　祈願籤</span><b id="slNo">第 一 籤</b><i class="sl-seal" aria-hidden="true">籤</i></header>
+          <div class="sl-body">
+            <div class="sl-poem" id="slPoem"></div>
+            <div class="sl-side">
+              <h3 id="slTitle">海上明燈</h3>
+              <p class="sl-deity" id="slDeity"></p>
+              <p class="sl-exp" id="slExp"></p>
+              <p class="sl-wish" id="slWish"></p>
+              <div class="sl-fl"><img id="slFl" src="assets/flower-mazu.png" alt=""><div><small>神明代表花</small><b id="slFlName"></b><em id="slFlMean"></em></div></div>
+            </div>
+          </div>
+        </article>
+        <div class="slip-act">
+          <p class="sc-no">第七步・解籤</p>
+          <p class="sc-p">籤詩不是預言，而是一句陪你走一段路的話。讀完之後，可以把它存下來，也可以讓它化為灰燼——就像香一樣，完成使命，再成為下一朵花的養分。</p>
+          <div class="sc-btns col"><button class="btn btn-fill" id="toBurn">讓籤詩化灰 →</button><button class="btn" id="saveSlip">下載・分享籤詩</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 化灰 -->
+    <div class="scene" data-s="7">
+      <div class="burn-wrap">
+        <div class="burn-stage"><canvas id="burnCv" aria-label="籤詩燃燒成灰的動畫"></canvas><div class="bowl" id="bowl"><i id="bowlAsh"></i><svg viewBox="0 0 260 70" aria-hidden="true"><path d="M8 10h244M18 10c10 34 46 52 112 52s102-18 112-52" fill="none" stroke="currentColor" stroke-width=".9"/></svg></div></div>
+        <div class="burn-copy">
+          <p class="sc-no">第八步・化灰</p>
+          <h2 class="sc-t sm" id="burnT">長按，<br><strong>讓籤詩化為灰燼。</strong></h2>
+          <p class="sc-p" id="burnP">火會從紙的邊緣慢慢吃進來。</p>
+          <div class="sc-btns col" id="burnBtns">
+            <button class="hold" id="burnBtn"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" class="hold-bg"/><circle cx="40" cy="40" r="37" class="hold-fg"/></svg><span>長按<br>化灰</span></button>
+          </div>
+          <div class="sc-btns col" id="afterBtns" hidden>
+            <button class="btn btn-fill" id="hangBtn">把心願掛上祈願牆</button>
+            <a class="btn" href="cycle.html">把這些灰帶去循環工坊 →</a>
+            <button class="btn" id="againBtn">再祈一次</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 祈願牆 -->
+  <section class="wall light" id="wall" data-tone="light">
+    <div class="wrap">
+      <header class="wall-head">
+        <div><p class="eyebrow"><span>祈願牆</span><em>Wall of Wishes</em></p>
+        <h2 class="h2 reveal">每一張卡，<br>都是一份被好好收下的心願。</h2></div>
+        <p class="muted reveal">你掛上的心願只會存在這台裝置的瀏覽器中，不會上傳。停在卡片上，讓它隨風輕晃。</p>
+      </header>
+      <div class="filters" id="wallFilter"><button class="on" data-f="all">全部</button></div>
+      <div class="cards-wall" id="cardsWall"></div>
+    </div>
+  </section>
+
+  <a class="next" href="cycle.html" data-cur="下一章"><small>NEXT CHAPTER ・ 肆</small><strong>循環工坊</strong><em>From Ash to Bloom</em></a>
+</main>
+<script src="js/common.js"></script>
+<script src="js/slip-card.js"></script>
+<script src="js/pray.js"></script>
+</body>
+</html>

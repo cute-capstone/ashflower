@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121110">
+<title>淨化塊｜灰燼生花</title>
+<meta name="description" content="以祭祀香灰壓製的淨化塊，四款神明禮盒的封面與展開、開盒結構與驅蟲粉設計。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@200;300;400;600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/block.css">
+</head>
+<body data-page="block" data-tone="dark">
+<main>
+  <section class="chap" data-tone="dark">
+    <span class="chap-num" aria-hidden="true">伍</span>
+    <div class="chap-body">
+      <p class="eyebrow"><b>伍</b><span>淨化塊</span><em>The Purifying Block</em></p>
+      <h1 class="display" data-split>七公分的灰，<br><strong>安靜地陪你生活。</strong></h1>
+      <p class="chap-sub reveal">一塊用香灰壓製的方塊，放在衣櫃、鞋櫃、書桌或車裡，吸附氣味、調節濕氣。它被裝進一只會講神明故事的禮盒；用完之後，敲碎它，盒子就成了花盆。</p>
+      <div class="chap-meta reveal"><span>尺寸<b>7 × 7 cm</b></span><span>禮盒<b>四款神明</b></span><span>互動<b>轉・切換・拆・翻</b></span></div>
+    </div>
+    <div class="scroll-hint"><span>往下，轉轉看</span><i></i></div>
+  </section>
+
+  <!-- 3D 方塊 -->
+  <section class="cube-sec" data-tone="dark">
+    <div class="wrap cube-grid">
+      <div class="cube-stage" id="cubeStage" data-cur="轉">
+        <div class="cube" id="cube">
+          <i class="f f1"><img id="cubeFl" src="assets/flower-mazu.png" alt=""></i><i class="f f2"><img src="assets/flower-mazu.png" alt=""></i><i class="f f3"><img src="assets/flower-mazu.png" alt=""></i><i class="f f4"><img src="assets/flower-mazu.png" alt=""></i><i class="f f5"><img src="assets/flower-mazu.png" alt=""></i><i class="f f6"></i>
+        </div>
+        <div class="dim dim-w"><span>7 cm</span></div><div class="dim dim-h"><span>7 cm</span></div>
+        <div class="cube-shadow"></div>
+      </div>
+      <div class="cube-copy">
+        <p class="eyebrow"><span>產品</span><em>Object</em></p>
+        <h2 class="h2 reveal">粗糙、溫潤，<br>帶著一朵花的痕跡。</h2>
+        <p class="how">拖曳方塊轉動它，換一朵花看看</p>
+        <div class="cube-fl" id="cubeFlPick" role="radiogroup" aria-label="表面押花"></div>
+        <dl class="spec">
+          <div><dt>材料</dt><dd>祭祀香灰（經篩選）＋天然黏合劑</dd></div>
+          <div><dt>尺寸</dt><dd>7 × 7 cm 方塊，表面點綴乾燥花草</dd></div>
+          <div><dt>用途</dt><dd>吸附異味、調節濕氣</dd></div>
+          <div><dt>放置</dt><dd>衣櫃・鞋櫃・書桌・車內</dd></div>
+          <div><dt>用後</dt><dd>敲碎混入土中，作為植物養分</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 四款禮盒 -->
+  <section class="eds" id="eds" data-tone="dark">
+    <div class="wrap">
+      <header class="eds-head">
+        <div><p class="eyebrow"><span>四款神明禮盒</span><em>Four Editions</em></p>
+        <h2 class="h2 reveal">封面是一位神明，<br>打開是祂的一座廟。</h2></div>
+        <div class="eds-tabs" id="edTabs" role="tablist" aria-label="選擇禮盒"></div>
+      </header>
+      <div class="ed-show" id="edShow">
+        <div class="ed-view" id="edView" data-mode="all">
+          <div class="ed-img" id="edImg" role="img" aria-label=""></div>
+          <div class="lens" id="lens" aria-hidden="true"></div>
+          <div class="ed-modes" role="group" aria-label="檢視">
+            <button data-m="all" aria-pressed="true">全覽</button><button data-m="cover" aria-pressed="false">封面</button><button data-m="open" aria-pressed="false">展開</button>
+          </div>
+          <p class="ed-tip">游標停在圖上可放大細節</p>
+        </div>
+        <div class="ed-info" id="edInfo" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 拆盒 -->
+  <section class="unbox" id="unbox" data-tone="dark">
+    <div class="ub-sticky">
+      <div class="ub-copy">
+        <p class="eyebrow"><span>開盒</span><em>Unboxing</em></p>
+        <h2 class="h2">一層一層，<br><strong>打開一個循環。</strong></h2>
+        <ol class="ub-list" id="ubList">
+          <li><b>盒蓋</b><span>黑色紙材＋神明、廟宇與代表花線稿，燙金標準字「灰燼生花」。</span></li>
+          <li><b>立體紙景</b><span>翻開盒蓋，神明、廟宇、祥雲與花以前、中、後景立起來，紙景可留作展示。</span></li>
+          <li><b>線香座</b><span>紙景中央的金屬線香座，點一炷香，灰落下的地方，就是下一次循環的起點。</span></li>
+          <li><b>抽屜</b><span>拉開抽屜：以紙帶束起的淨化塊，與印著代表花的花種紙包。</span></li>
+          <li><b>盒身成為花盆</b><span>淨化塊用完敲碎，與土、種子一起放回盒中，種下新的花。</span></li>
+        </ol>
+      </div>
+      <div class="ub-stage" aria-hidden="true">
+        <div class="iso" id="iso">
+          <div class="slab s-lid"><i>盒蓋</i></div>
+          <div class="slab s-pop"><i>立體紙景</i><span class="pop p1"></span><span class="pop p2"></span><span class="pop p3"></span></div>
+          <div class="slab s-hold"><i>線香座</i><span class="holder"></span></div>
+          <div class="slab s-drawer"><i>抽屜</i><span class="blk"></span><span class="seedp"></span></div>
+          <div class="slab s-base"><i>盒身・花盆</i></div>
+        </div>
+        <div class="ub-tags" id="ubTags"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 驅蟲粉 -->
+  <section class="tali light" data-tone="light">
+    <div class="wrap">
+      <header class="tl-head">
+        <div><p class="eyebrow"><span>香灰驅蟲粉</span><em>Talisman Sachets</em></p>
+        <h2 class="h2 reveal">細到壓不成塊的灰，<br>做成一張守護的符。</h2></div>
+        <p class="muted reveal">香灰富含鉀、磷、鈣等礦物質，園藝中常作為天然驅蟲材料。包裝以臺灣傳統符咒為發想——點一下，翻到背面看看每一張的寓意。</p>
+      </header>
+      <div class="tl-row" id="tlRow"></div>
+    </div>
+  </section>
+
+  <!-- 使用 -->
+  <section class="use" data-tone="dark">
+    <div class="wrap">
+      <p class="eyebrow"><span>怎麼使用</span><em>How to Use</em></p>
+      <div class="use-row">
+        <div class="reveal"><b>01</b><h3>拆開</h3><p>拉開抽屜，取出以紙帶束起的淨化塊。</p></div>
+        <div class="reveal"><b>02</b><h3>放置</h3><p>放進衣櫃、鞋櫃、書桌或車內的角落。</p></div>
+        <div class="reveal"><b>03</b><h3>敲碎</h3><p>使用完畢，把它敲碎，混進盆土裡。</p></div>
+        <div class="reveal"><b>04</b><h3>種花</h3><p>撒下花種紙包裡的種子，讓灰燼生花。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 圖庫 -->
+  <section class="gal" data-tone="dark">
+    <div class="wrap">
+      <p class="eyebrow"><span>設計圖庫</span><em>Gallery</em></p>
+      <div class="gal-grid" id="galGrid"></div>
+    </div>
+  </section>
+  <dialog class="lb" id="lb"><button class="lb-x" id="lbX" aria-label="關閉">×</button><img id="lbImg" alt=""><p id="lbCap"></p><button class="lb-p" id="lbP" aria-label="上一張">←</button><button class="lb-n" id="lbN" aria-label="下一張">→</button></dialog>
+
+  <a class="next" href="about.html" data-cur="下一章"><small>NEXT CHAPTER ・ 陸</small><strong>關於專題</strong><em>About the Project</em></a>
+</main>
+<script src="js/common.js"></script>
+<script src="js/block.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+/* 神明誌 */
+.chap{background:radial-gradient(ellipse at 30% 40%,#24211e,var(--ink) 65%)}
+.chap-meta a{display:block;font-family:var(--serif);font-weight:600;font-size:16px;color:var(--paper);letter-spacing:.2em;margin-top:4px;transition:color .3s}
+.chap-meta a:hover{color:var(--c)}
+
+/* 側邊索引 */
+.dside{position:fixed;left:clamp(10px,1.6vw,26px);top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:18px;opacity:0;pointer-events:none;transition:opacity .6s}
+.dside.show{opacity:1;pointer-events:auto}
+.dside a{writing-mode:vertical-rl;font-family:var(--serif);font-size:12px;letter-spacing:.4em;color:var(--ash);position:relative;padding-left:10px;transition:color .4s}
+.dside a::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:currentColor;opacity:.3;transition:.4s}
+.dside a.on{color:var(--c)}.dside a.on::before{opacity:1;width:2px}
+
+/* 每位神明 */
+.deity{--c:var(--mazu);padding:clamp(110px,12vw,170px) 0 0;background:radial-gradient(ellipse at 60% 30%,color-mix(in srgb,var(--c) 7%,#1a1917),var(--ink) 70%)}
+.dg{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(320px,.8fr);gap:clamp(24px,4vw,64px);align-items:start;width:min(1320px,100% - var(--gut)*2);margin:0 auto}
+.dg-name{display:flex;gap:18px;position:sticky;top:110px}
+.dg-name h2{writing-mode:vertical-rl;margin:0;font-family:var(--serif);font-weight:900;font-size:clamp(58px,7vw,110px);line-height:1;letter-spacing:.14em;color:var(--paper)}
+.dg-name .v-en{writing-mode:vertical-rl;font-family:var(--latin);font-style:italic;font-size:18px;color:var(--c);letter-spacing:.1em}
+.dg-name .v-no{writing-mode:vertical-rl;font-family:var(--serif);font-size:12px;letter-spacing:.5em;color:var(--ash)}
+
+/* 拂灰見神 */
+.wipe{position:relative;max-width:520px;width:100%;margin:0 auto;aspect-ratio:.47;touch-action:pan-y}
+.wipe.drag{touch-action:none}
+.wipe img.w-deity{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 24px color-mix(in srgb,var(--c) 25%,transparent))}
+.wipe canvas{position:absolute;inset:-6%;width:112%;height:112%;transition:opacity 1.6s var(--ease),filter 1.6s;cursor:none}
+.wipe.done canvas{opacity:0;filter:blur(20px);pointer-events:none}
+.w-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;z-index:3;transition:opacity .6s}
+.w-hint b{display:block;font-family:var(--serif);font-weight:200;font-size:clamp(46px,6vw,80px);letter-spacing:.2em;color:rgba(236,232,225,.55)}
+.w-hint span{font-size:11px;letter-spacing:.34em;color:var(--mist)}
+.wipe.started .w-hint{opacity:0}
+.w-bar{position:absolute;left:0;right:0;bottom:-34px;display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.24em;color:var(--ash)}
+.w-bar i{flex:1;height:1px;background:var(--line-d);position:relative}
+.w-bar i::after{content:"";position:absolute;left:0;top:-.5px;height:2px;width:var(--w,0%);background:var(--c);transition:width .3s}
+.w-bar button{font-size:11px;letter-spacing:.2em;color:var(--mist);border-bottom:1px solid var(--line-d)}
+.hs{position:absolute;left:var(--x);top:var(--y);width:34px;height:34px;margin:-17px;z-index:4;display:grid;place-items:center;opacity:0;transform:scale(.4);transition:opacity .6s,transform .6s var(--ease);pointer-events:none}
+.wipe.done .hs{opacity:1;transform:none;pointer-events:auto}
+.hs i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 25%,transparent)}
+.hs::before{content:"";position:absolute;inset:3px;border:1px solid var(--c);border-radius:50%;animation:pulse 2.4s infinite}
+.hs.on i{background:var(--paper)}
+@keyframes pulse{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.wipe.done .hs:nth-of-type(2){transition-delay:.15s}.wipe.done .hs:nth-of-type(3){transition-delay:.3s}.wipe.done .hs:nth-of-type(4){transition-delay:.45s}.wipe.done .hs:nth-of-type(5){transition-delay:.6s}
+
+/* 右欄 */
+.dg-info{position:sticky;top:110px;padding-bottom:40px}
+.di-short{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.di-short span{font-size:11.5px;letter-spacing:.24em;padding:5px 12px;border:1px solid color-mix(in srgb,var(--c) 50%,transparent);color:var(--c)}
+.di-legend{font-family:var(--serif);font-weight:300;font-size:15.5px;line-height:2.15;color:var(--paper);margin:0 0 26px}
+.sym{min-height:150px;border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d);padding:20px 0;margin-bottom:26px}
+.sym small{display:block;font-size:10.5px;letter-spacing:.36em;color:var(--ash);margin-bottom:8px}
+.sym h3{font-family:var(--serif);font-weight:900;font-size:26px;letter-spacing:.2em;margin:0 0 8px;color:var(--c)}
+.sym p{margin:0;font-size:13.5px;line-height:2;color:var(--mist)}
+.sym.wait h3{color:var(--ash);font-weight:300;font-size:18px}
+.sym-list{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-family:var(--serif);font-size:12.5px;letter-spacing:.2em}
+.sym-list button{color:var(--ash);border-bottom:1px solid transparent;transition:.3s}
+.sym-list button.on,.sym-list button:hover{color:var(--paper);border-color:var(--c)}
+.di-rows{margin:0}
+.di-rows div{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:10px 0;border-bottom:1px solid var(--line-d);font-size:13px}
+.di-rows dt{font-size:11px;letter-spacing:.3em;color:var(--ash);padding-top:2px}
+.di-rows dd{margin:0}
+.ani{animation:rise .8s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(6px)}}
+
+/* 花語 */
+.bloom{position:relative;margin-top:clamp(80px,10vw,140px);height:220vh}
+.bl-sticky{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:clamp(24px,5vw,80px);width:min(1240px,100% - var(--gut)*2);margin:0 auto;overflow:hidden}
+.bl-fig{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.bl-fig::before{content:"";position:absolute;inset:6%;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-radius:50%;transform:scale(var(--k,0));transition:transform .2s linear}
+.bl-fig img{width:86%;clip-path:circle(calc(var(--k,0)*75%) at 50% 50%);transform:rotate(calc((1 - var(--k,0))*-25deg)) scale(calc(.75 + var(--k,0)*.25));filter:drop-shadow(0 0 30px color-mix(in srgb,var(--c) 30%,transparent))}
+.bl-seed{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 20px var(--c);opacity:calc(1 - var(--k,0)*3)}
+.bl-copy small{font-size:11px;letter-spacing:.4em;color:var(--ash)}
+.bl-copy h3{font-family:var(--serif);font-weight:900;font-size:clamp(50px,6.4vw,96px);line-height:1.15;letter-spacing:.14em;margin:12px 0 0;color:var(--paper)}
+.bl-copy .en{font-family:var(--latin);font-style:italic;font-size:22px;color:var(--c);margin:4px 0 24px}
+.bl-copy .mean{font-family:var(--serif);font-size:19px;letter-spacing:.3em;padding:14px 0;border-block:1px solid var(--line-d);margin:0 0 22px}
+.bl-copy p{color:var(--mist);font-size:14px;line-height:2.15;max-width:440px}
+.bl-copy .why{font-family:var(--serif);font-weight:300;font-size:17px;color:var(--paper);line-height:2.1}
+
+/* 參拜小知識 */
+.visit{width:min(1240px,100% - var(--gut)*2);margin:0 auto;padding:clamp(60px,8vw,110px) 0 clamp(100px,12vw,160px);display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-d)}
+.visit>div{padding:26px 26px 0 0}
+.visit>div+div{padding-left:26px;border-left:1px solid var(--line-d)}
+.visit small{font-size:10.5px;letter-spacing:.36em;color:var(--c)}
+.visit h4{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:.16em;margin:10px 0 10px}
+.visit p{margin:0;font-size:13.5px;line-height:2.05;color:var(--mist)}
+.visit a{display:inline-block;margin-top:14px;font-size:12px;letter-spacing:.2em;color:var(--c);border-bottom:1px solid currentColor}
+
+/* 對照表 */
+.matrix{padding:clamp(100px,13vw,170px) 0}
+.mx-scroll{overflow-x:auto;margin-top:20px}
+.mx{width:100%;min-width:760px;border-collapse:collapse;font-size:13.5px}
+.mx th,.mx td{padding:16px 14px;border-bottom:1px solid var(--line-l);text-align:left;vertical-align:top;transition:background .4s,color .4s}
+.mx thead th{font-family:var(--serif);font-weight:900;font-size:22px;letter-spacing:.16em;border-bottom:2px solid var(--ink)}
+.mx thead th small{display:block;font-family:var(--latin);font-weight:400;font-style:italic;font-size:14px;letter-spacing:.04em;color:#8b867e}
+.mx tbody th{font-weight:400;font-size:11.5px;letter-spacing:.3em;color:#6c6760;width:110px}
+.mx td i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:8px}
+.mx td img{height:64px}
+.mx .col-on{background:color-mix(in srgb,var(--c) 14%,transparent)}
+
+/* 神明像：整尊剛好落在一個視窗內（扣掉頁首與下方進度列） */
+.deity{padding-top:clamp(84px,9vh,120px)}
+.dg-name,.dg-info{top:90px}
+.wipe{width:min(520px,100%,calc((100svh - 150px) * .47));min-width:220px}
+.dg>div:nth-child(2){position:sticky;top:90px}
+
+@media (max-width:1080px){
+  .dg{grid-template-columns:auto 1fr}
+  .dg-info{grid-column:1/-1;position:static}
+}
+@media (max-width:900px){
+  .dside{display:none}
+  .dg{grid-template-columns:1fr}
+  .dg-name{position:static;flex-direction:row-reverse;justify-content:flex-end}
+  .dg-name h2{writing-mode:horizontal-tb;font-size:52px}
+  .dg-name .v-en,.dg-name .v-no{writing-mode:horizontal-tb;align-self:end}
+  .dg-name .v-no{display:none}
+  .wipe{max-width:330px;width:min(330px,100%,calc((100svh - 130px) * .47))}
+  .bloom{height:auto}
+  .bl-sticky{position:static;height:auto;grid-template-columns:1fr;padding:40px 0}
+  .bl-fig{--k:1!important;max-width:340px;margin:auto}
+  .visit{grid-template-columns:1fr}
+  .visit>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line-d);margin-top:20px}
+}
+@media (max-width:900px){
+  .dg-name{flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:30px}
+  .wipe{margin-top:20px}
+}
+.wipe.done .w-hint{opacity:0}

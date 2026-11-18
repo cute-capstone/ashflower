@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121110">
+<title>緣起｜灰燼生花</title>
+<meta name="description" content="一炷香的一生，與一年的灰：灰燼生花專題的問題意識與研究背景。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@200;300;400;600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/story.css">
+</head>
+<body data-page="story" data-tone="dark">
+<main>
+  <section class="chap" data-tone="dark">
+    <span class="chap-num" aria-hidden="true">壹</span>
+    <div class="chap-body">
+      <p class="eyebrow"><b>壹</b><span>緣起</span><em>Prologue</em></p>
+      <h1 class="display" data-split>一炷香的一生，<br><strong>與一年的灰。</strong></h1>
+      <p class="chap-sub reveal">在臺灣，燒香是日常的一部分。我們想知道：香燃盡之後，那一小撮灰去了哪裡？這一章，從一炷香開始讀起。</p>
+      <div class="chap-meta reveal"><span>閱讀<b>約 6 分鐘</b></span><span>互動<b>捲動・倒灰・翻卡</b></span><span>關鍵字<b>香灰・信仰・永續</b></span></div>
+    </div>
+    <div class="scroll-hint"><span>捲動，讓香燃起</span><i></i></div>
+  </section>
+
+  <!-- 一炷香的一生（捲動燃燒） -->
+  <section class="life" id="life" data-tone="dark">
+    <div class="life-sticky">
+      <div class="life-steps" id="lifeSteps">
+        <article class="ls"><span class="ls-t">00:00</span><h2>點燃</h2><p>火點上香頭，<br>心願有了溫度。</p></article>
+        <article class="ls"><span class="ls-t">00:03</span><h2>煙起</h2><p>煙往上走。人們相信，<br>它會把話帶給神明。</p></article>
+        <article class="ls"><span class="ls-t">00:10</span><h2>寄託</h2><p>求平安、求學業、<br>求良緣、求順遂。</p></article>
+        <article class="ls"><span class="ls-t">數十分鐘後</span><h2>燃盡</h2><p>香腳還插在爐裡，<br>香已經走完一生。</p></article>
+        <article class="ls"><span class="ls-t">之後</span><h2>落灰</h2><p>留下一小撮灰，<br>靜靜落進香爐。</p></article>
+        <article class="ls ls-end"><span class="ls-t">然後</span><h2>被倒掉。</h2><p>清理、掩埋，<br>當成一般廢棄物。</p></article>
+      </div>
+      <div class="life-stage" aria-hidden="true">
+        <div class="stick" id="stick">
+          <i class="st-smoke" id="stTip"></i>
+          <i class="st-ash" id="stAsh"></i>
+          <i class="st-body" id="stBody"></i>
+          <i class="st-foot"></i>
+        </div>
+        <div class="censer">
+          <div class="censer-ash" id="censerAsh"></div>
+          <svg viewBox="0 0 320 120"><path d="M10 20h300M24 20c10 56 52 82 136 82s126-26 136-82M100 100l-12 16M220 100l12 16" fill="none" stroke="currentColor" stroke-width=".9"/><path d="M60 46c30 8 60 11 100 11s70-3 100-11" fill="none" stroke="currentColor" stroke-width=".5" stroke-dasharray="1 4"/><path d="M140 64h40M150 70h20" stroke="currentColor" stroke-width=".6"/></svg>
+        </div>
+        <div class="wishes" id="wishes"><span>平安</span><span>學業</span><span>良緣</span><span>順遂</span></div>
+      </div>
+      <div class="life-clock"><span>燃燒</span><b id="lifePct">0</b><small>%</small></div>
+    </div>
+  </section>
+
+  <!-- 一年的灰 -->
+  <section class="year" data-tone="dark">
+    <div class="wrap year-grid">
+      <div class="year-copy">
+        <p class="eyebrow"><span>一年的灰</span><em>A Year of Ash</em></p>
+        <h2 class="h2 reveal">一炷香只留下一點灰，<br>全臺灣加起來呢？</h2>
+        <p class="muted reveal">依環境部與相關研究資料，全臺每年線香使用量約 2,000 至 21,000 公噸，燃燒後約產生 200 至 300 公噸香灰；再加上金紙，整體祭祀灰渣高達數萬公噸。</p>
+        <p class="how">拖曳時間軸，把灰倒進去</p>
+        <div class="yr-ctl">
+          <input type="range" id="yrRange" min="0" max="12" step="1" value="0" aria-label="累積月數">
+          <div class="yr-ticks"><span>0</span><span>3 個月</span><span>6 個月</span><span>9 個月</span><span>一年</span></div>
+        </div>
+        <div class="yr-read"><div><small>累積時間</small><b id="yrMonths">0</b><em>個月</em></div><div><small>約略香灰量（以每年 250 公噸估）</small><b id="yrTons">0</b><em>公噸</em></div></div>
+      </div>
+      <div class="year-stage"><canvas id="yrCv" aria-label="香灰堆積示意動畫"></canvas><span class="yr-cap">每一粒，代表一份被燃盡的心願</span></div>
+    </div>
+  </section>
+
+  <!-- 信仰的日常 -->
+  <section class="faith light" data-tone="light">
+    <div class="wrap faith-grid">
+      <div class="donut-wrap reveal">
+        <svg class="donut" id="donut" viewBox="0 0 300 300" role="img" aria-label="臺灣民眾單一信仰選擇比例環圈圖"></svg>
+        <div class="donut-c"><b id="dnVal">80<small>%</small></b><span id="dnLab">具有多重信仰</span></div>
+      </div>
+      <div>
+        <p class="eyebrow"><span>信仰的日常</span><em>Faith in Daily Life</em></p>
+        <h2 class="h2 reveal">祭祀不是一種宗教活動，<br>而是一種生活習慣。</h2>
+        <p class="muted reveal">中央研究院社會學研究所（2021）調查指出，若只選單一信仰：傳統民俗宗教 27.9%、佛教 19.8%、道教 18.7%；而約八成的臺灣民眾同時融合多種信仰。停在環圈上看看每一塊。</p>
+        <ul class="dn-legend" id="dnLegend"></ul>
+        <p class="src">資料：中央研究院社會學研究所（2021）、2023 國際宗教自由報告－臺灣部分</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 年輕世代 -->
+  <section class="young light" data-tone="light">
+    <div class="wrap">
+      <header class="yg-head">
+        <p class="eyebrow"><span>年輕世代走進廟宇</span><em>A New Generation</em></p>
+        <h2 class="h2 reveal">他們不只是去拜拜，<br>而是去尋找一點安定。</h2>
+        <p class="how">翻開卡片，看看他們為什麼來</p>
+      </header>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <!-- 灰的去向 -->
+  <section class="fate" data-tone="dark">
+    <div class="wrap">
+      <p class="eyebrow"><span>灰的去向</span><em>Where Ash Goes</em></p>
+      <h2 class="h2 reveal">現在，香灰大多走向這三條路。</h2>
+      <div class="fate-map" id="fateMap">
+        <svg class="fate-lines" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M120 210 C 320 210 320 70 520 70" /><path d="M120 210 H 520" /><path d="M120 210 C 320 210 320 350 520 350" />
+          <path d="M700 70 C 800 70 800 210 880 210" class="ln2"/><path d="M700 210 H 880" class="ln2"/><path d="M700 350 C 800 350 800 210 880 210" class="ln2"/>
+        </svg>
+        <div class="fm-node fm-src"><b>香爐</b><span>祭祀後的香灰</span></div>
+        <div class="fm-node fm-a"><b>清理</b><span>集中倒除</span></div>
+        <div class="fm-node fm-b"><b>掩埋</b><span>當作一般廢棄物</span></div>
+        <div class="fm-node fm-c"><b>棄置</b><span>隨意傾倒</span></div>
+        <div class="fm-node fm-end"><b>影響</b><span>鹼性與重金屬成分<br>可能污染水體、抑制植物生長</span></div>
+      </div>
+      <div class="fate-facts">
+        <div class="reveal"><b data-count="2886" data-sep>0</b><small>萬公升</small><p>全臺每日產生的香灰若未妥善處理，估計可能影響的水源量</p></div>
+        <div class="reveal"><b>減香・減金</b><p>環境部近年推動環保祭祀：減香、減金、集中焚燒</p></div>
+        <div class="reveal"><b>缺乏循環</b><p>多數香灰仍以掩埋或一般廢棄物處理，沒有完善的資源循環機制</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 提問 -->
+  <section class="ask" data-tone="dark">
+    <div class="wrap">
+      <p class="how">把游標移到字上</p>
+      <h2 class="ask-q" data-scatter>灰，可不可以<br>不是<strong>終點</strong>？</h2>
+      <ol class="aims">
+        <li class="reveal"><b>01</b><div><h3>延長生命週期</h3><p>運用循環設計，把祭祀後的香灰重新再製。</p></div></li>
+        <li class="reveal"><b>02</b><div><h3>開發再利用產品</h3><p>設計具除味、調濕功能的淨化塊與天然驅蟲粉，驗證可行性。</p></div></li>
+        <li class="reveal"><b>03</b><div><h3>建立完整循環</h3><p>從回收、再製、使用到回歸自然，實踐永續循環。</p></div></li>
+        <li class="reveal"><b>04</b><div><h3>連結信仰文化</h3><p>結合神明意象與包裝設計，讓更多人認識香灰再利用。</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <a class="next" href="deities.html" data-cur="下一章"><small>NEXT CHAPTER ・ 貳</small><strong>神明誌</strong><em>Four Deities, Four Flowers</em></a>
+</main>
+<script src="js/common.js"></script>
+<script src="js/story.js"></script>
+</body>
+</html>

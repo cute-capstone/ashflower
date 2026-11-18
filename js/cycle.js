@@ -1,0 +1,280 @@
+/* 肆・循環工坊 */
+(() => {
+const { $, $$, RM, clamp, DEITIES, spawn, burst } = window.ASH;
+
+/* ---------- 環圖 ---------- */
+const LOOP = [
+  ["焚香", "Burn", "信仰儀式是起點。香點燃，心願隨煙升起；燃盡之後，留下細灰。"],
+  ["收灰", "Collect", "以線香座承接，並與廟宇合作集中收集，灰不再被倒掉。"],
+  ["再製", "Remake", "篩去香腳與紙屑，調配、壓製成 7 公分見方的淨化塊。"],
+  ["日常", "Daily", "放進衣櫃、鞋櫃、書桌或車內，吸附氣味、調節濕氣。"],
+  ["回歸", "Return", "用完敲碎，混入土中，成為植物的養分。"],
+  ["生花", "Bloom", "禮盒化為花盆，花開之時，又是新的祈願。"]
+];
+const ring = $("#ring"), R = 40;
+ring.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="r-track" cx="50" cy="50" r="${R}"/><circle class="r-run" cx="50" cy="50" r="${R}" pathLength="560"/><path class="r-dead" d="M${50 + R * Math.cos(-Math.PI / 2 + .25)} ${50 + R * Math.sin(-Math.PI / 2 + .25)} Q 99 22 95 80"/></svg>
+<div class="ring-c" id="ringC"><small>灰燼生花</small><strong>灰的六個站</strong><p>停在節點上看看</p></div>
+<div class="dead"><b>倒掉・掩埋</b>原本的路</div>`;
+LOOP.forEach((l, i) => {
+  const a = -Math.PI / 2 + i / LOOP.length * Math.PI * 2, n = document.createElement("button");
+  n.className = "node"; n.style.setProperty("--x", (50 + R * Math.cos(a)) + "%"); n.style.setProperty("--y", (50 + R * Math.sin(a)) + "%");
+  n.innerHTML = `<b>${l[0]}</b><em>${l[1]}</em>`;
+  const show = () => { $$(".node", ring).forEach(x => x.classList.toggle("on", x === n)); $("#ringC").innerHTML = `<small>0${i + 1} ・ ${l[1]}</small><strong>${l[0]}</strong><p>${l[2]}</p>`; };
+  n.addEventListener("mouseenter", show); n.addEventListener("focus", show); n.addEventListener("click", () => { show(); if (i >= 1 && i <= 5) { go(Math.min(i === 1 ? 0 : i === 2 ? 1 : i === 3 ? 5 : 6, maxStep)); $("#ws").scrollIntoView({ behavior: RM ? "auto" : "smooth" }); } });
+  ring.append(n);
+});
+const nodes = $$(".node", ring);
+function markLoop() { const map = [0, 1, 2, 2, 2, 3, 4]; nodes.forEach((n, i) => n.classList.toggle("done", i === 0 || i <= map[Math.min(maxStep, 6)] || (done && i === 5))); }
+
+/* ---------- 狀態 ---------- */
+const W = { g: 0, fine: 0, ash: 72, bind: 18, water: 10, fl: 0, psi: 0, day: 0, room: "", bloom: false };
+let step = 0, maxStep = 0, done = false;
+const copy = $("#wsCopy"), stepsLi = $$("#wsSteps li"), sts = $$(".st");
+const fl = () => DEITIES[W.fl];
+
+const COPY = [
+  { no: "工序一・收灰", t: "從香爐裡，<br><strong>把灰收回來。</strong>", p: "點選四座廟的香爐，每一爐可以舀三次。收集到 300 公克以上，就能進入下一道工序。", f: ["為什麼", "一般寺廟的香灰在清爐後多半被當成垃圾處理。灰燼生花與廟宇合作，以線香座集中承接。"] },
+  { no: "工序二・過篩", t: "左右搖動篩子，<br><strong>留下最細的灰。</strong>", p: "按住篩子左右拖曳。細灰會落到下面的盤子，香腳、紙屑與未燃盡的雜質則留在篩網上。", f: ["為什麼", "雜質會讓塊體鬆散、出現孔洞；越細的灰，壓出來的表面越溫潤。"] },
+  { no: "工序三・調配", t: "找到剛好的比例，<br><strong>再放一朵花。</strong>", p: "調整香灰、天然黏合劑與水的比例，讓狀態變成「可以壓製」。再挑一朵神明的代表花，壓進塊體表面。", f: ["示意", "比例範圍為互動示意，用來說明材料之間的平衡，不是實際配方。"] },
+  { no: "工序四・壓製", t: "按住加壓，<br><strong>在綠色區放手。</strong>", p: "壓力不夠，塊體會鬆散；壓過頭，會出現裂痕。看著儀表，在綠色區間放開。", f: ["成品尺寸", "淨化塊為 7 × 7 公分見方，簡約方形讓它安靜地融入任何空間。"] },
+  { no: "工序五・陰乾", t: "轉動時間，<br><strong>等它慢慢乾。</strong>", p: "沿著圓環拖曳光點，讓日子一天一天過去。濕的灰是深色的，乾燥後會變成溫潤的淺灰。", f: ["為什麼陰乾", "避免日曬造成表面龜裂，讓水氣均勻散去，塊體才會結實。"] },
+  { no: "工序六・使用", t: "把它放進<br><strong>生活的角落。</strong>", p: "選一個地方放下淨化塊，看看那個角落的氣味與濕氣怎麼變化。", f: ["示意", "效果視空間大小與環境而定；畫面中的數值變化為互動示意。"] },
+  { no: "工序七・回歸", t: "敲碎它，<br><strong>讓它生出花。</strong>", p: "點三下淨化塊把它敲碎，讓灰混進土裡。接著播下種子、長按澆水。", f: ["回到土裡", "香灰含鉀、磷、鈣等礦物質，可作為土壤的養分（請依產品安全說明處理）。"] }
+];
+
+function go(n) {
+  step = n; maxStep = Math.max(maxStep, n);
+  stepsLi.forEach((li, i) => { li.classList.toggle("on", i === n); li.classList.toggle("done", i < maxStep && i !== n); });
+  sts.forEach(s => s.classList.toggle("on", +s.dataset.s === n));
+  const c = COPY[n];
+  copy.innerHTML = `<p class="no">${c.no}</p><h2>${c.t}</h2><p>${c.p}</p><div class="ctl" id="ctl"></div><p class="fact"><b>${c.f[0]}</b><span>${c.f[1]}</span></p>`;
+  SETUP[n](); markLoop(); card();
+}
+stepsLi.forEach((li, i) => li.addEventListener("click", () => { if (i <= maxStep) go(i); }));
+const ctl = () => $("#ctl");
+const msg = t => { let m = $(".msg", copy); if (!m) { m = document.createElement("p"); m.className = "msg"; ctl().append(m); } m.textContent = t; };
+const nextBtn = (label, to, enabled = true) => { const b = document.createElement("button"); b.className = "btn btn-fill"; b.textContent = label; b.disabled = !enabled; b.addEventListener("click", () => go(to)); return b; };
+
+function card() {
+  const rows = [["香灰", W.g ? W.g + " g" : "—"], ["細灰", W.fine >= 100 ? Math.round(W.g * .82) + " g" : "—"], ["押花", maxStep >= 2 ? fl().flower : "—"],
+    ["壓製", W.psi ? (W.psi >= 60 && W.psi <= 85 ? "剛好" : "—") : "—"], ["陰乾", W.day ? W.day + " 天" : "—"], ["放在", W.room || "—"], ["結局", W.bloom ? fl().flower + "開了" : "—"]];
+  $("#cardDl").innerHTML = rows.map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("");
+}
+
+/* ---------- 0 收灰 ---------- */
+const censers = $("#censers"), jarAsh = $("#jarAsh"), jarG = $("#jarG");
+const scoops = [3, 3, 3, 3];
+DEITIES.forEach((d, i) => {
+  const b = document.createElement("button"); b.className = "cs";
+  b.innerHTML = `<svg viewBox="0 0 120 80" aria-hidden="true"><g class="heap"><path d="M22 34 Q60 6 98 34Z" fill="#8b867e" opacity=".85"/></g><path d="M10 34h100M16 34c6 26 22 38 44 38s38-12 44-38M40 72l-6 8M80 72l6 8" fill="none" stroke="currentColor"/><path d="M44 30v-24M60 26v-22M76 30v-20" stroke="#8e4a33" stroke-width="1.6"/></svg><b>${d.temple.replace(/^(臺北市|台北市)/, "")}</b><small>${d.name}</small>`;
+  b.addEventListener("click", () => scoop(i, b));
+  censers.append(b);
+});
+function scoop(i, b) {
+  if (scoops[i] <= 0) return; scoops[i]--;
+  $(".heap", b).style.setProperty("--k", (.2 + scoops[i] * .27).toFixed(2)); if (!scoops[i]) b.classList.add("empty");
+  const r = b.getBoundingClientRect(), j = $("#jar").getBoundingClientRect(), s = document.createElement("i"); s.className = "scoop";
+  s.style.left = r.left + r.width / 2 + "px"; s.style.top = r.top + 30 + "px"; document.body.append(s);
+  burst({ left: r.left, top: r.top, width: r.width, height: 40 }, 8, { sprite: "light", alpha: .2, size: 8 });
+  requestAnimationFrame(() => { s.style.transform = `translate(${j.left + j.width / 2 - r.left - r.width / 2}px,${j.top + 20 - r.top - 30}px)`; });
+  setTimeout(() => { s.remove(); W.g += 34 + Math.round(Math.random() * 8); jarAsh.style.setProperty("--h", Math.min(88, W.g / 480 * 88) + "%"); jarG.textContent = W.g + " g"; burst(j, 10, { sprite: "light", alpha: .2, size: 8 }); upd0(); card(); }, 720);
+}
+function upd0() { const b = $("#ctl button"); if (b) b.disabled = W.g < 300; if (W.g >= 300) msg(`已收 ${W.g} 公克，夠做一塊了。`); }
+
+/* ---------- 1 過篩 ---------- */
+const scv = $("#sieveCv"), sg = scv.getContext("2d"), sieve = $("#sieve"), debris = $("#debris"), trayAsh = $("#trayAsh");
+for (let i = 0; i < 14; i++) { const d = document.createElement("i"); d.style.cssText = `--x:${Math.random() * 90}%;--y:${Math.random() * 80}%;--w:${8 + Math.random() * 24}px;--a:${(Math.random() - .5) * 120}deg;--c:${["#7a5a3a", "#a8382a", "#5b2a1e", "#c9a865"][i % 4]}`; debris.append(d); }
+let sx = 0, sdrag = null, grains = [], sRaf = 0;
+function sizeS() { const r = scv.getBoundingClientRect(); scv.width = r.width; scv.height = r.height; }
+function sieveShake(dx) {
+  if (W.fine >= 100) return;
+  sx = clamp(sx + dx, -90, 90); sieve.style.setProperty("--sx", sx + "px"); sieve.style.setProperty("--sr", (dx * .3) + "deg");
+  W.fine = clamp(W.fine + Math.abs(dx) * .09, 0, 100);
+  const cr = scv.getBoundingClientRect(), sr = sieve.getBoundingClientRect();
+  const n = Math.min(12, Math.abs(dx) * .6 | 0);
+  for (let i = 0; i < n; i++) grains.push({ x: sr.left - cr.left + sr.width * (.12 + Math.random() * .76), y: sr.bottom - cr.top - 14, vy: Math.random() * .6, vx: (Math.random() - .5) * .4, r: Math.random() * 1.4 + .4 });
+  if (!sRaf) sRaf = requestAnimationFrame(drawGrains);
+  $(".prog i", copy) && ($(".prog i", copy).style.width = W.fine + "%");
+  trayAsh.style.setProperty("--h", (W.fine / 100 * 12) + "px");
+  debris.classList.toggle("show", W.fine > 25);
+  if (W.fine >= 100) { sieve.style.setProperty("--sr", "0deg"); msg(`篩出細灰約 ${Math.round(W.g * .82)} 公克，挑出香腳與紙屑。`); $("#ctl .btn-fill").disabled = false; card(); }
+}
+function drawGrains() {
+  sg.clearRect(0, 0, scv.width, scv.height); const floor = scv.height - 48;
+  grains = grains.filter(p => { p.vy += .18; p.x += p.vx; p.y += p.vy; return p.y < floor; });
+  sg.fillStyle = "rgba(210,204,194,.85)"; grains.forEach(p => { sg.beginPath(); sg.arc(p.x, p.y, p.r, 0, 7); sg.fill(); });
+  sRaf = grains.length ? requestAnimationFrame(drawGrains) : 0;
+}
+sieve.addEventListener("pointerdown", e => { sdrag = e.clientX; sieve.setPointerCapture(e.pointerId); });
+sieve.addEventListener("pointermove", e => { if (sdrag === null) return; const dx = e.clientX - sdrag; sdrag = e.clientX; sieveShake(dx); });
+const endS = () => { sdrag = null; sieve.style.setProperty("--sr", "0deg"); };
+sieve.addEventListener("pointerup", endS); sieve.addEventListener("pointercancel", endS);
+
+/* ---------- 2 調配 ---------- */
+const mix = $("#mix"), ratio = $("#ratio");
+function mixState() {
+  const tot = W.ash + W.bind + W.water, a = W.ash / tot * 100, b = W.bind / tot * 100, w = W.water / tot * 100;
+  ratio.innerHTML = `<i style="flex:${a};background:#a49e95"></i><i style="flex:${b};background:#c9a865"></i><i style="flex:${w};background:#7fb0c4"></i>`;
+  const L = 62 - w * 1.4; mix.style.setProperty("--mc", `hsl(30 6% ${L}%)`);
+  let s = "可以壓製", ok = true;
+  if (w > 16) { s = "太濕了，會塌"; ok = false; } else if (w < 8) { s = "太乾，壓不成形"; ok = false; }
+  else if (b < 12) { s = "黏合劑不足，容易碎"; ok = false; } else if (b > 26) { s = "黏合劑太多，灰的質感不見了"; ok = false; }
+  else if (a < 62) { s = "香灰比例太低"; ok = false; }
+  return { ok, s, a, b, w };
+}
+function upd2() {
+  const st = mixState(); const el = $(".status", copy); if (el) { el.textContent = `狀態：${st.s}`; el.classList.toggle("ok", st.ok); }
+  $$(".sl output", copy).forEach(o => { const k = o.dataset.k; o.textContent = Math.round(st[k]) + "%"; });
+  const b = $("#ctl .btn-fill"); if (b) b.disabled = !st.ok;
+}
+
+/* ---------- 3 壓製 ---------- */
+let pressing = false, pRaf = 0;
+function setPsi(p) {
+  W.psi = p; $("#needle").style.setProperty("--n", (-90 + p * 1.8) + "deg"); $("#psi").textContent = Math.round(p);
+  $("#ram").style.setProperty("--rh", (60 + p * 1.2) + "px"); $("#cake").style.setProperty("--ch", (96 - p * .4) + "px");
+}
+let pT = 0;
+function pressLoop(now) { if (!pressing) return; const dt = pT ? Math.min(50, now - pT) : 16; pT = now; setPsi(Math.min(100, W.psi + dt * .034)); if (W.psi > 92) release(); else pRaf = requestAnimationFrame(pressLoop); }
+function release() {
+  if (!pressing) return; pressing = false; pT = 0; cancelAnimationFrame(pRaf);
+  const p = W.psi, cake = $("#cake"), b = $("#ctl .btn-fill");
+  if (p >= 60 && p <= 85) { msg("剛剛好！塊體紮實，表面平整。"); burst(cake, 26, { sprite: "light", alpha: .25 }); b.disabled = false; $("#pressBtn").disabled = true; card(); }
+  else if (p > 85) { cake.classList.add("crack"); msg("壓過頭，裂開了。重新填料再試一次。"); burst(cake, 30, { sprite: "dark", alpha: .35, vy: -.2 }); setTimeout(() => { cake.classList.remove("crack"); setPsi(0); }, 1600); }
+  else if (p > 5) msg(`壓力 ${Math.round(p)}，還太鬆。繼續按住加壓。`);
+}
+
+/* ---------- 4 陰乾 ---------- */
+const dial = $("#dial"), knob = $("#knob");
+$("#days").innerHTML = Array.from({ length: 7 }, (_, i) => `<span style="--a:${(i + 1) / 7 * 360}deg">${"一二三四五六七"[i]}</span>`).join("");
+let dAng = 0, ddrag = false;
+function setDay(ang) {
+  dAng = clamp(ang, 0, 360); knob.style.setProperty("--ka", dAng + "deg");
+  $("#dialArc").setAttribute("stroke-dasharray", `${dAng / 360 * 817} 820`);
+  const day = Math.floor(dAng / 360 * 7 + .001); W.day = day;
+  $$("#days span").forEach((s, i) => s.classList.toggle("on", i < day));
+  const k = dAng / 360, hum = Math.round(38 - k * 30);
+  $("#dryCake").style.setProperty("--dc", `hsl(32 ${6 - k * 2}% ${28 + k * 46}%)`); $("#dryCake").style.setProperty("--sheen", 1 - k);
+  $("#humV").textContent = hum + "%"; $("#humBar").style.setProperty("--w", (hum / 38 * 100) + "%");
+  const b = $("#ctl .btn-fill"); if (b) b.disabled = day < 7;
+  if (day >= 7) msg("第七天，含水率降到 8%。它乾了，顏色變成溫潤的淺灰。"); card();
+}
+function angFrom(e) { const r = dial.getBoundingClientRect(); let a = Math.atan2(e.clientX - r.left - r.width / 2, -(e.clientY - r.top - r.height / 2)) * 180 / Math.PI; if (a < 0) a += 360; return a; }
+dial.addEventListener("pointerdown", e => { ddrag = true; dial.setPointerCapture(e.pointerId); const a = angFrom(e); if (Math.abs(a - dAng) < 70) setDay(a); });
+dial.addEventListener("pointermove", e => { if (!ddrag) return; let a = angFrom(e); if (dAng > 300 && a < 60) a = 360; if (Math.abs(a - dAng) < 90) setDay(a); });
+dial.addEventListener("pointerup", () => ddrag = false); dial.addEventListener("pointercancel", () => ddrag = false);
+
+/* ---------- 5 使用 ---------- */
+const ROOMS = {
+  "衣櫃": ["衣物收納處容易悶濕，淨化塊吸附異味、調節濕氣，讓衣物保持乾爽。", '<path d="M14 10h72v80H14zM50 10v80M44 50h-4M56 50h4M22 22h20M58 22h20" />', 80, 85],
+  "鞋櫃": ["鞋櫃是氣味最集中的角落，一塊淨化塊，就能讓開門時少一點尷尬。", '<path d="M10 14h80v76H10zM10 40h80M10 64h80M20 34q8-8 20 0M56 34q8-8 20 0M20 58q8-8 20 0M56 58q8-8 20 0"/>', 95, 70],
+  "書桌": ["放在書桌一角，既是除味的小物，也是提醒自己靜心的日常儀式。", '<path d="M6 62h88M14 62v28M86 62v28M24 62V30h30v32M60 52h18v10M64 52l4-14"/>', 50, 60],
+  "車內": ["車內空間小、溫差大，淨化塊幫助吸附氣味與濕氣，讓每段路程更清爽。", '<path d="M8 70q4-30 22-36h40q18 6 22 36zM20 70v10M80 70v10M30 34l8-14h24l8 14"/>', 75, 65]
+};
+const rooms = $("#rooms"), odor = $("#odor");
+Object.keys(ROOMS).forEach(k => { const b = document.createElement("button"); b.textContent = k; b.setAttribute("aria-pressed", "false"); b.addEventListener("click", () => useIn(k)); rooms.append(b); });
+function fillOdor() { odor.innerHTML = Array.from({ length: 16 }, () => `<i style="--x:${Math.random() * 90}%;--y:${Math.random() * 80}%;--s:${30 + Math.random() * 60}px;--d:${-Math.random() * 6}s;--tx:${(Math.random() - .5) * 200}px;--ty:${60 + Math.random() * 80}px"></i>`).join(""); }
+function useIn(k) {
+  W.room = k; $$("button", rooms).forEach(b => b.setAttribute("aria-pressed", b.textContent === k));
+  const [txt, svg, o, h] = ROOMS[k];
+  $(".room svg.rm", $("#room"))?.remove();
+  $("#room").insertAdjacentHTML("afterbegin", `<svg class="rm" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width=".5">${svg}</svg>`);
+  fillOdor(); $("#mOdor").style.setProperty("--w", o + "%"); $("#mHum").style.setProperty("--w", h + "%");
+  setTimeout(() => { $$("i", odor).forEach((x, i) => setTimeout(() => x.classList.add("gone"), i * 120)); $("#mOdor").style.setProperty("--w", Math.round(o * .3) + "%"); $("#mHum").style.setProperty("--w", Math.round(h * .6) + "%"); }, 600);
+  msg(txt); const b = $("#ctl .btn-fill"); if (b) b.disabled = false; card();
+}
+
+/* ---------- 6 回歸 ---------- */
+let fps = 60; { let c = 0, t0 = performance.now(); const f = t => { c++; if (t - t0 < 500) requestAnimationFrame(f); else fps = c * 2; }; requestAnimationFrame(f); }
+let hits = 0, seeded = false, water = 0, wRaf = 0, watering = false;
+const crush = $("#crush"), soil = $("#soil"), sprout = $("#sprout");
+crush.addEventListener("click", () => {
+  if (hits >= 3) return; hits++; crush.classList.add("c" + Math.min(hits, 2));
+  burst(crush, 16, { sprite: "light", alpha: .3 });
+  if (hits === 1) msg("出現裂紋了。");
+  if (hits === 2) msg("再一下。");
+  if (hits === 3) { crush.classList.add("fall"); setTimeout(() => { crush.classList.add("gone"); soil.classList.add("mixed"); soil.style.setProperty("--sh", "40px"); burst(soil, 30, { sprite: "light", alpha: .25 }); msg("灰混進土裡了。接著播下種子。"); $("#seedBtn").disabled = false; }, 1000); }
+});
+function plantSeed() {
+  if (seeded) return; seeded = true; $("#seedBtn").disabled = true;
+  const pot = $("#pot"), s = document.createElement("i"); s.className = "seed"; s.style.left = "50%"; s.style.top = "40px"; pot.append(s);
+  requestAnimationFrame(() => s.style.transform = "translateY(270px) scale(.6)");
+  setTimeout(() => { s.remove(); msg("種子入土。長按「澆水」，讓它長大。"); $("#waterBtn").disabled = false; }, 1000);
+}
+function waterLoop() {
+  if (!watering || W.bloom) return;
+  water = Math.min(100, water + 1.2 * (60 / Math.max(30, fps))); soil.classList.add("wet");
+  if (Math.random() < .5) { const d = document.createElement("i"); d.className = "drop"; d.style.left = (40 + Math.random() * 20) + "%"; d.style.top = "30px"; $("#pot").append(d); setTimeout(() => d.remove(), 900); }
+  sprout.style.setProperty("--st", (water * 1.7) + "px");
+  if (water >= 100) bloom(); else wRaf = requestAnimationFrame(waterLoop);
+}
+function bloom() {
+  W.bloom = true; done = true; watering = false;
+  $("#bloomImg").src = `assets/flower-${fl().id}.png`; sprout.style.setProperty("--bs", 1);
+  const r = $("#bloomImg").getBoundingClientRect(); setTimeout(() => burst($("#bloomImg"), 50, { sprite: "fire", alpha: .35, size: 6, vy: -.8 }), 600);
+  msg(`${fl().flower}開了——${fl().mean}。灰燼生花，循環再啟。`);
+  $("#waterBtn").hidden = true; $("#seedBtn").hidden = true;
+  const box = ctl(); box.insertAdjacentHTML("beforeend", `<div class="act"><a class="btn btn-fill" href="block.html">看看淨化塊的設計 →</a><button class="btn" id="redo">再做一塊</button></div>`);
+  $("#redo").addEventListener("click", reset); markLoop(); card();
+}
+function reset() {
+  Object.assign(W, { g: 0, fine: 0, psi: 0, day: 0, room: "", bloom: false }); maxStep = 0; done = false; hits = 0; seeded = false; water = 0;
+  scoops.fill(3); $$(".cs").forEach(b => { b.classList.remove("empty"); $(".heap", b).style.setProperty("--k", 1); });
+  jarAsh.style.setProperty("--h", "0%"); jarG.textContent = "0 g"; trayAsh.style.setProperty("--h", "0px"); debris.classList.remove("show"); sx = 0; sieve.style.setProperty("--sx", "0px");
+  setPsi(0); setDay(0); crush.className = "crush"; soil.className = "soil"; soil.style.setProperty("--sh", "26px"); sprout.style.setProperty("--st", "0px"); sprout.style.setProperty("--bs", 0);
+  W.room = ""; $$("button", rooms).forEach(b => b.setAttribute("aria-pressed", "false"));
+  go(0);
+}
+
+/* ---------- 每一步的控制 ---------- */
+const SETUP = [
+  () => { ctl().append(nextBtn("去過篩 →", 1, W.g >= 300)); upd0(); },
+  () => {
+    sizeS();
+    ctl().insertAdjacentHTML("beforeend", `<div class="prog"><i style="width:${W.fine}%"></i></div><div class="act"><button class="btn" id="autoS">不方便拖曳？自動搖篩</button></div>`);
+    $(".act", ctl()).append(nextBtn("去調配 →", 2, W.fine >= 100));
+    $("#autoS").addEventListener("click", () => { let k = 0; const t = setInterval(() => { sieveShake(k % 2 ? -40 : 40); if (++k > 30 || W.fine >= 100) { clearInterval(t); endS(); } }, 90); });
+  },
+  () => {
+    const c = ctl();
+    c.innerHTML = `<div class="sliders">
+      <label class="sl"><span>香灰</span><input type="range" min="40" max="95" value="${W.ash}" data-v="ash"><output data-k="a"></output></label>
+      <label class="sl"><span>黏合劑</span><input type="range" min="2" max="40" value="${W.bind}" data-v="bind"><output data-k="b"></output></label>
+      <label class="sl"><span>水</span><input type="range" min="2" max="35" value="${W.water}" data-v="water"><output data-k="w"></output></label></div>
+      <p class="status"></p><p style="margin:14px 0 6px;font-size:12px;letter-spacing:.2em;color:var(--ash)">押進表面的花</p><div class="fl-pick" id="flPick"></div><div class="act"></div>`;
+    $$("input", c).forEach(i => i.addEventListener("input", () => { W[i.dataset.v] = +i.value; upd2(); }));
+    DEITIES.forEach((d, i) => { const b = document.createElement("button"); b.style.setProperty("--c", d.color); b.setAttribute("aria-pressed", i === W.fl); b.title = `${d.name}・${d.flower}`; b.innerHTML = `<img src="assets/flower-${d.id}.png" alt="${d.flower}">`;
+      b.addEventListener("click", () => { W.fl = i; $$("#flPick button").forEach((x, k) => x.setAttribute("aria-pressed", k === i)); $("#mixFlower").src = $("#dryFlower").src = `assets/flower-${d.id}.png`; card(); }); $("#flPick").append(b); });
+    $(".act", c).append(nextBtn("去壓製 →", 3)); upd2();
+  },
+  () => {
+    $("#cake").style.setProperty("--mc", mix.style.getPropertyValue("--mc") || "#8b867e");
+    ctl().innerHTML = `<div class="act"><button class="btn" id="pressBtn">按住加壓</button></div>`;
+    $(".act", ctl()).append(nextBtn("去陰乾 →", 4, W.psi >= 60 && W.psi <= 85));
+    const pb = $("#pressBtn"); if (W.psi >= 60 && W.psi <= 85) pb.disabled = true;
+    pb.addEventListener("pointerdown", e => { e.preventDefault(); if (pressing || pb.disabled) return; pressing = true; pRaf = requestAnimationFrame(pressLoop); });
+    pb.addEventListener("pointerup", release); pb.addEventListener("pointerleave", release);
+    pb.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !e.repeat && !pressing) { e.preventDefault(); pressing = true; pRaf = requestAnimationFrame(pressLoop); } });
+    pb.addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") release(); });
+  },
+  () => {
+    ctl().innerHTML = `<div class="act"><button class="btn" id="ffBtn">快轉七天</button></div>`;
+    $(".act", ctl()).append(nextBtn("拿去用 →", 5, W.day >= 7));
+    $("#ffBtn").addEventListener("click", () => { let a = dAng; const t = setInterval(() => { a += 8; setDay(Math.min(a, 360)); if (a >= 360) clearInterval(t); }, 30); });
+    setDay(dAng);
+  },
+  () => { ctl().innerHTML = `<div class="act"></div>`; $(".act", ctl()).append(nextBtn("用完了，讓它回歸 →", 6, !!W.room)); if (W.room) useIn(W.room); },
+  () => {
+    ctl().innerHTML = `<div class="act"><button class="btn" id="seedBtn" ${hits >= 3 && !seeded ? "" : "disabled"}>播下種子</button><button class="btn btn-fill" id="waterBtn" ${seeded && !W.bloom ? "" : "disabled"}>長按澆水</button></div>`;
+    $("#seedBtn").addEventListener("click", plantSeed);
+    const wb = $("#waterBtn");
+    wb.addEventListener("pointerdown", e => { e.preventDefault(); if (wb.disabled) return; watering = true; wRaf = requestAnimationFrame(waterLoop); });
+    const stop = () => { watering = false; cancelAnimationFrame(wRaf); }; wb.addEventListener("pointerup", stop); wb.addEventListener("pointerleave", stop);
+    wb.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); watering = true; wRaf = requestAnimationFrame(waterLoop); } });
+    wb.addEventListener("keyup", stop);
+    if (hits < 3) msg("點淨化塊三下，把它敲碎。");
+  }
+];
+addEventListener("resize", () => { if (step === 1) sizeS(); });
+go(0);
+})();

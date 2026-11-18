@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121110">
+<title>循環工坊｜灰燼生花</title>
+<meta name="description" content="收灰、過篩、調配、壓製、陰乾、使用、回歸——親手把一爐香灰做成一塊淨化塊，再讓它化為花的養分。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@200;300;400;600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/cycle.css">
+</head>
+<body data-page="cycle" data-tone="dark">
+<main>
+  <section class="chap" data-tone="dark">
+    <span class="chap-num" aria-hidden="true">肆</span>
+    <div class="chap-body">
+      <p class="eyebrow"><b>肆</b><span>循環工坊</span><em>From Ash to Bloom</em></p>
+      <h1 class="display" data-split>一爐灰，<br><strong>親手做成一塊。</strong></h1>
+      <p class="chap-sub reveal">這不是說明書，是一間小工坊。從廟裡收回香灰開始，你會篩、會調、會壓、會等它乾；用過之後再把它敲碎，種下一朵花——走完灰燼生花的一整個循環。</p>
+      <div class="chap-meta reveal"><span>工序<b>七道</b></span><span>互動<b>點・搖・調・按・轉・種</b></span><span>時間<b>約 5 分鐘</b></span></div>
+    </div>
+    <div class="scroll-hint"><span>往下，進入工坊</span><i></i></div>
+  </section>
+
+  <!-- 循環環圖 -->
+  <section class="loop" data-tone="dark">
+    <div class="wrap loop-grid">
+      <div>
+        <p class="eyebrow"><span>一個循環</span><em>The Loop</em></p>
+        <h2 class="h2 reveal">香灰原本只有一條路：<br><strong>倒掉。</strong>我們把它接成一個圓。</h2>
+        <p class="muted reveal" id="loopTxt">停在圓上的每一個節點，看灰在那一站發生什麼事。</p>
+      </div>
+      <div class="ring" id="ring" aria-label="循環流程圖"></div>
+    </div>
+  </section>
+
+  <!-- 工坊 -->
+  <section class="ws" id="ws" data-tone="dark">
+    <ol class="ws-steps" id="wsSteps" aria-label="工序">
+      <li>收灰</li><li>過篩</li><li>調配</li><li>壓製</li><li>陰乾</li><li>使用</li><li>回歸</li>
+    </ol>
+
+    <div class="ws-body">
+      <div class="ws-copy" id="wsCopy" aria-live="polite"></div>
+
+      <div class="ws-stage" id="stage">
+        <!-- 0 收灰 -->
+        <div class="st" data-s="0">
+          <div class="censers" id="censers"></div>
+          <div class="jar" id="jar"><i id="jarAsh"></i><svg viewBox="0 0 160 200" aria-hidden="true"><path d="M30 10h100M36 10v12c-14 8-22 22-22 40v110c0 10 8 18 18 18h96c10 0 18-8 18-18V62c0-18-8-32-22-40V10" fill="none" stroke="currentColor" stroke-width="1"/></svg><span id="jarG">0 g</span></div>
+        </div>
+        <!-- 1 過篩 -->
+        <div class="st" data-s="1">
+          <canvas id="sieveCv" aria-label="過篩動畫"></canvas>
+          <div class="sieve" id="sieve"><svg viewBox="0 0 300 70" aria-hidden="true"><ellipse cx="150" cy="20" rx="140" ry="16" fill="none" stroke="currentColor"/><path d="M10 20v22c0 9 63 16 140 16s140-7 140-16V20" fill="none" stroke="currentColor"/><path d="M20 44 L280 44" stroke="currentColor" stroke-dasharray="2 3" opacity=".6"/></svg><div class="debris" id="debris"></div></div>
+          <div class="tray"><i id="trayAsh"></i></div>
+        </div>
+        <!-- 2 調配 -->
+        <div class="st" data-s="2">
+          <div class="mixbowl" id="mixBowl"><i class="mix" id="mix"></i><img id="mixFlower" src="assets/flower-mazu.png" alt=""><svg viewBox="0 0 300 120" aria-hidden="true"><path d="M10 14h280M22 14c10 60 60 96 128 96s118-36 128-96" fill="none" stroke="currentColor"/></svg></div>
+          <div class="ratio" id="ratio"></div>
+        </div>
+        <!-- 3 壓製 -->
+        <div class="st" data-s="3">
+          <div class="press" id="press">
+            <div class="ram" id="ram"><i></i></div>
+            <div class="mold"><i class="cake" id="cake"></i></div>
+          </div>
+          <div class="gauge" id="gauge"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="rgba(236,232,225,.18)" stroke-width="10"/><path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="var(--ok)" stroke-width="10" stroke-dasharray="0 151 63 400" opacity=".7"/><line id="needle" x1="100" y1="100" x2="100" y2="30" stroke="var(--paper)" stroke-width="2"/><circle cx="100" cy="100" r="5" fill="var(--paper)"/></svg><b id="psi">0</b><span>壓力（示意）</span></div>
+        </div>
+        <!-- 4 陰乾 -->
+        <div class="st" data-s="4">
+          <div class="dial" id="dial"><svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="130" fill="none" stroke="rgba(236,232,225,.14)"/><circle id="dialArc" cx="150" cy="150" r="130" fill="none" stroke="var(--fire2)" stroke-width="2" stroke-dasharray="0 820" transform="rotate(-90 150 150)"/></svg><div class="days" id="days"></div><i class="knob" id="knob"></i><div class="dry-cake" id="dryCake"><img id="dryFlower" src="assets/flower-mazu.png" alt=""></div></div>
+          <div class="hum"><span>含水率</span><b id="humV">38%</b><i><em id="humBar"></em></i></div>
+        </div>
+        <!-- 5 使用 -->
+        <div class="st" data-s="5">
+          <div class="rooms" id="rooms"></div>
+          <div class="room" id="room"><div class="odor" id="odor"></div><div class="use-cake"></div><div class="meters"><div><span>異味</span><i><em id="mOdor"></em></i></div><div><span>濕氣</span><i><em id="mHum"></em></i></div></div></div>
+        </div>
+        <!-- 6 回歸 -->
+        <div class="st" data-s="6">
+          <div class="pot" id="pot">
+            <div class="crush" id="crush"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="sprout" id="sprout"><i class="stem"></i><img id="bloomImg" src="assets/flower-mazu.png" alt=""></div>
+            <div class="soil" id="soil"></div>
+            <svg class="potline" viewBox="0 0 260 150" aria-hidden="true"><path d="M10 10h240l-24 132H34Z" fill="none" stroke="currentColor"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="card" id="card" aria-label="你的淨化塊">
+      <small>你的淨化塊</small>
+      <dl id="cardDl"></dl>
+    </aside>
+  </section>
+
+  <!-- 結尾 -->
+  <section class="cyc-end light" data-tone="light">
+    <div class="wrap ce-grid">
+      <div>
+        <p class="eyebrow"><span>為什麼是循環</span><em>Why a Loop</em></p>
+        <h2 class="h2 reveal">設計的不是一個商品，<br>是灰的<strong>下一段路。</strong></h2>
+      </div>
+      <div class="ce-list">
+        <div class="reveal"><b>01</b><h3>不改變信仰</h3><p>燒香的儀式照舊。我們只在儀式結束之後接手，讓灰有地方去。</p></div>
+        <div class="reveal"><b>02</b><h3>材料本身就是故事</h3><p>每一塊淨化塊裡，都有許多人的心願。它不只是除味，也是一份被留下來的祝福。</p></div>
+        <div class="reveal"><b>03</b><h3>終點也是起點</h3><p>用完不是丟掉，而是回到土裡。花開之後，又會有人帶著花去廟裡。</p></div>
+      </div>
+    </div>
+    <p class="wrap ce-note">工坊中的比例、壓力與天數為互動示意，實際製程以專題研究與成果展說明為準。</p>
+  </section>
+
+  <a class="next light" data-tone="light" href="block.html" data-cur="下一章"><small>NEXT CHAPTER ・ 伍</small><strong>淨化塊</strong><em>The Purifying Block</em></a>
+</main>
+<script src="js/common.js"></script>
+<script src="js/cycle.js"></script>
+</body>
+</html>

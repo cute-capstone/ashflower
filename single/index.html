@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121110">
+<title>灰燼生花｜Ashes into Bloom</title>
+<meta name="description" content="灰燼生花：以祭祀香灰為起點的循環設計畢業專題。認識四位神明與四種代表花，線上祈願求籤，並了解香灰淨化塊如何讓灰燼再次生花。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@200;300;400;600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="is-loading">
+
+<!-- ============ 開場：點一炷香 ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-stick"><i class="loader-ember"></i><i class="loader-burn" id="loaderBurn"></i></div>
+  <p class="loader-txt"><span>點一炷香</span><em id="loaderNum">00</em></p>
+  <p class="loader-skip">輕觸以略過</p>
+</div>
+
+<canvas id="smoke" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ 頁首 ============ -->
+<header class="top" id="top">
+  <a class="top-logo" href="#hero" aria-label="灰燼生花 回到首頁">
+    <img class="lg-light" src="assets/logo-light.png" alt="">
+    <img class="lg-dark" src="assets/logo-dark.png" alt="">
+  </a>
+  <nav class="top-nav" id="topNav" aria-label="主選單">
+    <a href="#prologue"><b>壹</b>緣起</a>
+    <a href="#ash"><b>貳</b>灰之色</a>
+    <a href="#deities"><b>參</b>四神四花</a>
+    <a href="#pray"><b>肆</b>線上祈願</a>
+    <a href="#cycle"><b>伍</b>香灰循環</a>
+    <a href="#block"><b>陸</b>淨化塊</a>
+  </nav>
+  <button class="top-menu" id="menuBtn" aria-expanded="false" aria-controls="topNav"><span></span><span></span><em>選單</em></button>
+</header>
+
+<!-- 右側：隨捲動燃燒的香 -->
+<aside class="incense-meter" aria-hidden="true">
+  <div class="im-track">
+    <i class="im-ash" id="imAsh"></i>
+    <i class="im-ember" id="imEmber"></i>
+    <i class="im-stick" id="imStick"></i>
+  </div>
+  <span class="im-label" id="imLabel">燃 00</span>
+</aside>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero tone-dark" id="hero" data-tone="dark">
+  <div class="hero-glow"></div>
+  <div class="hero-side hero-side-l">
+    <span>中國科技大學 視覺傳達設計系</span>
+    <span>第二十一屆畢業專題</span>
+  </div>
+  <div class="hero-mark">
+    <img src="assets/logo-light.png" alt="灰燼生花 標準字" class="hero-logo">
+    <p class="hero-en">Ashes <i>into</i> Bloom</p>
+  </div>
+  <div class="hero-side hero-side-r">
+    <p class="hero-vert">讓灰燼，<br>再次生花。</p>
+  </div>
+  <div class="hero-incense" id="heroIncense" aria-hidden="true">
+    <i class="hi-ember"></i><i class="hi-stick"></i>
+    <svg class="hi-burner" viewBox="0 0 200 70"><path d="M10 14h180M22 14c6 30 30 44 78 44s72-14 78-44M70 58l-8 10M130 58l8 10" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M40 12c20-5 40-6 60-6s40 1 60 6" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="1 3"/></svg>
+  </div>
+  <div class="hero-foot">
+    <p>以祭祀後的香灰為始，<br>以設計讓它回到生活、回到土地。</p>
+    <a href="#prologue" class="scroll-cue"><span>向下 · 讓香燃起</span><i></i></a>
+    <p class="hero-foot-en">A circular design project<br>on temple incense ash · 2026</p>
+  </div>
+</section>
+
+<!-- ============ 壹 緣起 ============ -->
+<section class="prologue tone-dark" id="prologue" data-tone="dark">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow"><b>壹</b><span>緣起</span><em>Prologue</em></p>
+      <h2 class="display" data-split>一炷香燃盡之後，<br><strong>灰，去了哪裡？</strong></h2>
+    </header>
+    <div class="prologue-grid">
+      <div class="prologue-copy reveal">
+        <p class="lead">在臺灣，燒香祈福是日常的一部分。廟宇參拜、節慶遶境、家中祭祖——每一縷香煙都承載著一份心願。</p>
+        <p>然而儀式結束後，香爐裡留下的灰燼，多半被清理、掩埋，或當成一般廢棄物丟棄。祭祀本身深植生活，香灰的產生無法從根本減少；與其讓它被遺忘，我們想讓它<strong>延續</strong>。</p>
+        <p class="quote">「灰，可不可以不是終點？」</p>
+      </div>
+      <div class="stats">
+        <div class="stat reveal"><span class="stat-num"><b data-count="80">0</b><small>%</small></span><span class="stat-cap">臺灣民眾具有多重信仰<br>祭祀早已是生活習慣</span></div>
+        <div class="stat reveal"><span class="stat-num"><b data-count="21000" data-sep>0</b><small>公噸</small></span><span class="stat-cap">每年線香使用量上限<br>（約 2,000 – 21,000 公噸）</span></div>
+        <div class="stat reveal"><span class="stat-num"><b data-count="300">0</b><small>公噸</small></span><span class="stat-cap">每年燃燒後產生的香灰<br>（約 200 – 300 公噸）</span></div>
+        <div class="stat reveal"><span class="stat-num"><b data-count="2886" data-sep>0</b><small>萬公升</small></span><span class="stat-cap">每日香灰若未妥善處理<br>可能影響的水源量</span></div>
+        <p class="src">資料整理：環境部、中央研究院社會學研究所（2021）、2023 國際宗教自由報告</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 貳 灰之色 ============ -->
+<section class="ash tone-dark" id="ash" data-tone="dark">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow"><b>貳</b><span>灰之色</span><em>The Shades of Ash</em></p>
+      <h2 class="display" data-split>灰，是燃燒之後<br><strong>最溫柔的顏色。</strong></h2>
+      <p class="sec-sub reveal">香灰從來不只一種灰。從未燃的墨，到風中的霧，再到可以孕育種子的白——我們以「灰」的六個階段，作為品牌的色彩與敘事。</p>
+    </header>
+  </div>
+  <div class="spectrum" id="spectrum" role="list">
+    <button class="sw" role="listitem" style="--c:#141312;--t:#cfc9bf" data-i="0"><span class="sw-no">01</span><span class="sw-name">墨</span><span class="sw-en">Ink</span><span class="sw-desc">未燃之前，<br>一切靜默。</span><span class="sw-hex">#141312</span></button>
+    <button class="sw" role="listitem" style="--c:#2a2724;--t:#d9d3c9" data-i="1"><span class="sw-no">02</span><span class="sw-name">炭</span><span class="sw-en">Charcoal</span><span class="sw-desc">火的中心，<br>心願被點燃。</span><span class="sw-hex">#2A2724</span></button>
+    <button class="sw" role="listitem" style="--c:#4a4540;--t:#ece8e1" data-i="2"><span class="sw-no">03</span><span class="sw-name">燼</span><span class="sw-en">Ember</span><span class="sw-desc">將滅未滅，<br>介於消逝與重生。</span><span class="sw-hex">#4A4540</span></button>
+    <button class="sw" role="listitem" style="--c:#8b867e;--t:#141312" data-i="3"><span class="sw-no">04</span><span class="sw-name">灰</span><span class="sw-en">Ash</span><span class="sw-desc">完成使命，<br>仍保有可能。</span><span class="sw-hex">#8B867E</span></button>
+    <button class="sw" role="listitem" style="--c:#c4beb4;--t:#141312" data-i="4"><span class="sw-no">05</span><span class="sw-name">霧</span><span class="sw-en">Mist</span><span class="sw-desc">香煙繚繞，<br>人與神的距離。</span><span class="sw-hex">#C4BEB4</span></button>
+    <button class="sw" role="listitem" style="--c:#ece8e1;--t:#141312" data-i="5"><span class="sw-no">06</span><span class="sw-name">白</span><span class="sw-en">Bloom</span><span class="sw-desc">化為土壤，<br>孕育新的花。</span><span class="sw-hex">#ECE8E1</span></button>
+  </div>
+  <div class="wrap brand-story">
+    <figure class="brand-poster reveal">
+      <img src="assets/poster-jin.jpg" alt="主視覺：燃燒中的「燼」字" loading="lazy">
+      <figcaption>主視覺｜燃燒中的「燼」</figcaption>
+    </figure>
+    <div class="brand-copy reveal">
+      <h3 class="h3">命名與標準字</h3>
+      <dl class="naming">
+        <div><dt>灰燼</dt><dd>祭祀文化留下的痕跡與記憶，是燃燒後的結束。</dd></div>
+        <div><dt>生花</dt><dd>新生命的萌發與希望的延續，是回歸土地後的開始。</dd></div>
+      </dl>
+      <p>標準字以厚實、帶有燃燒感的筆畫，呈現香燃燒後留下的灰燼質感；剛硬結構結合柔和曲線，象徵傳統祭祀文化與現代永續設計的交會。筆畫末端如火舌、如花瓣——從消逝到重生，就在同一個字裡。</p>
+      <p class="pull">「讓燃燒後的灰燼化作養分，<br>在循環之中再次綻放生命。」</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 參 四神四花 ============ -->
+<section class="deities tone-dark" id="deities" data-tone="dark">
+  <div class="wrap">
+    <header class="sec-head sec-head-row">
+      <div>
+        <p class="eyebrow"><b>參</b><span>四神四花</span><em>Four Deities · Four Flowers</em></p>
+        <h2 class="display" data-split>每一位神明，<br><strong>都有一朵花。</strong></h2>
+      </div>
+      <p class="sec-sub reveal">以媽祖、財神、月老與文昌帝君為系列主題，將神明的職掌與象徵，轉譯為細緻的線稿與花語。點選神明，認識祂的祝福。</p>
+    </header>
+  </div>
+
+  <div class="dz" id="dz">
+    <ol class="dz-list" id="dzList" role="tablist" aria-label="選擇神明"></ol>
+    <div class="dz-stage" id="dzStage">
+      <span class="dz-num" id="dzNum">壹</span>
+      <img class="dz-flower" id="dzFlower" src="assets/flower-mazu.png" alt="">
+      <img class="dz-deity" id="dzDeity" src="assets/deity-mazu.png" alt="媽祖線稿">
+      <div class="dz-toggle" role="group" aria-label="切換顯示">
+        <button class="on" data-view="deity">神</button><button data-view="flower">花</button>
+      </div>
+    </div>
+    <div class="dz-info" id="dzInfo" aria-live="polite"></div>
+  </div>
+
+  <div class="wrap worry">
+    <p class="worry-q reveal"><span>最近，你在煩惱什麼？</span><em>選一個，讓我們為你找到守護的神明</em></p>
+    <div class="worry-row reveal" id="worryRow">
+      <button data-d="0">出入平安、家人健康</button>
+      <button data-d="1">剛進職場，想要好運</button>
+      <button data-d="2">在等一段好緣分</button>
+      <button data-d="3">考試季，需要專注</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 肆 線上祈願 ============ -->
+<section class="pray tone-dark" id="pray" data-tone="dark">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow"><b>肆</b><span>線上祈願</span><em>Make a Wish</em></p>
+      <h2 class="display" data-split>一縷香煙，一份心願，<br><strong>一朵希望。</strong></h2>
+    </header>
+  </div>
+  <div class="wrap pray-grid">
+    <div class="altar" id="altar">
+      <img class="altar-deity" id="altarDeity" src="assets/deity-mazu.png" alt="">
+      <div class="altar-incense" id="altarIncense">
+        <i class="ai-ember" id="aiEmber"></i>
+        <i class="ai-stick" id="aiStick"></i>
+      </div>
+      <div class="altar-burner">
+        <div class="altar-ash" id="altarAsh"></div>
+        <svg viewBox="0 0 260 90" aria-hidden="true"><path d="M8 18h244M20 18c8 40 40 60 110 60s102-20 110-60M88 78l-10 10M172 78l10 10" fill="none" stroke="currentColor" stroke-width=".9"/><path d="M60 40c25 6 45 8 70 8s45-2 70-8" fill="none" stroke="currentColor" stroke-width=".5" stroke-dasharray="1 4"/></svg>
+      </div>
+      <img class="altar-flower" id="altarFlower" src="assets/flower-mazu.png" alt="">
+      <p class="altar-status" id="altarStatus">靜心，選擇守護你的神明</p>
+    </div>
+
+    <div class="pray-panel" id="prayPanel">
+      <div class="pp-step">
+        <p class="pp-label"><b>一</b>擇神<em>Choose</em></p>
+        <div class="pp-deities" id="ppDeities" role="radiogroup" aria-label="選擇神明"></div>
+      </div>
+      <div class="pp-step">
+        <p class="pp-label"><b>二</b>許願<em>Wish</em></p>
+        <div class="pp-wishes" id="ppWishes" role="radiogroup" aria-label="祈願方向">
+          <button class="on">平安健康</button><button>財運事業</button><button>學業考試</button><button>感情姻緣</button><button>家庭和順</button><button>其他心願</button>
+        </div>
+        <textarea id="wishText" maxlength="60" rows="2" placeholder="寫下想對自己說的話（選填，60 字內）"></textarea>
+      </div>
+      <div class="pp-step">
+        <p class="pp-label"><b>三</b>點香<em>Light</em></p>
+        <button class="hold" id="holdBtn" aria-describedby="holdHint">
+          <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" class="hold-bg"/><circle cx="40" cy="40" r="37" class="hold-fg" id="holdRing"/></svg>
+          <span class="hold-txt" id="holdTxt">長按點香</span>
+        </button>
+        <p class="pp-hint" id="holdHint">按住按鈕不放，讓香慢慢點燃（鍵盤可按住空白鍵）</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 籤詩 -->
+  <div class="fortune" id="fortune" role="dialog" aria-modal="true" aria-labelledby="fTitle" hidden>
+    <div class="f-card" id="fCard">
+      <button class="f-close" id="fClose" aria-label="關閉籤詩">×</button>
+      <div class="f-head">
+        <span class="f-brand">灰燼生花 · 祈願籤</span>
+        <span class="f-no" id="fNo">第 一 籤</span>
+      </div>
+      <div class="f-body">
+        <div class="f-poem" id="fPoem"></div>
+        <div class="f-side">
+          <h3 class="f-title" id="fTitle">海上明燈</h3>
+          <p class="f-deity" id="fDeity">媽祖 · 平安健康</p>
+          <p class="f-explain" id="fExplain"></p>
+          <p class="f-wish" id="fWish"></p>
+          <div class="f-flower"><img id="fFlower" src="assets/flower-mazu.png" alt=""><div><small>此神明的代表花</small><strong id="fFlowerName">白雛菊</strong><em id="fFlowerMean">純潔、希望與守護</em></div></div>
+        </div>
+      </div>
+      <p class="f-note">此刻燃盡的香，將化為灰；而灰，將成為下一朵花的養分。</p>
+      <div class="f-actions">
+        <a class="btn btn-fill" href="#cycle" id="fToCycle">看香灰的旅程 →</a>
+        <button class="btn" id="fSave">下載・分享籤詩</button>
+        <button class="btn" id="fAgain">再次祈願</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 伍 香灰循環 ============ -->
+<section class="cycle" id="cycle" data-tone="dark">
+  <div class="cycle-sticky">
+    <div class="wrap cycle-inner">
+      <header class="cycle-head">
+        <p class="eyebrow"><b>伍</b><span>香灰循環</span><em>The Cycle</em></p>
+        <h2 class="display">從香火到土壤，<br><strong>再到新的生命。</strong></h2>
+      </header>
+      <div class="ring-wrap">
+        <svg class="ring" id="ring" viewBox="0 0 500 500" aria-hidden="true">
+          <circle cx="250" cy="250" r="200" class="ring-base"/>
+          <circle cx="250" cy="250" r="200" class="ring-prog" id="ringProg"/>
+          <circle cx="250" cy="250" r="232" class="ring-dots"/>
+          <g id="ringNodes"></g>
+          <circle r="6" class="ring-head" id="ringHead" cx="250" cy="50"/>
+        </svg>
+        <div class="ring-center">
+          <span class="rc-no" id="rcNo">01</span>
+          <span class="rc-name" id="rcName">焚香</span>
+          <span class="rc-en" id="rcEn">Burn</span>
+        </div>
+      </div>
+      <div class="cycle-text">
+        <p class="ct-step" id="ctStep">STEP 01 / 06</p>
+        <h3 class="ct-title" id="ctTitle">焚香・寄託心願</h3>
+        <p class="ct-desc" id="ctDesc"></p>
+        <div class="ct-bar"><i id="ctBar"></i></div>
+        <ol class="ct-list" id="ctList"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 陸 淨化塊 ============ -->
+<section class="block tone-light" id="block" data-tone="light">
+  <div class="wrap">
+    <header class="sec-head sec-head-row">
+      <div>
+        <p class="eyebrow"><b>陸</b><span>香灰淨化塊</span><em>Incense Ash Purifying Block</em></p>
+        <h2 class="display" data-split>以香灰為始，<br><strong>讓空間重生。</strong></h2>
+      </div>
+      <p class="sec-sub reveal">收集而來的香灰，經過篩選、調配與壓製，成為一塊 7 公分見方的淨化塊。它不說話，安靜地待在衣櫃、鞋櫃、書桌與車內，替你吸附氣味、調節濕氣。</p>
+    </header>
+
+    <div class="product">
+      <figure class="product-fig reveal" id="productFig">
+        <img src="assets/product.jpg" alt="灰燼生花香灰淨化塊與包裝情境照" loading="lazy">
+        <button class="pin" style="--x:45%;--y:46%" data-pin="0" aria-label="包裝"><i></i></button>
+        <button class="pin" style="--x:72%;--y:70%" data-pin="1" aria-label="淨化塊本體"><i></i></button>
+        <button class="pin" style="--x:68%;--y:62%" data-pin="2" aria-label="乾燥花草"><i></i></button>
+        <div class="pin-card" id="pinCard"><strong>點選圓點</strong><span>看看淨化塊的細節</span></div>
+      </figure>
+      <div class="product-copy">
+        <div class="specs reveal">
+          <div><strong>7<small>×</small>7<small>×</small>7</strong><span>尺寸 cm</span></div>
+          <div><strong>香灰</strong><span>主要原料・再生材料</span></div>
+          <div><strong>除味</strong><span>吸附空間氣味</span></div>
+          <div><strong>調濕</strong><span>調節局部濕氣</span></div>
+        </div>
+        <p class="h4 reveal">放在哪裡？</p>
+        <div class="places reveal" id="places">
+          <button class="on" data-p="0"><svg viewBox="0 0 40 40"><path d="M8 4h24v32H8zM20 4v32M17 18v4M23 18v4M8 36l-2 2M32 36l2 2"/></svg>衣櫃</button>
+          <button data-p="1"><svg viewBox="0 0 40 40"><path d="M6 8h28v26H6zM6 21h28M10 14h20M10 27h20"/></svg>鞋櫃</button>
+          <button data-p="2"><svg viewBox="0 0 40 40"><path d="M4 18h32M8 18v16M32 18v16M12 18V8h10v10M26 14l4-6"/></svg>書桌</button>
+          <button data-p="3"><svg viewBox="0 0 40 40"><path d="M5 26l4-10c1-3 3-4 6-4h10c3 0 5 1 6 4l4 10v6H5zM5 26h30M11 32v3M29 32v3"/><circle cx="11" cy="28" r="1.5"/><circle cx="29" cy="28" r="1.5"/></svg>車內</button>
+        </div>
+        <p class="place-txt" id="placeTxt">衣物收納處容易悶濕，淨化塊吸附異味、調節濕氣，讓衣物保持乾爽。</p>
+        <p class="disclaimer">＊產品為畢業專題設計成果，實際成分、功效與使用方式以最終打樣與測試結果為準。</p>
+      </div>
+    </div>
+
+    <!-- 四款神明包裝 -->
+    <div class="editions">
+      <p class="h4 reveal">四款祝福 · 四種花　<small style="font-size:.7em;letter-spacing:.2em;color:#8b867e">封面與展開</small></p>
+      <div class="ed-grid" id="edGrid"></div>
+    </div>
+
+    <!-- 禮盒 -->
+    <div class="giftbox">
+      <div class="gb-copy">
+        <p class="eyebrow eyebrow-sm"><span>雙層故事禮盒</span><em>The Story Gift Box</em></p>
+        <h3 class="h2 reveal">打開禮盒，<br>讓故事繼續生長。</h3>
+        <p class="reveal">禮盒不只是容器，而是循環體驗的一部分。上層以神明故事做成立體紙景；下層收納淨化塊、種子、土壤與驅蟲粉。淨化塊用完敲碎作為養分，盒子本身也能化為花盆。</p>
+        <div class="gb-tabs" id="gbTabs">
+          <button class="on" data-l="0"><b>上層</b>故事場景</button>
+          <button data-l="1"><b>中層</b>分隔板</button>
+          <button data-l="2"><b>下層</b>產品收納</button>
+        </div>
+        <p class="gb-desc" id="gbDesc">神明故事的立體紙景，以前、中、後景堆疊出場景層次；開盒之後，紙景仍可留作展示與收藏。</p>
+      </div>
+      <div class="gb-stage" id="gbStage" aria-hidden="true">
+        <div class="gb-3d" id="gb3d">
+          <div class="gb-layer gb-l0" data-l="0"><span>故事場景</span><svg viewBox="0 0 300 200"><path d="M20 160c40-30 70-10 100-40s60-60 90-30 50 40 70 30M40 170h220M70 120v40M80 110v50M220 100v60M230 90v70" /><path d="M120 60c10-20 30-20 40 0M135 40l5-12 5 12"/></svg></div>
+          <div class="gb-layer gb-l1" data-l="1"><span>分隔板</span></div>
+          <div class="gb-layer gb-l2" data-l="2"><span>產品收納</span><div class="gb-items"><i></i><i></i><i></i><i class="r"></i></div></div>
+          <div class="gb-base"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pack-row">
+      <figure class="reveal"><img src="assets/giftbox.jpg" alt="禮盒外觀：黑色紙材與金色廟宇線稿" loading="lazy"><figcaption>禮盒外觀｜黑色紙材・金色廟宇線稿</figcaption></figure>
+      <figure class="reveal"><img src="assets/package-back.jpg" alt="禮盒背面資訊版面" loading="lazy"><figcaption>禮盒背面｜成分與循環說明</figcaption></figure>
+      <div class="bug reveal">
+        <p class="eyebrow eyebrow-sm"><span>延伸產品</span><em>Natural Repellent</em></p>
+        <h4>香灰驅蟲粉</h4>
+        <p>香灰富含鉀、磷、鈣等礦物質，園藝中常作為速效肥與天然驅蟲材料。包裝以臺灣傳統符咒為發想，每一款都承載神明的守護寓意。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 結語 ============ -->
+<section class="finale tone-light" id="finale" data-tone="light">
+  <div class="finale-flowers"><img src="assets/flowers-four.png" alt="四神明代表花：白雛菊、金盞花、滿天星、勿忘草" loading="lazy"></div>
+  <div class="finale-copy">
+    <p class="eyebrow eyebrow-c"><span>A New Life for What Remains</span></p>
+    <h2 class="display display-c" data-split>灰燼是終點，<br><strong>也是花開的起點。</strong></h2>
+    <p class="finale-p reveal">從信仰到生活，從灰燼到新生，最終回歸自然。<br>讓傳統延續，讓資源循環。</p>
+    <a class="btn btn-fill reveal" href="#pray">為自己許一個願 →</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <img src="assets/logo-dark.png" alt="灰燼生花" class="foot-logo">
+    <div>
+      <p class="foot-t">以循環設計延續灰燼價值</p>
+      <p>祭祀廢棄香灰與環境永續議題設計研究</p>
+    </div>
+    <div>
+      <p class="foot-t">灰燼生花 Ashes into Bloom</p>
+      <p>李昕璇・俞婷枚・梁妤婕</p>
+    </div>
+    <div>
+      <p class="foot-t">中國科技大學 視覺傳達設計系</p>
+      <p>第二十一屆畢業專題</p>
+    </div>
+  </div>
+  <p class="wrap foot-b"><span>ASHES INTO BLOOM · GRADUATION PROJECT 2026</span><span>網站內容與產品為專題設計示意，實際以成果展為準</span></p>
+</footer>
+
+<script src="slip-card.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

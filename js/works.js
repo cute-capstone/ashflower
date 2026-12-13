@@ -129,9 +129,7 @@ function buildShelf() {
     <div class="sx-f sx-edge"></div>
     <div class="sx-f sx-top"></div>
     <div class="sx-f sx-spine"><i></i></div>
-    <div class="sx-f sx-front" style="background-image:url(${b.cover})">
-      <div class="sx-label"><b>${b.glyph}</b><span>${b.god}書冊</span></div>${BIND[b.id]}<i class="sx-sheen"></i>
-    </div>
+    <div class="sx-f sx-front"><div class="sx-cv" style="width:${b.mm[0] * 10}px;height:${b.mm[1] * 10}px;transform:scale(${K / 10})">${window.BOOK.coverArt(b)}</div></div>
   </div><i class="sx-shadow" style="--w:${w}px"></i></div>
   <div class="sh-meta"><strong>${b.god}《${b.glyph}》</strong><span>${b.mm[0]} × ${b.mm[1]} mm・${b.label}</span><span>${b.fold}</span>
   <i aria-hidden="true">${SWATCH[b.id].map(c => `<em style="background:${c}"></em>`).join("")}</i></div></button>`; }).join("");

@@ -78,16 +78,31 @@ function ean13(d12) {
 /* 序詩節奏：[字級, 起筆高度(mm), 與下一行間距(mm), 濃度]——大小與行距不一，讀起來像香煙一縷一縷慢下來 */
 const PR = [[5.8, 0, 12, 1], [3.8, 16, 5, .88], [3.8, 28, 14, .82], [4.4, 6, 6, .9], [3.6, 38, 5, .75], [3.6, 50, 15, .7], [3.5, 66, 17, .6], [5.2, 30, 0, 1]];
 
+/* ---------- 封面（書架與閱讀器共用；1em = 1mm） ---------- */
+function yunFib() {
+  let z = 11, r = () => ((z = (z * 9301 + 49297) % 233280) / 233280), d = "";
+  for (let k = 0; k < 110; k++) { const x = r() * 110, y = r() * 170, l = 8 + r() * 30, a = (r() - .5) * 1.6, c1 = (r() - .5) * 10;
+    d += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}q${(l / 2 * Math.cos(a) + c1).toFixed(1)} ${(l / 2 * Math.sin(a) - c1 / 2).toFixed(1)} ${(l * Math.cos(a)).toFixed(1)} ${(l * Math.sin(a)).toFixed(1)}" stroke-width="${(.08 + r() * .22).toFixed(2)}" opacity="${(.08 + r() * .22).toFixed(2)}"/>`; }
+  return `<svg viewBox="0 0 110 170" preserveAspectRatio="none" fill="none" stroke="#f3efe7" stroke-linecap="round">${d}</svg>`;
+}
+function coverArt(b) {
+  const V = { mazu: "卷一", wenchang: "卷二", yuelao: "卷三" }[b.id];
+  const lab = `<div class="cva-lab"><b class="foil">${b.glyph}</b><i class="cva-rule"></i><span class="foil">${b.god}書冊</span><em class="foil">${V}</em></div>`;
+  const ex = {
+    mazu: `<i class="cva-hinge"></i><div class="cva-hole"><i></i></div><p class="cva-en foil">TIDE・MAZU</p>`,
+    wenchang: `<i class="cva-hinge"></i><div class="cva-band"><span>${b.temple}香灰</span><b>經摺裝</b><i class="cva-seal">墨</i></div>`,
+    yuelao: `<div class="cva-yun">${yunFib()}</div><div class="cva-thread">${[12, 37, 63, 88].map(y => `<i style="top:${y}%"></i>`).join("")}<b></b></div><i class="cva-tail"><u></u></i>`
+  }[b.id];
+  return `<div class="cva ${b.id}"><img class="cv-img" src="${b.cover}" alt="" draggable="false"><i class="cva-grain"></i>${ex}${lab}<p class="cva-mk foil">灰燼生花</p><i class="cva-sheen"></i></div>`;
+}
+
 /* ---------- 頁面 ---------- */
 function pages(b) {
   const L = LOOK[b.id], pg = [];
   const add = (cls, h, paper = L.paper) => pg.push(P(cls, h, paper));
 
   // 00 封面（在左側，書脊在右）
-  add("cover", `<img class="cv-img" src="${b.cover}" alt="" draggable="false">
-    <div class="tq"><span class="tq-g">${b.glyph}</span><span class="tq-t">${b.god}書冊</span><span class="tq-s">${tv(b.sub)}</span></div>
-    <div class="cv-mark">灰燼生花</div>
-    ${b.id === "wenchang" ? `<div class="band"><span>經摺裝・${b.temple}</span></div>` : `<div class="bind ${b.id}">${"<i></i>".repeat(4)}</div>`}`, "c");
+  add("cover", coverArt(b), "c");
 
   // 01 扉頁：右 盲壓大字／左 牌記
   add("fly", `<div class="emb">${b.glyph}</div><p class="fly-s">${tv(b.motto)}</p>`);
@@ -418,5 +433,5 @@ function scrollToBook() {
 }
 // 閱讀時淡出右側香條與左下香爐，避免擋住翻頁
 new IntersectionObserver(es => es.forEach(e => document.body.classList.toggle("reading", e.intersectionRatio > .55)), { threshold: [0, .55, 1] }).observe(stage);
-return { open, go, turn, scrollToBook, get state() { return { id: book.id, s, unfolded, single, half }; } };
+return { open, go, turn, scrollToBook, coverArt, get state() { return { id: book.id, s, unfolded, single, half }; } };
 })();

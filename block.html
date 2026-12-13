@@ -128,6 +128,21 @@
     </div>
   </section>
 
+  <!-- 你的那一塊（全站的香累積的灰） -->
+  <section class="mine light" id="mine" data-tone="light">
+    <div class="wrap mine-in">
+      <div class="mine-txt">
+        <p class="eyebrow"><span>你的那一塊</span><em>Your Block</em></p>
+        <h2 class="h2 reveal">你在這個網站燒掉的香，<br>都在這裡。</h2>
+        <p class="muted reveal" id="mineLead">左下角的小香爐裡，一直有一炷香在燒。它留下的灰會存進這塊 7 × 7 × 7 公分的淨化塊——一格約一公克。</p>
+        <div class="mine-stats" id="mineStats"></div>
+        <p class="mine-note small">示意換算：一炷線香約留下 0.4 g 灰；以 1 cm³ ≈ 1 g 計，一塊淨化塊約需 343 g，也就是大約 858 炷香。一個人燒不滿一塊，所以我們向廟宇收灰。</p>
+        <p class="mine-act"><button class="btn" id="mineOpen">打開我的香爐</button></p>
+      </div>
+      <div class="mine-cube" id="mineCube" aria-label="淨化塊 343 格，已填滿的格數代表你累積的灰"></div>
+    </div>
+  </section>
+
   <!-- 圖庫 -->
   <section class="gal" data-tone="dark">
     <div class="wrap">
@@ -137,9 +152,10 @@
   </section>
   <dialog class="lb" id="lb"><button class="lb-x" id="lbX" aria-label="關閉">×</button><img id="lbImg" alt=""><p id="lbCap"></p><button class="lb-p" id="lbP" aria-label="上一張">←</button><button class="lb-n" id="lbN" aria-label="下一張">→</button></dialog>
 
-  <a class="next" href="about.html" data-cur="下一章"><small>NEXT CHAPTER ・ 陸</small><strong>關於專題</strong><em>About the Project</em></a>
+  <a class="next" href="works.html" data-cur="下一章"><small>NEXT CHAPTER ・ 陸</small><strong>印刷作品</strong><em>Print Works</em></a>
 </main>
 <script src="js/common.js"></script>
 <script src="js/block.js"></script>
+<script src="js/mine.js"></script>
 </body>
 </html>

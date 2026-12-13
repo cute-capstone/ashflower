@@ -15,7 +15,8 @@ const PAGES = [
   { id: "pray", href: "pray.html", no: "參", name: "祈願殿", en: "The Shrine" },
   { id: "cycle", href: "cycle.html", no: "肆", name: "循環工坊", en: "Workshop" },
   { id: "block", href: "block.html", no: "伍", name: "淨化塊", en: "The Block" },
-  { id: "about", href: "about.html", no: "陸", name: "關於專題", en: "About" }
+  { id: "works", href: "works.html", no: "陸", name: "印刷作品", en: "Print Works" },
+  { id: "about", href: "about.html", no: "柒", name: "關於專題", en: "About" }
 ];
 const DEITIES = [
   { id: "mazu", name: "媽祖", en: "Mazu", enFull: "Guardian of the Sea", num: "壹", color: "#5fb3c2",
@@ -243,4 +244,7 @@ requestAnimationFrame(onScroll);
 
 /* ======================= 匯出 ======================= */
 window.ASH = { $, $$, RM, clamp, lerp, DEITIES, PAGES, spawn, burst, setEmitter, emitters, state, observe, splitChars, scatterText, countUp, onScroll: f => scrollHooks.push(f), refresh: onScroll, mouse };
+
+/* 全站的香：左下角一炷會燒完的香（js/incense.js） */
+if (!document.body.hasAttribute("data-noincense")) { const s = document.createElement("script"); s.src = "js/incense.js"; s.defer = true; document.body.append(s); }
 })();

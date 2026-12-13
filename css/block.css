@@ -219,3 +219,24 @@
   .ubt strong{letter-spacing:.08em}
   .ubt b{min-width:22px}
 }
+
+/* 你的那一塊：全站的香累積的灰 */
+.mine{padding:clamp(90px,11vw,150px) 0;background:var(--paper)}
+.mine-in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.mine-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-l);border:1px solid var(--line-l);margin:28px 0 16px}
+.mine-stats div{background:var(--paper);padding:16px 14px}
+.mine-stats b{display:block;font-family:var(--latin);font-weight:400;font-size:34px;line-height:1.05}
+.mine-stats span{font-size:11.5px;letter-spacing:.12em;color:#6c6760}
+.mine-note{line-height:2;max-width:520px;color:#6c6760}
+.mine-act{margin-top:22px}
+.mine-cube{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.mc-layer{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;aspect-ratio:1;position:relative}
+.mc-layer i{background:rgba(20,19,18,.07);transition:background .6s}
+.mc-layer i.on{background:#8b867e}
+.mc-layer i.on.new{background:#d9774a}
+.mc-layer small{position:absolute;left:0;right:0;top:calc(100% + 4px);text-align:center;font-size:9.5px;letter-spacing:.1em;color:#8b867e}
+.mine-cube{grid-template-columns:repeat(4,1fr);row-gap:26px}
+.mine-slips{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:6px;font-size:12.5px}
+.mine-slips li{padding:8px 12px;border-left:3px solid var(--c);background:rgba(20,19,18,.04)}
+.mine-slips b{font-family:var(--serif);letter-spacing:.12em;margin-right:8px}
+@media (max-width:900px){.mine-in{grid-template-columns:1fr}}

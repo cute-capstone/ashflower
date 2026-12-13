@@ -75,7 +75,10 @@
 .bl-copy .why{font-family:var(--serif);font-weight:300;font-size:17px;color:var(--paper);line-height:2.1}
 
 /* 參拜小知識 */
-.visit{width:min(1240px,100% - var(--gut)*2);margin:0 auto;padding:clamp(60px,8vw,110px) 0 clamp(100px,12vw,160px);display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-d)}
+.visit{width:min(1240px,100% - var(--gut)*2);margin:0 auto;padding:clamp(60px,8vw,110px) 0 clamp(100px,12vw,160px);display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-d)}
+.visit .vb{position:relative;overflow:hidden}
+.visit .vb img{position:absolute;right:-18px;bottom:-30px;width:90px;opacity:.35;transform:rotate(8deg);pointer-events:none;transition:.6s}
+.visit .vb:hover img{opacity:.7;transform:rotate(3deg) translateY(-8px)}
 .visit>div{padding:26px 26px 0 0}
 .visit>div+div{padding-left:26px;border-left:1px solid var(--line-d)}
 .visit small{font-size:10.5px;letter-spacing:.36em;color:var(--c)}

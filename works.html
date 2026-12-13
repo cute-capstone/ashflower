@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121110">
+<title>印刷作品｜灰燼生花</title>
+<meta name="description" content="灰燼生花的三折頁與三本神明書冊：可以摺的三折頁、三種尺寸與材質的書冊、拉頁設計，以及從書裡延伸出來的供桌、參拜路線與廟誌。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@200;300;400;600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/works.css">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body data-page="works" data-tone="dark">
+<main>
+  <section class="chap" data-tone="dark">
+    <span class="chap-num" aria-hidden="true">陸</span>
+    <div class="chap-body">
+      <p class="eyebrow"><b>陸</b><span>印刷作品</span><em>Print Works</em></p>
+      <h1 class="display" data-split>把灰，<br><strong>印成可以翻的東西。</strong></h1>
+      <p class="chap-sub reveal">一張會「燒」的三折頁，三本尺寸、紙張、翻法都不一樣的神明書冊。這一章可以摺、可以翻、可以拉開；讀完書，再把書裡的供桌、參拜路線與禁忌，拿到網頁上實際走一遍。</p>
+      <div class="chap-meta reveal"><span>三折頁<b>一張・三摺</b></span><span>書冊<b>三本・三種尺寸</b></span><span>拉頁<b>橫拉・上拉・對開</b></span></div>
+    </div>
+    <nav class="wk-jump reveal" aria-label="本章段落">
+      <a href="#tri"><b>01</b>三折頁</a><a href="#shelf"><b>02</b>書冊</a><a href="#temples"><b>03</b>三座廟</a><a href="#altar"><b>04</b>供桌</a><a href="#route"><b>05</b>參拜路線</a><a href="#taboo"><b>06</b>禁忌</a>
+    </nav>
+  </section>
+
+  <!-- 01 三折頁 -->
+  <section class="tri" id="tri" data-tone="dark">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="eyebrow"><span>一摺・一炷香</span><em>The Tri-fold</em></p>
+          <h2 class="display" data-split>闔上是一炷香，<br><strong>打開是灰的一生。</strong></h2>
+        </div>
+        <div class="sec-side reveal">
+          <p class="muted">封面上的香頭是一個模切小孔，光從孔裡透出來，像香還在燒。三片寬度不同（86・99・96 mm），闔上時右側露出一條「香灰六階」色票，不用打開就知道這是一本講灰的摺頁。</p>
+          <p class="how">拖動下方滑桿摺起／攤開，或點「翻到背面」看外側</p>
+        </div>
+      </header>
+
+      <div class="tf-stage" id="tfStage">
+        <div class="tf-scene" id="tfScene">
+          <div class="tf" id="tf">
+            <div class="tfp tf-b" id="tfB"><div class="tff tf-in" data-face="B-in"></div><div class="tff tf-out" data-face="B-out"></div></div>
+            <div class="tfp tf-a" id="tfA"><div class="tff tf-in" data-face="A-in"></div><div class="tff tf-out" data-face="A-out"></div></div>
+            <div class="tfp tf-c" id="tfC"><div class="tff tf-in" data-face="C-in"></div><div class="tff tf-out" data-face="C-out"></div></div>
+          </div>
+        </div>
+        <div class="tf-ctrl">
+          <label class="tf-range"><span>攤開</span><input type="range" id="tfRange" min="0" max="100" value="0" aria-label="摺起程度"><span>闔上</span></label>
+          <div class="tf-btns">
+            <button class="pill" data-tf="0">全部攤開</button>
+            <button class="pill" data-tf="50">摺一半</button>
+            <button class="pill" data-tf="100">闔上</button>
+            <button class="pill pill-on" id="tfFlip" aria-pressed="false">翻到背面</button>
+            <button class="pill" id="tfFlat" aria-pressed="false">看印刷展開圖</button>
+          </div>
+        </div>
+        <div class="tf-flat" id="tfFlat2" hidden>
+          <figure><figcaption>外側（印刷面一）：內摺封底｜封底｜封面</figcaption><div class="tf-row" id="tfRowOut"></div></figure>
+          <figure><figcaption>內側（印刷面二）：灰去了哪裡｜灰如何重塑｜灰變成什麼</figcaption><div class="tf-row" id="tfRowIn"></div></figure>
+        </div>
+      </div>
+
+      <div class="spec reveal" id="triSpec"></div>
+    </div>
+  </section>
+
+  <!-- 02 書架 -->
+  <section class="shelf" id="shelf" data-tone="dark">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="eyebrow"><span>三本書・三種翻法</span><em>Three Books</em></p>
+          <h2 class="display" data-split>每一位神明，<br><strong>都有自己的書形。</strong></h2>
+        </div>
+        <div class="sec-side reveal">
+          <p class="muted">原本三本都是 A5、同一套版型。我們讓書的「形狀」先說故事：媽祖是一條航線、文昌是一支筆、月老是一個圓滿的方。書架上依真實比例擺放，點一本拿下來翻。</p>
+          <p class="how">點一本書，下方會打開；有拉頁的跨頁會出現「拉開」</p>
+        </div>
+      </header>
+      <div class="sh-row" id="shRow"></div>
+    </div>
+
+    <div class="reader" id="reader">
+      <div class="wrap rd-head">
+        <div class="rd-title" id="rdTitle"></div>
+        <div class="rd-tabs" id="rdTabs" role="tablist" aria-label="選擇書冊"></div>
+      </div>
+      <div class="rd-stage" id="rdStage">
+        <button class="rd-nav rd-prev" id="rdPrev" aria-label="上一頁">←</button>
+        <div class="bk-wrap" id="bkWrap"><div class="bk" id="bk"></div></div>
+        <button class="rd-nav rd-next" id="rdNext" aria-label="下一頁">→</button>
+      </div>
+      <div class="wrap rd-bar">
+        <span class="rd-count" id="rdCount"></span>
+        <button class="fold-btn" id="foldBtn" hidden></button>
+        <div class="rd-thumbs" id="rdThumbs"></div>
+      </div>
+      <div class="wrap rd-notes" id="rdNotes"></div>
+    </div>
+  </section>
+
+  <!-- 03 三座廟 -->
+  <section class="temples light" id="temples" data-tone="light">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="eyebrow"><span>從書裡走出來</span><em>Three Temples</em></p>
+          <h2 class="display" data-split>三座廟，<br><strong>三個年份。</strong></h2>
+        </div>
+        <div class="sec-side reveal">
+          <p class="muted">書冊裡每一本都從一座真實的廟開始。把三本書攤在同一條時間軸上，就是一百年的香火。</p>
+          <p class="how">點一座廟，讀它的故事；停在下方的器物上，看它象徵什麼</p>
+        </div>
+      </header>
+      <div class="tl" id="tl"></div>
+      <div class="tl-detail" id="tlDetail"></div>
+    </div>
+  </section>
+
+  <!-- 04 供桌 -->
+  <section class="altar" id="altar" data-tone="dark">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="eyebrow"><span>供品宜忌</span><em>Set the Altar</em></p>
+          <h2 class="display" data-split>擺一張供桌，<br><strong>別放錯了。</strong></h2>
+        </div>
+        <div class="sec-side reveal">
+          <p class="muted">書裡的「供品指南」與「不宜」兩頁，變成一張可以擺的桌子。不同神明喜歡的東西不一樣——給文昌的蔥是「聰明」，給月老的檸檬卻是「酸楚」。</p>
+          <p class="how">先選神明，再把下方的供品點上桌；放錯了會被劃上一道紅</p>
+        </div>
+      </header>
+      <div class="al-tabs" id="alTabs" role="tablist" aria-label="選擇神明"></div>
+      <div class="al-table" id="alTable">
+        <img class="al-burner" src="assets/print/mz-o4.webp" alt="" aria-hidden="true">
+        <div class="al-slots" id="alSlots"></div>
+        <p class="al-msg" id="alMsg" aria-live="polite"></p>
+      </div>
+      <div class="al-tray" id="alTray"></div>
+    </div>
+  </section>
+
+  <!-- 05 參拜路線 -->
+  <section class="route light" id="route" data-tone="light">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="eyebrow"><span>參拜攻略</span><em>The Route</em></p>
+          <h2 class="display" data-split>一炷香，<br><strong>就是一條路線。</strong></h2>
+        </div>
+        <div class="sec-side reveal">
+          <p class="muted">書冊把參拜順序畫在一根斜放的香上：入口在香頭，出口在香腳。在這裡，香會一站一站燒下去。</p>
+          <p class="how">選一座廟，按「下一站」讓香往下燒</p>
+        </div>
+      </header>
+      <div class="ro-tabs" id="roTabs" role="tablist" aria-label="選擇廟宇"></div>
+      <div class="ro" id="ro">
+        <svg class="ro-svg" id="roSvg" viewBox="0 0 1000 560" aria-hidden="true"></svg>
+        <div class="ro-card" id="roCard" aria-live="polite"></div>
+      </div>
+      <div class="ro-ctrl"><button class="pill" id="roBack">上一站</button><button class="pill pill-on" id="roNext">下一站</button></div>
+    </div>
+  </section>
+
+  <!-- 06 禁忌 -->
+  <section class="taboo" id="taboo" data-tone="dark">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="eyebrow"><span>進廟之前</span><em>Taboos</em></p>
+          <h2 class="display" data-split>先知道，<br><strong>哪些不要做。</strong></h2>
+        </div>
+        <p class="how reveal">點一張卡，劃掉它</p>
+      </header>
+      <div class="tb-cards" id="tbCards"></div>
+      <ol class="tb-list" id="tbList"></ol>
+    </div>
+  </section>
+
+  <a class="next" href="about.html" data-cur="下一章"><small>NEXT CHAPTER ・ 柒</small><strong>關於專題</strong><em>About</em></a>
+</main>
+<script src="js/common.js"></script>
+<script src="js/print-data.js"></script>
+<script src="js/works.js"></script>
+</body>
+</html>

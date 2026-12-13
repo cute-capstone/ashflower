@@ -58,6 +58,7 @@ const MORE = {
 };
 
 /* ---------- 建立每位神明的段落 ---------- */
+const BOOK = { mazu: ["潮", "廟誌、進香路線拉頁、行器、供品宜忌與參拜攻略，收在一本 A5 書冊裡。", "mz"], wenchang: ["墨", "長窄如一卷書；往上拉開，文昌塔一層層長高。", "wc"], yuelao: ["緣", "正方形、紅線裝訂；打開雙門，兩隻手的紅線才相連。", "yl"] };
 const list = $("#dList"), side = $("#dside"), jump = $("#chapJump");
 DEITIES.forEach((d, i) => {
   const m = MORE[d.id];
@@ -101,6 +102,7 @@ DEITIES.forEach((d, i) => {
     <div><small>代表廟宇</small><h4>${d.temple}</h4><p>${m.temple}</p></div>
     <div><small>祈求</small><h4>${d.duty.split("・").slice(0, 3).join("、")}</h4><p>${m.custom}</p></div>
     <div><small>在祈願殿</small><h4>向${d.name}許一個願</h4><p>選擇${d.name}點香、擲筊、求籤，抽出屬於你的${d.flower}籤詩。</p><a href="pray.html#${d.id}">前往祈願殿 →</a></div>
+    ${BOOK[d.id] ? `<div class="vb"><small>書冊</small><h4>翻開《${BOOK[d.id][0]}》</h4><p>${BOOK[d.id][1]}</p><a href="works.html?book=${d.id}#shelf">打開書冊 →</a><img src="assets/print/${BOOK[d.id][2]}-cover.webp" alt="" loading="lazy"></div>` : `<div class="vb"><small>供桌</small><h4>擺一張供桌</h4><p>不同神明喜歡的供品不一樣。去印刷作品頁，替其他三位神明擺一桌。</p><a href="works.html#altar">去擺供桌 →</a></div>`}
   </div>`;
   list.append(sec);
   side.insertAdjacentHTML("beforeend", `<a href="#${d.id}" style="--c:${d.color}">${d.name}</a>`);

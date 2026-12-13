@@ -17,7 +17,8 @@ $("#dc").innerHTML = DEITIES.map(d => `<div style="--c:${d.color}"><i></i><p sty
 const wt = $("#wt"), big = $("#tyBig"), sc = $("#tyScale");
 sc.innerHTML = [200, 300, 400, 600, 900].map(w => `<span style="font-weight:${w}" data-w="${w}">灰<small>${w}</small></span>`).join("");
 const setW = v => { big.style.setProperty("--w", v); $("#wtV").textContent = v; $$("span", sc).forEach(s => s.classList.toggle("on", +s.dataset.w === +v)); };
-wt.addEventListener("input", () => setW(wt.value)); $$("span", sc).forEach(s => s.addEventListener("mouseenter", () => { wt.value = s.dataset.w; setW(s.dataset.w); }));
+wt.addEventListener("input", () => setW(wt.value)); $$("span", sc).forEach(s => { const f = () => { wt.value = s.dataset.w; setW(s.dataset.w); }; s.addEventListener("mouseenter", f); s.addEventListener("click", f); });
+document.querySelectorAll("#nm button").forEach(b => b.addEventListener("click", () => { const on = !b.classList.contains("on"); document.querySelectorAll("#nm button").forEach(x => x.classList.remove("on")); b.classList.toggle("on", on); }));
 setW(900);
 
 const WK = [["品牌識別", "標誌、灰之六色、四神色與字體系統。", "index.html", "首頁"], ["主視覺海報", "燃燒中的「燼」字，香灰與火的質地。", "block.html", "淨化塊・圖庫"],

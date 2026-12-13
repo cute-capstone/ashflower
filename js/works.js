@@ -116,7 +116,7 @@ const THICK = { mazu: 7, wenchang: 11, yuelao: 8 };       // 書背厚度（公�
 const SWATCH = { mazu: ["#1a1918", "rgba(236,232,225,.35)", "#5fb3c2"], wenchang: ["#121110", "#ebe6dc", "#a8382a"], yuelao: ["#1a1918", "rgba(236,232,225,.5)", "#b3332a"] };
 const BIND = {
   mazu: `<i class="sx-stitch">${"<i></i>".repeat(5)}</i>`,
-  wenchang: `<i class="sx-band"><span>經摺裝</span></i>`,
+  wenchang: `<i class="sx-band"><span>落筆成字</span><span>由墨成章</span></i>`,
   yuelao: `<i class="sx-stitch red">${"<i></i>".repeat(4)}</i><i class="sx-tail"></i>`
 };
 function buildShelf() {

@@ -437,3 +437,9 @@ section.tri,section.shelf,section.temples,section.altar,section.route,section.ta
 .yuelao .sx-front::after{content:"";position:absolute;left:0;top:0;bottom:0;right:9%;background:rgba(236,232,225,.13);box-shadow:1px 0 3px rgba(0,0,0,.35),inset -1px 0 0 rgba(255,255,255,.2)}
 .sx-label{z-index:2}
 .sx-label b{font-size:1.45em}
+.sx-band{display:flex;flex-direction:row-reverse;justify-content:flex-start;gap:.35em;padding:0 22% 0 0;background:#a5352a;place-items:initial;align-items:center}
+.sx-band span{writing-mode:vertical-rl;font-size:.36em;letter-spacing:.35em;color:#f3e7d3;font-weight:600}
+.sx-band span+span{opacity:.85}
+.sx-label{padding:.55em 0 .6em;gap:.25em}
+.sx-label b{font-size:1.4em;padding-bottom:.18em;border-bottom:.03em solid rgba(41,35,30,.5)}
+.sx-label span{font-size:.5em;letter-spacing:.6em;font-weight:600}

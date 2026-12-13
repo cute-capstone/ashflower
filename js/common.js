@@ -216,10 +216,13 @@ function scatterText(el) {
       n.replaceWith(f); } else if (n.nodeType === 1 && n.tagName !== "BR") walk(n); });
   walk(el);
   let raf = 0;
-  addEventListener("pointermove", e => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0;
+  const blow = e => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0;
     chars.forEach(s => { const r = s.getBoundingClientRect(), dx = r.left + r.width / 2 - e.clientX, dy = r.top + r.height / 2 - e.clientY, d = Math.hypot(dx, dy), R = 150;
       if (d < R) { const k = (1 - d / R); s.style.transform = `translate(${dx / d * k * 40 || 0}px,${(dy / d * k * 40 || 0) - k * 30}px) rotate(${dx * k * .2}deg)`; s.style.opacity = 1 - k * .75; s.style.filter = `blur(${k * 5}px)`; }
-      else { s.style.transform = ""; s.style.opacity = ""; s.style.filter = ""; } }); }); }, { passive: true });
+      else { s.style.transform = ""; s.style.opacity = ""; s.style.filter = ""; } }); }); };
+  const calm = () => chars.forEach(x => { x.style.transform = ""; x.style.opacity = ""; x.style.filter = ""; });
+  addEventListener("pointermove", blow, { passive: true });
+  el.addEventListener("pointerdown", e => { blow(e); if (e.pointerType !== "mouse") setTimeout(calm, 1100); });
 }
 $$("[data-scatter]").forEach(scatterText);
 

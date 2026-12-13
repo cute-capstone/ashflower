@@ -49,7 +49,6 @@ ORDER.forEach(id => {
   b.style.setProperty("--c", d.color); b.dataset.i = i;
   b.innerHTML = `<img class="g-f" src="assets/flower-${d.id}.png" alt=""><img class="g-d" src="assets/deity-${d.id}.png" alt=""><span>${d.short}</span><strong>${d.name}</strong><em>${d.duty}</em>`;
   b.addEventListener("click", () => pickGod(i));
-  b.addEventListener("dblclick", () => { pickGod(i); go(2); });
   gods.append(b);
 });
 function pickGod(i) {

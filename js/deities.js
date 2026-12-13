@@ -190,7 +190,8 @@ mx.innerHTML = `<thead><tr><th></th>${DEITIES.map((d, i) => `<th data-c="${i}" s
 <tbody>${ROWS.map(([k, f]) => `<tr><th scope="row">${k}</th>${DEITIES.map((d, i) => `<td data-c="${i}" style="--c:${d.color}">${f(d)}</td>`).join("")}</tr>`).join("")}</tbody>`;
 $$("[data-c]", mx).forEach(c => {
   c.addEventListener("mouseenter", () => $$(`[data-c="${c.dataset.c}"]`, mx).forEach(x => x.classList.add("col-on")));
-  c.addEventListener("mouseleave", () => $$(".col-on", mx).forEach(x => x.classList.remove("col-on")));
+  c.addEventListener("mouseleave", () => { if (!c.classList.contains("pin")) $$(".col-on", mx).forEach(x => x.classList.remove("col-on")); });
+  c.addEventListener("click", () => { const on = !c.classList.contains("pin"); $$(".pin", mx).forEach(x => x.classList.remove("pin")); $$(".col-on", mx).forEach(x => x.classList.remove("col-on")); if (on) { c.classList.add("pin"); $$(`[data-c="${c.dataset.c}"]`, mx).forEach(x => x.classList.add("col-on")); } });
 });
 
 // 由其他頁帶 #id 進來時，加一點煙

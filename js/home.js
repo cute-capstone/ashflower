@@ -76,6 +76,7 @@ $$("#tocList a").forEach(a => {
   a.addEventListener("mouseenter", () => { pimg.src = a.dataset.img; prev.classList.toggle("dk", a.hasAttribute("data-dark")); prev.classList.add("show"); });
   a.addEventListener("mouseleave", () => prev.classList.remove("show"));
 });
+if (matchMedia("(hover:none)").matches) $$("#tocList a").forEach(a => { const im = document.createElement("img"); im.className = "toc-th"; im.src = a.dataset.img; im.alt = ""; im.loading = "lazy"; a.append(im); });
 addEventListener("pointermove", e => { tx = e.clientX + 170; ty = e.clientY; }, { passive: true });
 (function pl() { px += (tx - px) * .12; py += (ty - py) * .12; prev.style.left = px + "px"; prev.style.top = py + "px"; requestAnimationFrame(pl); })();
 

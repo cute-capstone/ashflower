@@ -83,7 +83,7 @@ function yunFib() {
   let z = 11, r = () => ((z = (z * 9301 + 49297) % 233280) / 233280), d = "";
   for (let k = 0; k < 90; k++) { const x = r() * 120, y = r() * 170, l = 10 + r() * 30, a = r() * 6.28;
     const p = [0, 1, 2, 3].map(i => [x + Math.cos(a + (r() - .5) * 1.8) * l * i / 3, y + Math.sin(a + (r() - .5) * 1.8) * l * i / 3]);
-    d += `<path d="M${p[0].map(v => v.toFixed(1))}C${p[1].map(v => v.toFixed(1))} ${p[2].map(v => v.toFixed(1))} ${p[3].map(v => v.toFixed(1))}" stroke-width="${(.08 + r() * .18).toFixed(2)}" opacity="${(.06 + r() * .14).toFixed(2)}"/>`; }
+    d += `<path d="M${p[0].map(v => v.toFixed(1))}C${p[1].map(v => v.toFixed(1))} ${p[2].map(v => v.toFixed(1))} ${p[3].map(v => v.toFixed(1))}" stroke-width="${(.07 + r() * .14).toFixed(2)}" opacity="${(.04 + r() * .1).toFixed(2)}"/>`; }
   return `<svg viewBox="0 0 120 170" fill="none" stroke="#f4f1ea" stroke-linecap="round"><defs><filter id="yb"><feGaussianBlur stdDeviation=".12"/></filter></defs><g filter="url(#yb)">${d}</g></svg>`;
 }
 
@@ -94,10 +94,10 @@ function pages(b) {
 
   // 00 封面（在左側，書脊在右）
   add("cover", `<img class="cv-img" src="${b.cover}" alt="" draggable="false">
-    <div class="tq"><span class="tq-g">${b.glyph}</span><span class="tq-t">${b.god}書冊</span><span class="tq-s">${tv(b.sub)}</span></div>
-    <div class="cv-mark">灰燼生花</div>
-    ${b.id === "mazu" ? `<div class="vel"><p>${tv(b.motto)}</p></div>` : ""}${b.id === "yuelao" ? `<div class="yun">${yunFib()}</div>` : ""}
-    ${b.id === "wenchang" ? `<div class="band"><span>經摺裝・${b.temple}</span></div>` : `<div class="bind ${b.id}">${"<i></i>".repeat(4)}</div>`}`, "c");
+    <div class="tq"><span class="tq-g">${b.glyph}</span><i class="tq-r"></i><span class="tq-t">${b.god}書冊</span><span class="tq-s">卷${{ mazu: "一", wenchang: "二", yuelao: "三" }[b.id]}<em>${tv(b.sub).replace(/・/g, "　")}</em></span></div>
+    <div class="cv-mark"><i></i><span>灰燼生花</span></div>
+    ${b.id === "mazu" ? `<div class="vel"><p>${tv(b.motto).replace(/[，、]/g, "　")}</p></div>` : ""}${b.id === "yuelao" ? `<div class="yun">${yunFib()}</div>` : ""}
+    ${b.id === "wenchang" ? `<div class="band"><div class="bd-in"><p class="bd-h">落筆成字<br>由墨成章</p><i class="bd-rule"></i><p class="bd-s">內頁抄入宮中香灰<br>一折一頁　展開成卷</p><span class="bd-seal">墨</span></div></div>` : `<div class="bind ${b.id}">${"<i></i>".repeat(4)}</div>`}`, "c");
 
   // 01 扉頁：右 盲壓大字／左 牌記
   add("fly", `<div class="emb">${b.glyph}</div><p class="fly-s">${tv(b.motto)}</p>`);

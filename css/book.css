@@ -465,3 +465,41 @@ body.reading .meter,body.reading .ic{opacity:0;pointer-events:none;transition:op
 .pg.cover .tq{z-index:3}.pg.cover .bind{z-index:3}
 .tq-g{font-size:10em}
 .yun{background:radial-gradient(40% 30% at 30% 35%,rgba(236,232,225,.07),transparent),radial-gradient(35% 28% at 70% 75%,rgba(236,232,225,.06),transparent),rgba(236,232,225,.06)}
+/* 文昌書腰：硃砂紙、直排標語＋說明＋叢書名＋小印 */
+.band{height:30em;bottom:32em;background:#a5352a;box-shadow:0 .35em .9em rgba(0,0,0,.5),inset 0 .18em 0 rgba(255,220,200,.18),inset 0 -.18em 0 rgba(0,0,0,.25);overflow:hidden}
+.band::before{content:"";position:absolute;inset:0;mix-blend-mode:multiply;opacity:.55;background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 30%,rgba(0,0,0,.12)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8 .3' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .12 0 0 0 0 .08 0 0 0 .45 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E") 0 0/24em 24em}
+.bd-in{position:relative;height:100%;writing-mode:vertical-rl;display:flex;align-items:flex-start;justify-content:flex-start;gap:3.2em;padding:4.2em 12em 3.6em 8em;color:#f3e7d3}
+.bd-h{margin:0;font-size:4.4em;font-weight:600;line-height:1.55;letter-spacing:.42em}
+.bd-rule{width:.1em;height:auto;align-self:stretch;inline-size:auto;block-size:.12em;background:rgba(243,231,211,.55)}
+.bd-s{margin:0;font-size:2.3em;line-height:2;letter-spacing:.3em;opacity:.85;font-weight:400}
+.bd-v{margin:0 auto 0 0;font-size:2em;letter-spacing:.5em;opacity:.7;align-self:flex-end}
+.bd-seal{position:absolute;left:3.4em;bottom:3.4em;writing-mode:horizontal-tb;width:5.6em;height:5.6em;display:grid;place-items:center;border:.22em solid rgba(243,231,211,.85);color:#f3e7d3;font-size:1em;font-weight:900}
+.bd-seal{font-size:1em}.bd-seal::first-line{font-size:3.4em}
+.band{display:block}
+.bd-in{flex-direction:column;align-items:flex-start;padding:3.6em 11em 3.4em 6em;gap:3em}
+.bd-rule{width:auto;height:auto;block-size:.12em;inline-size:auto;align-self:stretch;margin:.6em 0}
+.bd-v{margin-block-start:auto;margin-inline-start:0;align-self:flex-end;font-size:1.9em}
+.bd-seal{left:auto;right:3.2em;bottom:auto;top:3.4em;width:5.2em;height:5.2em}
+.bd-seal{right:auto;top:auto;left:3.4em;bottom:3.2em}.bd-v{align-self:flex-start;margin-block-start:auto}
+/* 封面小字 v2：題簽＝大字＋細線＋兩行小字（右書名、左卷次），出版標記收成一個小落款 */
+.tq{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;justify-items:center;align-items:start;row-gap:0;column-gap:0;padding:3.6em 2.6em 3.4em}
+.tq-g{grid-column:1/-1;font-size:10em;line-height:1.05}
+.tq-r{grid-column:1/-1;width:62%;height:.1em;background:rgba(41,35,30,.55);margin:1.6em 0 2em}
+.tq-t{grid-column:2;grid-row:3;writing-mode:vertical-rl;font-size:4em;font-weight:600;letter-spacing:.62em;line-height:1;color:#2b2520}
+.tq-s{grid-column:1;grid-row:3;writing-mode:vertical-rl;align-self:end;display:flex;gap:.9em;font-size:2.1em;letter-spacing:.38em;line-height:1;color:#2b2520;opacity:.78;font-weight:400}
+.tq-s em{font-style:normal;color:#9b3326;opacity:1;letter-spacing:.3em}
+.cv-mark{left:5.5em;bottom:6em;writing-mode:vertical-rl;display:flex;align-items:center;gap:1.4em;font-size:1em;letter-spacing:0;color:rgba(236,232,225,.55)}
+.cv-mark i{width:.1em;height:6em;background:rgba(236,232,225,.35)}
+.cv-mark span{font-size:2.5em;letter-spacing:.95em;font-weight:400}
+.cv-mark small{font:300 1.5em/1 var(--latin,serif);letter-spacing:.45em;opacity:.7}
+.vel p{font-size:2.5em;letter-spacing:.85em;font-weight:300;color:rgba(240,243,244,.82)}
+.bd-h{font-weight:500;letter-spacing:.55em}
+.bd-s{font-size:2em;letter-spacing:.35em;line-height:2.1}
+.bd-v{font-size:1.7em;letter-spacing:.6em}
+.bd-in{padding:4.4em 10em 4em 13em;gap:2.6em;justify-content:flex-start}
+.bd-h{font-size:3.7em;letter-spacing:.42em;line-height:1.6}
+.bd-s{font-size:1.85em;letter-spacing:.26em;line-height:2.2}
+.bd-seal{left:3.6em;bottom:auto;top:50%;margin-top:-2.6em}
+.bd-in{width:100%;box-sizing:border-box;padding:4.4em 14em 4em 12em}.bd-seal{left:6em}
+.bd-seal{font-size:3.4em;width:1.6em;height:1.6em;margin-top:-.8em;left:1.8em;border-width:.07em;line-height:1}
+.cv-mark{bottom:4em}.tq-s{white-space:nowrap;flex-wrap:nowrap}.vel p{letter-spacing:1em}

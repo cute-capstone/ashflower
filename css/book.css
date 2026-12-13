@@ -423,3 +423,26 @@ body.reading .meter,body.reading .ic{opacity:0;pointer-events:none;transition:op
 .bk-bar .ean{width:100%;height:auto;fill:#111}
 .bk-bar .ean text{font:7px/1 "Courier New",monospace}
 .bk-bar em{font-style:normal;font-size:2.2em;letter-spacing:.5em}
+.cp-dl div{grid-template-columns:14em 1fr}.cp-dl dt{letter-spacing:.2em;font-size:2.5em;white-space:nowrap}.cp-ft p{font-size:2.2em}
+/* 序詩 v2：字級、起筆、行距各不同 */
+.poem.pv{inset:2em 1em;justify-content:flex-start}
+.poem.pv p{font-size:calc(var(--fs) * 1em);padding-top:calc(var(--pt) * 1em / var(--fs));margin-left:calc(var(--gap) * 1em / var(--fs));opacity:var(--op);letter-spacing:.5em;line-height:1.2;font-weight:300}
+.poem.pv p:first-child{font-weight:400;letter-spacing:.38em}
+.poem.pv p:nth-child(4){font-size:calc(var(--fs) * 1em)}
+.poem.pv p:last-child{margin-right:auto;font-weight:600;letter-spacing:.42em;color:var(--acc)}
+/* 扉頁：大字改實心淺壓印（不畫外框線，邊緣以 1px 亮暗邊做出凹痕） */
+.emb{font-size:64em;font-weight:900;color:rgba(255,255,255,.028);-webkit-text-stroke:0;text-shadow:0 1px 0 rgba(255,255,255,.07),0 -1px 0 rgba(0,0,0,.55)}
+.pg[data-paper="w"] .emb{color:rgba(38,34,30,.045);-webkit-text-stroke:0;text-shadow:0 1px 0 rgba(255,255,255,.9),0 -1px 0 rgba(0,0,0,.12)}
+/* 牌記頁：不要外框，牌記本身改細線、多留白 */
+.pj-box{border:.14em solid var(--acc);padding:10em 7em;gap:5em;outline:.06em solid color-mix(in srgb,var(--acc) 40%,transparent);outline-offset:1.6em}
+.pj-seal{left:auto;right:6%;bottom:8%}
+.pj-box{outline:0}
+/* 行器：物件不用框，直接放在紙上 */
+.cab{background:none;gap:3em}
+.cell{background:none;box-shadow:none;overflow:visible}
+.cell.e1{background:none}
+.cell.e2 span{font-size:7em;opacity:.35}
+.cell img{filter:drop-shadow(0 .8em 1.2em rgba(0,0,0,.45))}
+.pg[data-paper="w"] .cell img{filter:invert(1) contrast(1.15)}
+.poem.pv{right:5em}
+.poem.pv p{margin-left:calc(var(--gap) * .7%)}.poem.pv{left:0}

@@ -75,6 +75,9 @@ function ean13(d12) {
   return `<svg class="ean" viewBox="0 0 113 62" aria-label="條碼">${bars}${txt}</svg>`;
 }
 
+/* 序詩節奏：[字級, 起筆高度(mm), 與下一行間距(mm), 濃度]——大小與行距不一，讀起來像香煙一縷一縷慢下來 */
+const PR = [[5.8, 0, 12, 1], [3.8, 16, 5, .88], [3.8, 28, 14, .82], [4.4, 6, 6, .9], [3.6, 38, 5, .75], [3.6, 50, 15, .7], [3.5, 66, 17, .6], [5.2, 30, 0, 1]];
+
 /* ---------- 頁面 ---------- */
 function pages(b) {
   const L = LOOK[b.id], pg = [];
@@ -90,10 +93,10 @@ function pages(b) {
   add("fly", `<div class="emb">${b.glyph}</div><p class="fly-s">${tv(b.motto)}</p>`);
   add("", frame(b, "L", 1, "牌記", `<div class="pj">
       <div class="pj-box"><span class="pj-r">${tv("丙午年冬月　灰燼生花")}</span><span class="pj-m">${b.god}書冊</span><span class="pj-l">${b.temple}香灰${qd("敬製")}</span></div>
-      ${seal("灰燼生花", "pj-seal")}</div>`));
+      ${seal("灰燼生花", "pj-seal")}</div>`, "open"));
 
   // 02 序詩
-  add("", frame(b, "R", 2, "序", `<div class="poem">${POEM.map((l, i) => `<p style="--i:${i}">${l}</p>`).join("")}</div>`, "open"));
+  add("", frame(b, "R", 2, "序", `<div class="poem pv">${POEM.map((l, i) => { const r = PR[i] || PR[PR.length - 1]; return `<p style="--fs:${r[0]};--pt:${r[1]};--gap:${r[2]};--op:${r[3]}">${l}</p>`; }).join("")}</div>`, "open"));
   add("", `<img class="smoke-img" src="${PRINT.P("smoke-pile")}" alt="" draggable="false"><img class="stick-img" src="${PRINT.P("stick-line")}" alt="" draggable="false">
     <div class="open-t"><p class="vt sm">${tv(b.open)}</p></div>`);
 
@@ -118,8 +121,8 @@ function pages(b) {
 
   // 07 行器：多寶格
   const cab = (os, side, n) => `<div class="cab ${side}">${os.map((o, i) => `<div class="cell c${i}"><img src="${o.img}" alt="" draggable="false"><div class="cell-t"><b>${o.k}</b>${jz(o.sym)}<span>${o.s}</span></div></div>`).join("")}<div class="cell e1"></div><div class="cell e2"><span>${side === "R" ? "行器" : b.glyph}</span></div></div>`;
-  add("", frame(b, "R", 11, "行器", cab(b.objects.slice(0, 2), "R")));
-  add("", frame(b, "L", 12, "行器", cab(b.objects.slice(2), "L")));
+  add("", frame(b, "R", 11, "行器", cab(b.objects.slice(0, 2), "R"), "open"));
+  add("", frame(b, "L", 12, "行器", cab(b.objects.slice(2), "L"), "open"));
 
   // 08 供品：禮單／告示
   add("gift " + b.id, frame(b, "R", 13, "供品", `<div class="gl"><div class="gl-h"><span>宜</span><small>${b.god}供品禮單</small></div>
@@ -138,14 +141,14 @@ function pages(b) {
 
   // 11 版權頁：書名、著者、出品、版次、規格、香灰出處、版權宣告
   const VOLN = { mazu: "一", wenchang: "二", yuelao: "三" }[b.id];
-  const CR = [["書名", `${b.god}書冊《${b.glyph}》`], ["系列", `灰燼生花・神明書冊　卷${VOLN}`], ["著者", "李昕璇　俞婷枚　梁妤婕"],
-    ["出品", "中國科技大學　視覺傳達設計系<br>第二十一屆畢業專題"], ["香灰", `${b.temple}（${b.place}）`],
-    ["開本", `${b.mm[0]} × ${b.mm[1]} mm　${b.label}`], ["用紙", b.stock], ["裝訂", b.bind], ["初版", "2026 年 12 月"]];
+  const CR = [["書　　名", `${b.god}書冊《${b.glyph}》`], ["叢　　書", `灰燼生花神明書冊　卷${VOLN}`], ["作　　者", "李昕璇、俞婷枚、梁妤婕"],
+    ["出　　版", "中國科技大學視覺傳達設計系<br>第二十一屆畢業專題"], ["香灰來源", `${b.temple}（${b.place}）`],
+    ["規　　格", `${b.mm[0]} × ${b.mm[1]} 公釐，${b.label}`], ["紙　　材", b.stock], ["裝　　訂", b.bind], ["出版日期", "二〇二六年十二月　初版"]];
   add("colo-pg", frame(b, "R", 19, "版權", `<div class="cp">
       <div class="cp-top"><span class="cp-g">${b.glyph}</span><div class="cp-t"><b>${b.god}書冊</b><small>Ashes into Bloom・Vol. ${VOLN === "一" ? "I" : VOLN === "二" ? "II" : "III"}</small></div></div>
       <p class="cp-mt">${b.motto}</p>
       <dl class="cp-dl">${CR.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
-      <div class="cp-ft">${seal("灰燼生花", "cp-seal")}<p>© 2026 灰燼生花 Ashes into Bloom<br>版權所有・翻印必究　非賣品</p></div>
+      <div class="cp-ft">${seal("灰燼生花", "cp-seal")}<p>版權所有・翻印必究<br>本書內容及圖像未經同意，不得轉載或重製。<br>© 2026 灰燼生花 Ashes into Bloom</p></div>
     </div>`, "open"));
   add("endp", `<div class="endp-m">${b.glyph}</div>`);
 
@@ -154,7 +157,7 @@ function pages(b) {
   add("back", `<img class="cv-img" src="${b.cover}" alt="" draggable="false"><img class="bk-logo" src="${PRINT.P("logo-ash")}" alt=""><p class="bk-t">${tv(b.motto)}</p>
     <p class="bk-blurb">${b.temple}的一炷香燒完了。這本書記下這座廟的傳說、供品與參拜次第，也收著從這裡帶回來的香灰——它會被篩細、壓成塊，最後回到土裡，開出一朵花。</p>
     <div class="bk-meta"><span>灰燼生花・神明書冊　卷${VOLN}</span><span>中國科技大學 視覺傳達設計系 第二十一屆畢業專題</span></div>
-    <div class="bk-bar"><small>ISBN ${isbnFmt(code + ean13check(code))}</small>${ean13(code)}<em>非賣品</em></div>`, "c");
+    <div class="bk-bar"><small>ISBN ${isbnFmt(code + ean13check(code))}</small>${ean13(code)}</div>`, "c");
   return pg;
 }
 

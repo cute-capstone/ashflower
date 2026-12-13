@@ -94,8 +94,8 @@ function pages(b) {
 
   // 05 傳說插畫跨頁＋簽條
   const slipT = b.legendT[1] ? b.legendT[1] : "小知識", slipP = b.legendP[1] || b.tidbit2;
-  add("legend", span(b.legend, "R"));
-  add("legend", span(b.legend, "L") + `<div class="slip"><b>${tv(slipT)}</b><p>${tv(slipP)}</p></div>`);
+  add("legend", span(b.legend, "R"), "k");
+  add("legend", span(b.legend, "L") + `<div class="slip"><b>${tv(slipT)}</b><p>${tv(slipP)}</p></div>`, "k");
 
   // 06 拉頁
   add("", frame(b, "R", 9, "拉頁", `<h3 class="vh">${tv(b.featT)}</h3><div class="vt kz">${b.feat.map(p => `<p>${tv(p)}</p>`).join("")}</div><div class="fo-hint"><b>${b.fold}</b><span>${tv(b.foldT)}</span></div>`));

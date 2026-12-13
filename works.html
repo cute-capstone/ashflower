@@ -143,10 +143,17 @@
       </header>
       <div class="al-tabs" id="alTabs" role="tablist" aria-label="選擇神明"></div>
       <div class="al-table" id="alTable">
-        <img class="al-burner" src="assets/print/mz-o4.webp" alt="" aria-hidden="true">
-        <div class="al-slots" id="alSlots"></div>
-        <p class="al-msg" id="alMsg" aria-live="polite"></p>
+        <div class="al-top">
+          <div class="al-candle l"><i class="fl"></i><i class="wax"></i><i class="st"></i></div>
+          <div class="al-plates" id="alSlots"></div>
+          <img class="al-burner" src="assets/print/mz-o4.webp" alt="" aria-hidden="true">
+          <div class="al-candle r"><i class="fl"></i><i class="wax"></i><i class="st"></i></div>
+        </div>
+        <div class="al-board"></div>
+        <div class="al-skirt"><span class="al-glyph" id="alGlyph"></span><span class="al-god" id="alGod"></span></div>
+        <div class="al-legs"><i></i><i></i></div>
       </div>
+      <p class="al-msg" id="alMsg" aria-live="polite"></p>
       <div class="al-tray" id="alTray"></div>
     </div>
   </section>
@@ -157,16 +164,16 @@
       <header class="sec-head">
         <div>
           <p class="eyebrow"><span>參拜攻略</span><em>The Route</em></p>
-          <h2 class="display" data-split>一炷香，<br><strong>就是一條路線。</strong></h2>
+          <h2 class="display" data-split>走一遍廟，<br><strong>燒完一炷香。</strong></h2>
         </div>
         <div class="sec-side reveal">
-          <p class="muted">書冊把參拜順序畫在一根斜放的香上：入口在香頭，出口在香腳。在這裡，香會一站一站燒下去。</p>
-          <p class="how">選一座廟，按「下一站」讓香往下燒</p>
+          <p class="muted">三座廟的平面依配置畫成線稿：三川門、天公爐、正殿、龍虎兩邊、金爐。號碼就是參拜的順序；每走一站，右邊那炷香就燒短一截。</p>
+          <p class="how">選一座廟，按「下一站」或點右側清單</p>
         </div>
       </header>
       <div class="ro-tabs" id="roTabs" role="tablist" aria-label="選擇廟宇"></div>
       <div class="ro" id="ro">
-        <svg class="ro-svg" id="roSvg" viewBox="0 0 1000 560" aria-hidden="true"></svg>
+        <div class="ro-plan" id="roPlan"></div>
         <div class="ro-card" id="roCard" aria-live="polite"></div>
       </div>
       <div class="ro-ctrl"><button class="pill" id="roBack">上一站</button><button class="pill pill-on" id="roNext">下一站</button></div>
@@ -181,7 +188,7 @@
           <p class="eyebrow"><span>進廟之前</span><em>Taboos</em></p>
           <h2 class="display" data-split>先知道，<br><strong>哪些不要做。</strong></h2>
         </div>
-        <p class="how reveal">點一張卡，劃掉它</p>
+        <p class="how reveal">點一塊告示牌，蓋上「戒」印；下方告示逐條點過</p>
       </header>
       <div class="tb-cards" id="tbCards"></div>
       <ol class="tb-list" id="tbList"></ol>

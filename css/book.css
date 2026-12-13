@@ -365,3 +365,5 @@
 .colo .cr dt{display:inline;color:var(--red);letter-spacing:.4em;margin:0 0 .8em;font-weight:600}
 .colo .cr dt::after{content:"｜";color:var(--rule)}
 .colo .cr dd{display:inline;margin:0;font-size:1em;max-height:none}
+.pg[data-paper="w"] .stick-img{filter:invert(1) brightness(.5)}
+.bk[data-book="wenchang"] .legend .span img{filter:contrast(1.35) brightness(.78)}

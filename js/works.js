@@ -153,7 +153,13 @@ function setAltar(id) {
   for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; }
   $("#alTray").innerHTML = items.map((x, i) => `<button class="al-it" data-i="${i}" data-ok="${x.ok}"><img src="${x.img}" alt=""><b>${x.k}</b></button>`).join("");
   $("#alTray").items = items;
-  $("#alSlots").innerHTML = `<div class="sl-l"></div><i></i><div class="sl-r"></div>`;
+  // 盤子：左右對稱擺開，中間留給香爐
+  const n = alBook.yes.length, c = Math.floor(n / 2), seq = [];
+  for (let d = 1; seq.length < n; d++) { if (c - d >= 0) seq.push(c - d); if (c + d <= n && seq.length < n) seq.push(c + d); }
+  $("#alSlots").style.setProperty("--n", n + 1);
+  $("#alSlots").innerHTML = Array.from({ length: n + 1 }, (_, i) => i === c ? `<div class="pl mid"></div>` : `<div class="pl" data-o="${seq.indexOf(i)}"><i class="dish"></i></div>`).join("");
+  $("#alGlyph").textContent = alBook.glyph; $("#alGod").textContent = { mazu: "天上聖母", wenchang: "文昌帝君", yuelao: "月下老人" }[alBook.id] || alBook.god;
+  $("#alTable").style.setProperty("--c", alBook.color);
   const m = $("#alMsg"); m.className = "al-msg"; m.innerHTML = `給<b>${alBook.god}</b>擺一桌：共有 ${alBook.yes.length} 樣適合，${alBook.no.length} 樣不宜。`;
 }
 $("#alTabs").addEventListener("click", e => { const b = e.target.closest(".pill"); if (b) setAltar(b.dataset.b); });
@@ -162,8 +168,8 @@ $("#alTray").addEventListener("click", e => {
   const x = $("#alTray").items[+b.dataset.i], m = $("#alMsg");
   if (x.ok) {
     b.classList.add("used");
-    const d = document.createElement("div"); d.className = "on-table"; d.innerHTML = `<img src="${x.img}" alt="${x.k}"><span>${x.k}</span>`;
-    const n = $$(".on-table").length; if (n % 2) $(".sl-r").append(d); else $(".sl-l").prepend(d);
+    const k = $$(".on-table").length, pl = $(`#alSlots .pl[data-o="${k}"]`);
+    if (pl) pl.insertAdjacentHTML("beforeend", `<div class="on-table"><img src="${x.img}" alt="${x.k}"><span>${x.k}</span></div>`);
     m.className = "al-msg"; m.innerHTML = `<b>${x.k}</b>・${x.m}`;
     const left = $$(".al-it[data-ok=true]:not(.used)").length;
     if (!left) { m.innerHTML = `供桌擺好了。${alBook.god}的桌上沒有一樣放錯。　<a class="btn al-done" href="pray.html">去祈願殿點一炷香 →</a>`; burst($(".al-burner"), 40, { size: 16, life: 200 }); }
@@ -178,22 +184,21 @@ setAltar("mazu");
    ===================================================================== */
 let roBook = BOOKS[0], roStep = 0;
 $("#roTabs").innerHTML = BOOKS.map(b => `<button class="pill" role="tab" data-b="${b.id}" style="--c:${b.color}"><i></i>${b.temple}</button>`).join("");
-const A0 = [880, 60], A1 = [150, 500];
-const at = t => [A0[0] + (A1[0] - A0[0]) * t, A0[1] + (A1[1] - A0[1]) * t];
 function drawRoute() {
-  const r = roBook.route, n = r.length, tNow = (roStep + .5) / (n + .3);
-  const stops = r.map((s, i) => { const t = (i + .5) / (n + .3), [x, y] = at(t), left = i % 2 === 1;
-    const cls = i < roStep ? "done" : i === roStep ? "now" : "";
-    return `<g class="stop ${cls}"><circle cx="${x}" cy="${y}" r="8"/><text class="n" x="${left ? x - 22 : x + 22}" y="${y - 8}" text-anchor="${left ? "end" : "start"}">0${i + 1}</text><text x="${left ? x - 22 : x + 22}" y="${y + 18}" text-anchor="${left ? "end" : "start"}">${esc(s.k)}</text></g>`; }).join("");
-  const [ex, ey] = at(tNow);
-  $("#roSvg").innerHTML = `<line class="stk" x1="${ex}" y1="${ey}" x2="${A1[0]}" y2="${A1[1]}"/><line class="ash" x1="${A0[0]}" y1="${A0[1]}" x2="${ex}" y2="${ey}"/>
-    <text class="lab" x="${A0[0] + 20}" y="${A0[1] - 10}">入口</text><text class="lab" x="${A1[0] - 20}" y="${A1[1] + 44}" text-anchor="end">出口</text>${stops}<circle class="emb" cx="${ex}" cy="${ey}" r="6"/>`;
-  const s = r[roStep];
+  const r = roBook.route, n = r.length, spots = window.PLAN.ROUTE_SPOTS[roBook.id];
+  $("#roPlan").innerHTML = window.PLAN.temple(roBook, { ink: "#2a2622", accent: roBook.id === "yuelao" ? "#b3332a" : roBook.id === "mazu" ? "#2f8796" : "#2b7a6c", step: roStep });
+  // 香頭的火光停在目前這一站（同一站重複時往旁邊錯開，和平面圖號碼一致）
+  const sp = spots[roStep], dup = spots.slice(0, roStep).filter(x => x === sp).length, [x, y] = window.PLAN.SPOT[sp];
+  $("#roPlan svg").insertAdjacentHTML("beforeend", `<g class="ro-ember" transform="translate(${x + dup * 26} ${y})"><circle r="22" class="halo"/><circle r="5"/></g>`);
+  const left = 1 - roStep / (n - 1);
   $("#roCard").style.setProperty("--c", roBook.color);
-  $("#roCard").innerHTML = `<small>STOP ${String(roStep + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}　${roBook.temple}</small><h4>${s.k}</h4><p>${s.t}</p>`;
+  $("#roCard").innerHTML = `<div class="ro-stick" style="--left:${left}" aria-hidden="true"><i class="body"></i><i class="ash"></i><i class="tip"></i></div>
+    <div class="ro-txt"><small>第 ${roStep + 1} 站 ／ 共 ${n} 站　${roBook.temple}</small><h4>${r[roStep].k}</h4><p>${r[roStep].t}</p>
+    <ol class="ro-list">${r.map((x, i) => `<li class="${i < roStep ? "done" : i === roStep ? "now" : ""}"><button data-i="${i}">${x.k}</button></li>`).join("")}</ol></div>`;
   $("#roBack").disabled = roStep === 0;
   $("#roNext").textContent = roStep === n - 1 ? "重新點一炷" : "下一站";
 }
+$("#roCard").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) { roStep = +b.dataset.i; drawRoute(); } });
 function setRoute(id) { roBook = byId(id); roStep = 0; $$("#roTabs .pill").forEach(p => { const on = p.dataset.b === id; p.classList.toggle("on", on); p.setAttribute("aria-selected", on); }); drawRoute(); }
 $("#roTabs").addEventListener("click", e => { const b = e.target.closest(".pill"); if (b) setRoute(b.dataset.b); });
 $("#roNext").addEventListener("click", () => { roStep = roStep >= roBook.route.length - 1 ? 0 : roStep + 1; drawRoute(); });
@@ -203,9 +208,10 @@ setRoute("mazu");
 /* =====================================================================
    06 禁忌
    ===================================================================== */
-$("#tbCards").innerHTML = TABOO.filter(t => t.img).map(t => `<button class="tb-c"><b>${t.k}</b><p>${t.t}</p><img src="${t.img}" alt=""></button>`).join("");
-$("#tbCards").addEventListener("click", e => { const c = e.target.closest(".tb-c"); if (c) c.classList.toggle("on"); });
-$("#tbList").innerHTML = TABOO.filter(t => !t.img).map(t => `<li><b>${t.k}</b>${t.t}</li>`).join("");
+$("#tbCards").innerHTML = TABOO.filter(t => t.img).map((t, i) => `<button class="tb-c" aria-pressed="false"><span class="tb-no">${"一二三"[i]}</span><b>${t.k}</b><figure><img src="${t.img}" alt="">${t.img2 ? `<img class="i2" src="${t.img2}" alt="">` : ""}</figure><p>${t.t}</p><i class="tb-seal" aria-hidden="true">戒</i></button>`).join("");
+$("#tbCards").addEventListener("click", e => { const c = e.target.closest(".tb-c"); if (c) { const on = c.classList.toggle("on"); c.setAttribute("aria-pressed", on); } });
+$("#tbList").innerHTML = TABOO.filter(t => !t.img).map((t, i) => `<li><button aria-pressed="false"><span class="n">${"四五六七八"[i]}</span><b>${t.k}</b><small>${t.t}</small></button></li>`).join("");
+$("#tbList").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { const on = b.classList.toggle("on"); b.setAttribute("aria-pressed", on); } });
 
 /* 由其他頁連進來：works.html?book=yuelao#shelf */
 const q = new URLSearchParams(location.search).get("book");

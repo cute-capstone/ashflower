@@ -233,5 +233,5 @@ $("#tbList").addEventListener("click", e => { const b = e.target.closest("button
 /* 由其他頁連進來：works.html?book=yuelao#shelf */
 const q = new URLSearchParams(location.search).get("book");
 openBook(q && byId(q) ? q : "mazu", false);
-if (q) setTimeout(() => window.BOOK.scrollToBook(), 300);
+if (q) addEventListener("load", () => setTimeout(() => window.BOOK.scrollToBook(), 400));
 })();

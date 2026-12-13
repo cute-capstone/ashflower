@@ -372,87 +372,23 @@
 body.reading .meter,body.reading .ic{opacity:0;pointer-events:none;transition:opacity .5s}
 .meter,.ic{transition:opacity .5s}
 
-/* =========================================================
-   版面 v3：去框、統一邊距、頁眉頁碼、各頁不同樣貌
-   邊距（公釐）：天頭 26・地腳 22・書口（外側）16・訂口（內側）20
-   ========================================================= */
-.kf{top:26em;bottom:22em}
-.kf.R{left:20em;right:16em}.kf.L{left:16em;right:20em}
-.kf::before,.kf::after{display:none}
-.kf.low{top:26em}
-.kf-in,.kf.R .kf-in,.kf.L .kf-in{inset:0;border:0}
-.kz{background:none;padding-top:0}
-.kf .vh+.kz{right:9em}
-.kf .yr+.kz{right:0}
-/* 頁眉：外側上角，細字；頁碼：外側下角 */
-.rh{position:absolute;top:11em;display:flex;align-items:baseline;gap:1.6em;font-family:var(--sans,"Noto Sans TC",sans-serif);font-size:2.3em;letter-spacing:.32em;color:var(--mute);white-space:nowrap;z-index:2}
-.rh b{font-family:var(--serif);font-weight:600;color:var(--acc);letter-spacing:0;font-size:1.25em}
-.rh i{width:4em;height:.06em;background:currentColor;opacity:.5;align-self:center}
-.rh.R{right:7em;flex-direction:row-reverse}.rh.L{left:7em}
-.fol{position:absolute;bottom:9.5em;font-family:var(--latin,serif);font-size:2.6em;letter-spacing:.2em;color:var(--mute);z-index:2}
-.fol.R{right:6.2em}.fol.L{left:6.2em}
-/* 頁眉在內文區上方，不要和 kf 重疊 */
-.pg .kf{top:26em}
-
-/* 年份頁 */
-.yr{left:auto;width:auto}
-.yr b{font-size:13em;font-weight:200}
-.yr+.kz{right:22em!important}
-.kf .yr+.kz{right:22em}
-
-/* 廟誌左頁：完整線稿＋圖說 */
-.tp-fig{position:absolute;left:16em;right:20em;top:26em;height:118em;margin:0;display:grid;place-items:center}
-.tp-fig img{max-width:100%;max-height:100%;object-fit:contain;opacity:.92}
-.pg[data-paper="w"] .tp-fig img{filter:invert(1) contrast(1.4);mix-blend-mode:multiply;opacity:.75}
-.tp-note{position:absolute;left:16em;right:20em;bottom:22em;display:grid;grid-template-columns:12em 1fr;gap:3em;padding-top:3em;border-top:.15em solid var(--rule)}
-.tp-note span{font-size:2.4em;letter-spacing:.4em;color:var(--red)}
-.tp-note p{margin:0;font-size:2.9em;line-height:1.85;letter-spacing:.06em;color:var(--mute);text-align:justify}
-/* 舊的天頭跨頁線稿不用了 */
-.mei{display:none}
-
-/* 傳說頁：橫排編輯式，左上一個細線大字定調 */
-.lg-k{position:absolute;left:14em;top:20em;font-size:62em;font-weight:200;line-height:1;color:transparent;-webkit-text-stroke:.004em var(--acc);opacity:.55}
-.lg-t{position:absolute;left:16em;right:20em;bottom:22em}
-.lg-t small{display:block;font-family:var(--sans,"Noto Sans TC",sans-serif);font-size:2.3em;letter-spacing:.42em;color:var(--mute);margin-bottom:3.2em}
-.lg-t h3{margin:0 0 .9em;font-size:7.4em;font-weight:600;letter-spacing:.08em;line-height:1.35;color:var(--ink-c)}
-.lg-t p{margin:0;padding-top:3.6em;border-top:.15em solid var(--acc);font-size:3.5em;line-height:2;letter-spacing:.05em;text-align:justify;font-weight:300}
-.pg[data-paper="w"] .lg-t p{font-weight:400}
-.lg-t .god{color:var(--acc);font-weight:600}
-
-/* 插畫跨頁：完整呈現，不裁切 */
-.legend .span img{object-fit:contain!important;object-position:center!important}
-.pg.legend{background:#0e0d0c!important}
-
-/* 多寶格：去格框，只留一條細分隔 */
-.cab{background:none;gap:0}
-.cell{background:none;box-shadow:none}
-.cab.R .c0,.cab.L .c0{border-bottom:.15em solid var(--rule)}
-.cell.e1{background:none}
-.cell.e2 span{font-size:7em;font-weight:200;color:transparent;-webkit-text-stroke:.012em var(--mute);opacity:1}
-/* 禮單、告示、參拜：拿掉直線界欄 */
-.gl-h{border-left:0}
-.gl-i{border-left:0}
-.ng-h{border-left:0}
-.rt-i{border-left:0}
-.fo-hint{border:0;padding:0;border-top:.15em solid var(--acc);padding-top:3em}
-/* 版權頁保留一個細框（牌記的意思） */
-.colo{inset:0;padding:6em 5em;border:.15em solid var(--rule)}
-
-/* 扉頁大字：清楚的細線浮雕，不糊 */
+/* v2.1：只做三件事——插畫不裁、格內留白、部分頁減框 */
+/* 傳說插畫跨頁：整張完整呈現（神明不被裁） */
+/* 只有月老跨頁（340×170）比插畫寬，原本會裁到神明：改為完整放圖，簽條放在左側空白邊 */
+.bk[data-book="yuelao"] .legend .span img{object-fit:contain;object-position:center}
+.bk[data-book="yuelao"] .pg.legend{background:#0e0d0c}
+.bk[data-book="yuelao"] .slip{left:9em;top:50%;transform:translateY(-50%) rotate(-1.2deg);max-height:78%}
+/* 版框內的文字不要貼著上框：上下左右各留 5 mm */
+.kf-in{top:5em;bottom:5em}
+.kf.R .kf-in{left:4.5em;right:calc(var(--sk) + 1.2em)}
+.kf.L .kf-in{right:4.5em;left:calc(var(--sk) + 1.2em)}
+.kf.R .kf-in{border-right:0}.kf.L .kf-in{border-left:0}
+.kf.R::after{border-right-width:.18em}
+.kz{padding-top:0}
+/* 序詩、傳說、拉頁說明：不畫版框，只留書口，讓整本不會每頁都是框 */
+.kf.open::before,.kf.open::after{display:none}
+.kf.open .kf-in{top:3em}
+/* 扉頁與版權頁對面的大字：清楚細線，不糊 */
 .emb{font-size:78em;color:rgba(236,232,225,.025);-webkit-text-stroke:.0028em rgba(236,232,225,.24);text-shadow:none}
 .pg[data-paper="w"] .emb{color:rgba(38,34,30,.03);-webkit-text-stroke:.0028em rgba(38,34,30,.28);text-shadow:none}
-/* 傳說頁 v3.1：標題在上、內文在下、中間一個細線大字 */
-.lg-t{top:26em;display:flex;flex-direction:column}
-.lg-t h3{font-size:8.2em}
-.lg-t p{margin-top:auto}
-.lg-k{left:auto;right:18em;top:58em;font-size:70em;-webkit-text-stroke:.0065em var(--acc);opacity:.7}
-/* 插畫跨頁的簽條改成圖說：貼在左下，不壓臉 */
-.slip{left:7em;right:auto;top:auto;bottom:7em;max-height:none;max-width:70em;padding:3.4em 4em;flex-direction:column;gap:1.6em;transform:none;background:rgba(14,13,12,.86);color:#e7e1d6;box-shadow:none;border-left:.3em solid var(--acc)}
-.slip b{writing-mode:horizontal-tb;font-size:3.6em;letter-spacing:.2em;color:var(--acc)}
-.slip p{writing-mode:horizontal-tb;font-size:3em;line-height:1.9;letter-spacing:.06em;max-width:none}
-/* 有自己字級的元素，位置要除以字級（1em＝該元素字級） */
-.rh{top:4.8em}
-.rh.R{right:7em}.rh.L{left:7em}
-.fol{bottom:4.6em}
-.lg-k{right:.26em;top:.86em;left:auto}
-.endp-m{font-size:40em;font-weight:200;color:transparent;-webkit-text-stroke:.004em var(--mute);opacity:.5}
+.endp-m{font-weight:200;color:transparent;-webkit-text-stroke:.004em var(--mute);opacity:.5}

@@ -51,11 +51,11 @@ const NOTES = [
 
 /* ---------- 版面元件 ---------- */
 const P = (cls, h, paper) => ({ cls, h, paper });
-function shuko(b, side, n, title) {   // 頁眉（外側上角）＋頁碼（外側下角），不再畫版框
-  return `<div class="rh ${side}"><b>${b.glyph}</b><span>${b.god}</span><i></i><span>${title}</span></div><div class="fol ${side}">${String(n).padStart(2, "0")}</div>`;
+function shuko(b, side, n, title) {   // 書口（版心）：外側一欄
+  return `<div class="sk ${side}"><span class="sk-t">${b.glyph}・${b.god}</span><i class="yw"></i><span class="sk-v">${LOOK[b.id].vol}</span><span class="sk-c">${title}</span><i class="yw dn"></i><span class="sk-n">${cnNum(n)}</span></div>`;
 }
 function frame(b, side, n, title, inner, extra = "") {
-  return `${shuko(b, side, n, title)}<div class="kf ${side} ${extra}"><div class="kf-in">${inner}</div></div>`;
+  return `<div class="kf ${side} ${extra}">${shuko(b, side, n, title)}<div class="kf-in">${inner}</div></div>`;
 }
 const seal = (t, cls = "") => `<span class="seal ${cls}">${[...t].map(c => `<i>${c}</i>`).join("")}</span>`;
 const span = (src, side, style = "") => `<div class="span ${side}" style="${style}"><img src="${src}" alt="" draggable="false"></div>`;
@@ -78,20 +78,19 @@ function pages(b) {
       ${seal("灰燼生花", "pj-seal")}</div>`));
 
   // 02 序詩
-  add("", frame(b, "R", 2, "序", `<div class="poem">${POEM.map((l, i) => `<p style="--i:${i}">${l}</p>`).join("")}</div>`));
+  add("", frame(b, "R", 2, "序", `<div class="poem">${POEM.map((l, i) => `<p style="--i:${i}">${l}</p>`).join("")}</div>`, "open"));
   add("", `<img class="smoke-img" src="${PRINT.P("smoke-pile")}" alt="" draggable="false"><img class="stick-img" src="${PRINT.P("stick-line")}" alt="" draggable="false">
     <div class="open-t"><p class="vt sm">${tv(b.open)}</p></div>`);
 
-  // 03 廟誌：右頁年份＋廟誌全文；左頁完整廟宇線稿，小知識寫在圖下
+  // 03 廟誌：天頭線稿橫跨兩頁、年份、眉批
   const yr = tv(b.year);
-  add("", frame(b, "R", 3, "廟誌", `<div class="yr"><b>${yr}</b><span>${tv(b.place)}・${b.temple}</span></div>
-      <div class="vt kz">${b.story.map(p => `<p>${tv(p)}</p>`).join("")}</div>`));
-  add("temple", `<figure class="tp-fig"><img src="${b.templeImg}" alt="${b.temple}" draggable="false"></figure>
-      <div class="tp-note"><span>小知識</span><p>${b.tidbit}</p></div>` + shuko(b, "L", 4, "廟誌"));
+  add("temple", span(b.templeImg, "R", "") + frame(b, "R", 3, "廟誌", `<div class="yr"><b>${yr}</b><span>${tv(b.place)}・${b.temple}</span></div>
+      <div class="vt kz">${b.story.slice(0, 1).map(p => `<p>${tv(p)}</p>`).join("")}</div>`, "low"));
+  add("temple", span(b.templeImg, "L", "") + `<div class="mei"><p>${tv(b.tidbit)}</p></div>` + frame(b, "L", 4, "廟誌", `<div class="vt kz">${b.story.slice(1).map(p => `<p>${tv(p)}</p>`).join("")}</div>`, "low"));
 
   // 04 神名：右滿版名號／左傳說（擡頭）
   add("name " + b.id, `<img class="nm-img" src="${b.name}" alt="${b.god}" draggable="false">`, b.id === "mazu" ? "k" : L.paper);
-  add("lg-pg", `<div class="lg-k">${b.glyph}</div><div class="lg-t"><small>傳說　Legend</small><h3>${b.legendT[0]}</h3><p>${b.legendP[0].replace(GODS, "<b class=\"god\">$1</b>")}</p></div>` + shuko(b, "L", 6, "傳說"));
+  add("", frame(b, "L", 6, "傳說", `<h3 class="vh">${tv(b.legendT[0])}</h3><div class="vt kz tt">${taitou(b.legendP[0])}</div>`, "open"));
 
   // 05 傳說插畫跨頁＋簽條
   const slipT = b.legendT[1] ? b.legendT[1] : "小知識", slipP = b.legendP[1] || b.tidbit2;
@@ -99,7 +98,7 @@ function pages(b) {
   add("legend", span(b.legend, "L") + `<div class="slip"><b>${tv(slipT)}</b><p>${tv(slipP)}</p></div>`, "k");
 
   // 06 拉頁
-  add("", frame(b, "R", 9, "拉頁", `<h3 class="vh">${tv(b.featT)}</h3><div class="vt kz">${b.feat.map(p => `<p>${tv(p)}</p>`).join("")}</div><div class="fo-hint"><b>${b.fold}</b><span>${tv(b.foldT)}</span></div>`));
+  add("", frame(b, "R", 9, "拉頁", `<h3 class="vh">${tv(b.featT)}</h3><div class="vt kz">${b.feat.map(p => `<p>${tv(p)}</p>`).join("")}</div><div class="fo-hint"><b>${b.fold}</b><span>${tv(b.foldT)}</span></div>`, "open"));
   add("fo-page " + b.id, foldFace(b));
 
   // 07 行器：多寶格

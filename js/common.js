@@ -251,5 +251,5 @@ requestAnimationFrame(onScroll);
 window.ASH = { $, $$, RM, clamp, lerp, DEITIES, PAGES, spawn, burst, setEmitter, emitters, state, observe, splitChars, scatterText, countUp, onScroll: f => scrollHooks.push(f), refresh: onScroll, mouse };
 
 /* 全站的香：左下角一炷會燒完的香（js/incense.js） */
-if (!document.body.hasAttribute("data-noincense")) { const s = document.createElement("script"); s.src = "js/incense.js"; s.defer = true; document.body.append(s); }
+if (!document.body.hasAttribute("data-noincense")) { const s = document.createElement("script"); s.src = "js/incense.js?v=1214f"; s.defer = true; document.body.append(s); }
 })();

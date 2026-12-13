@@ -37,14 +37,14 @@ box.innerHTML = `
     <div class="ic-view" id="icView"></div>
   </div>`;
 document.body.append(box);
-const cv = box.querySelector("#icCv"), g = cv.getContext("2d"), btn = box.querySelector("#icBtn"), panel = box.querySelector("#icPanel"), view = box.querySelector("#icView");
+const cv = box.querySelector("#icCv"), DPR = Math.min(3, Math.max(2, devicePixelRatio || 1)), g = (cv.width = 64 * DPR, cv.height = 120 * DPR, cv.style.width = "64px", cv.style.height = "120px", cv.getContext("2d")), btn = box.querySelector("#icBtn"), panel = box.querySelector("#icPanel"), view = box.querySelector("#icView");
 
 /* ---------- 小香爐繪製 ---------- */
 const smoke = []; let pile = null, blow = false;
 function drawSmall(dt) {
   const W = 64, H = 120, cx = 32, bowlY = 98, top = 10, len = bowlY - top - 8;
   if (!pile) pile = new Array(20).fill(0).map((_, i) => Math.max(0, 1 - Math.abs(i - 9.5) / 10) * Math.min(14, 2 + S.g * 1.2));
-  g.clearRect(0, 0, W, H);
+  g.setTransform(DPR, 0, 0, DPR, 0, 0); g.clearRect(0, 0, W, H);
   const tipY = top + len * S.p;
   // smoke
   if (!S.done && !RM) { if (Math.random() < (blow ? .9 : .45)) smoke.push({ x: cx, y: tipY - 2, vx: (Math.random() - .5) * .25 + (blow ? .35 : 0), vy: -.35 - Math.random() * .3, a: .5, r: 1.2 }); }
@@ -59,11 +59,21 @@ function drawSmall(dt) {
     g.fillStyle = blow ? "#ffb070" : "#f28a4a"; g.shadowColor = "#f2862f"; g.shadowBlur = blow ? 10 : 6 * fl;
     g.beginPath(); g.arc(cx, tipY, blow ? 2.3 : 1.8, 0, 7); g.fill(); g.shadowBlur = 0;
   } else {
-    // 灰裡開出一朵花
-    const fy = bowlY - 4 - Math.max(...pile) - 16, c = god().c;
-    g.strokeStyle = "#6f8f6a"; g.lineWidth = 1.2; g.beginPath(); g.moveTo(cx, bowlY - 4 - Math.max(...pile)); g.quadraticCurveTo(cx + 5, fy + 8, cx, fy); g.stroke();
-    for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + performance.now() / 4000; g.fillStyle = c; g.beginPath(); g.ellipse(cx + Math.cos(a) * 4, fy + Math.sin(a) * 4, 4, 2.2, a, 0, 7); g.fill(); }
-    g.fillStyle = "#f2d27a"; g.beginPath(); g.arc(cx, fy, 1.8, 0, 7); g.fill();
+    // 灰裡開出一朵花：和書冊插畫同一種白色細線稿，只有花心帶一點神明色
+    const base = bowlY - 4 - Math.max(...pile), fy = base - 30, t = performance.now(), sw = RM ? 0 : Math.sin(t / 1800) * 1.2, hx = cx + sw, id = god().id;
+    g.save(); g.lineCap = "round"; g.lineJoin = "round"; g.strokeStyle = "rgba(236,232,225,.82)"; g.lineWidth = .7;
+    g.beginPath(); g.moveTo(cx, base); g.bezierCurveTo(cx + 2, base - 10, hx - 3, fy + 12, hx, fy + 3); g.stroke();             // 莖
+    g.beginPath(); g.moveTo(cx + .6, base - 9); g.quadraticCurveTo(cx + 9, base - 15, cx + 12, base - 11); g.quadraticCurveTo(cx + 7, base - 8, cx + .6, base - 9); g.stroke(); // 葉
+    g.beginPath(); g.moveTo(cx + .2, base - 16); g.quadraticCurveTo(cx - 8, base - 21, cx - 10, base - 17); g.quadraticCurveTo(cx - 5, base - 14, cx + .2, base - 16); g.stroke();
+    if (id === "yuelao") { // 滿天星：一簇細枝小花
+      [[-7, -3], [-3, -7], [2, -8], [6, -4], [0, -2], [-4, 1], [4, 1]].forEach(([dx, dy]) => { g.beginPath(); g.moveTo(hx, fy + 3); g.lineTo(hx + dx, fy + dy); g.stroke(); g.beginPath(); g.arc(hx + dx, fy + dy, 1.6, 0, 7); g.stroke(); });
+    } else {
+      const n = { mazu: 12, caishen: 14, wenchang: 5 }[id] || 8, R = id === "wenchang" ? 4.2 : 7, w = id === "wenchang" ? 2.6 : 1.5;
+      for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + (id === "caishen" ? (i % 2) * .2 : 0); g.save(); g.translate(hx, fy); g.rotate(a); g.beginPath(); g.ellipse(R * .55 + 1.4, 0, R * .55, w, 0, 0, 7); g.stroke(); g.restore(); }
+      if (id === "caishen") for (let i = 0; i < 8; i++) { const a = i / 8 * 6.28 + .4; g.save(); g.translate(hx, fy); g.rotate(a); g.beginPath(); g.ellipse(3.4, 0, 2.6, 1.3, 0, 0, 7); g.stroke(); g.restore(); }
+    }
+    g.fillStyle = god().c; g.globalAlpha = .75; g.beginPath(); g.arc(hx, fy, id === "yuelao" ? 1 : 1.6, 0, 7); g.fill(); g.globalAlpha = 1;
+    g.restore();
   }
   // bowl + pile
   g.fillStyle = "#b9b2aa"; g.beginPath(); g.moveTo(10, bowlY - 2);

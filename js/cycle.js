@@ -105,13 +105,14 @@ const scoops = [3, 3, 3, 3];
 DEITIES.forEach((d, i) => {
   const b = document.createElement("button"); b.className = "cs";
   b.innerHTML = censerSVG(i, d.color) + `<b>${d.temple.replace(/^(臺北市|台北市)/, "")}</b><small>${d.name}</small>`;
+  b.insertAdjacentHTML("beforeend", `<span class="cs-dots" aria-label="還可以舀三匙"><i></i><i></i><i></i></span>`); b.setAttribute("data-cur", "舀一匙");
   b.addEventListener("click", () => scoop(i, b));
   censers.append(b);
 });
 /* 收灰：一匙香灰從爐裡舀起，沿弧線灑進罐子，落在罐底堆成一座小灰丘 */
 const GREY = ["#c9c2b5", "#b5aea2", "#a39c90", "#8f897f", "#7a746c", "#d8d2c6", "#6a655e"];
 const FX = document.createElement("canvas"); FX.className = "ash-fx"; document.body.append(FX);
-const fx = FX.getContext("2d"); let FXd = 1, P = [], D = [], fxRaf = 0;
+let fxT = 0; const fx = FX.getContext("2d"); let FXd = 1, P = [], D = [], fxRaf = 0;
 function fxSize() { FXd = Math.min(2, devicePixelRatio || 1); FX.width = innerWidth * FXd; FX.height = innerHeight * FXd; }
 fxSize(); addEventListener("resize", fxSize);
 // 罐內灰丘：高度圖＋休止角滑落
@@ -138,11 +139,12 @@ function drawJar() {
   jc.beginPath(); cols.forEach((h, i) => { const x = x0 + (i + .5) * COLW; i ? jc.lineTo(x, yb - h) : jc.moveTo(x, yb - h); }); jc.strokeStyle = "rgba(230,224,212,.35)"; jc.lineWidth = .6; jc.stroke();
 }
 function relax() { for (let it = 0; it < 3; it++) for (let i = 0; i < cols.length - 1; i++) { const d = cols[i] - cols[i + 1]; if (Math.abs(d) > 1.1) { const m = (Math.abs(d) - 1.1) * .45 * Math.sign(d); cols[i] -= m; cols[i + 1] += m; } } }
-const settle = (sx, amt) => { const r = jarEl.getBoundingClientRect(); const i = Math.floor((sx - r.left - IN.l * JW) / COLW); if (i >= 0 && i < cols.length) cols[i] += amt; };
-const surfY = sx => { const r = jarEl.getBoundingClientRect(); const i = Math.max(0, Math.min(cols.length - 1, Math.floor((sx - r.left - IN.l * JW) / COLW))); return r.top + IN.b * JH - (cols[i] || 0); };
+let JR = null;
+const settle = (sx, amt) => { const r = JR; const i = Math.floor((sx - r.left - IN.l * JW) / COLW); if (i >= 0 && i < cols.length) cols[i] += amt; };
+const surfY = sx => { const r = JR; const i = Math.max(0, Math.min(cols.length - 1, Math.floor((sx - r.left - IN.l * JW) / COLW))); return r.top + IN.b * JH - (cols[i] || 0); };
 function fxLoop() {
   fx.setTransform(FXd, 0, 0, FXd, 0, 0); fx.clearRect(0, 0, innerWidth, innerHeight);
-  const jr = jarEl.getBoundingClientRect(), wl = jr.left + IN.l * JW + 2, wr = jr.left + IN.r * JW - 2;
+  const jr = JR = jarEl.getBoundingClientRect(), wl = jr.left + IN.l * JW + 2, wr = jr.left + IN.r * JW - 2;
   for (let k = P.length - 1; k >= 0; k--) { const p = P[k]; p.t++;
     if (p.t < p.delay) continue;
     p.vy += .32; p.vx *= p.in ? .9 : .995; p.x += p.vx + (p.in ? 0 : Math.sin(p.t * .3 + p.ph) * .08); p.y += p.vy;
@@ -153,15 +155,16 @@ function fxLoop() {
   }
   for (let k = D.length - 1; k >= 0; k--) { const d = D[k]; d.y += d.vy; d.x += Math.sin(d.y * .05) * .2; d.r += .12; d.a -= .0016; if (d.a <= 0) { D.splice(k, 1); continue; }
     const gr = fx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r); gr.addColorStop(0, `rgba(200,194,184,${d.a})`); gr.addColorStop(1, "rgba(200,194,184,0)"); fx.globalAlpha = 1; fx.fillStyle = gr; fx.beginPath(); fx.arc(d.x, d.y, d.r, 0, 7); fx.fill(); }
-  fx.globalAlpha = 1; relax(); drawJar();
+  fx.globalAlpha = 1; if ((fxT = (fxT + 1) % 2) === 0) { relax(); drawJar(); }
   if (P.length || D.length) fxRaf = requestAnimationFrame(fxLoop); else fxRaf = 0;
 }
+function dots(b, n) { const d = $(".cs-dots", b); d.setAttribute("aria-label", n ? `還可以舀${"一二三"[n - 1]}匙` : "已經舀完"); $$("i", d).forEach((x, k) => x.classList.toggle("off", k >= n)); }
 function scoop(i, b) {
   if (scoops[i] <= 0) return; scoops[i]--;
   if (!JW) jarSize();
   const heap = $(".heap", b).getBoundingClientRect(), jr = jarEl.getBoundingClientRect();
-  $(".heap", b).style.setProperty("--k", (.2 + scoops[i] * .27).toFixed(2)); if (!scoops[i]) b.classList.add("empty");
-  const add = 34 + Math.round(Math.random() * 8), area = add / 480 * .86 * (IN.b - IN.mouth) * JH * (IN.r - IN.l) * JW, N = RM ? 0 : 520;
+  $(".heap", b).style.setProperty("--k", (.2 + scoops[i] * .27).toFixed(2)); if (!scoops[i]) b.classList.add("empty"); dots(b, scoops[i]);
+  const add = 34 + Math.round(Math.random() * 8), area = add / 480 * .86 * (IN.b - IN.mouth) * JH * (IN.r - IN.l) * JW, N = RM ? 0 : 320;
   if (RM) { const per = area / cols.length; cols = cols.map(h => h + per); drawJar(); }
   for (let k = 0; k < N; k++) {
     const sx = heap.left + heap.width * (.3 + Math.random() * .4), sy = heap.top + heap.height * (.2 + Math.random() * .5);
@@ -178,7 +181,8 @@ function scoop(i, b) {
 }
 function jarReset() { cols = cols.map(() => 0); drawJar(); }
 addEventListener("resize", () => JW && jarSize());
-function upd0() { const b = $("#ctl button"); if (b) b.disabled = W.g < 300; if (W.g >= 300) msg(`已收 ${W.g} 公克，夠做一塊了。`); }
+function upd0() { const b = $("#ctl button"); if (b) b.disabled = W.g < 300; jarEl.style.setProperty("--fill", Math.min(1, W.g / 300)); jarEl.classList.toggle("full", W.g >= 300);
+  msg(W.g >= 300 ? `已收 ${W.g} 公克，夠做一塊了。按「去過篩」進下一步。` : W.g ? `已收 ${W.g} 公克，還差 ${300 - W.g} 公克。繼續點還有灰的香爐。` : "點任一座香爐，舀一匙灰倒進罐子。"); }
 
 /* ---------- 1 過篩 ---------- */
 const scv = $("#sieveCv"), sg = scv.getContext("2d"), sieve = $("#sieve"), debris = $("#debris"), trayAsh = $("#trayAsh");

@@ -23,62 +23,59 @@ function deckle(R, w, h) {
   for (let y = h - 5; y > 0; y -= 5) pts.push([j() + .8, y]);
   return "M" + pts.map(p => p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L") + "Z";
 }
-// 符膽周圍的圖紋
+// 符膽周圍的圖紋（160×320 版面）
 const MOTIF = {
-  wave: `<path d="M38 352q10-8 20 0t20 0 20 0 20 0 20 0 6 0" /><path d="M44 364q9-7 18 0t18 0 18 0 18 0 18 0" opacity=".7"/><path d="M52 376q8-6 16 0t16 0 16 0 16 0" opacity=".45"/>`,
-  coin: `<g><circle cx="44" cy="214" r="11"/><rect x="40" y="210" width="8" height="8"/></g><g><circle cx="116" cy="214" r="11"/><rect x="112" y="210" width="8" height="8"/></g><path d="M44 225v20M116 225v20" stroke-dasharray="1 3"/><g><circle cx="80" cy="364" r="13"/><rect x="75" y="359" width="10" height="10"/></g>`,
-  knot: `<path d="M30 186c26 10 34 40 50 40s24-30 50-40M80 226c-12 18 12 34 0 52s12 34 0 52-10 26 0 40" /><path d="M71 360c-10 6-10 18 9 18s19-12 9-18-18-6-18 0z"/>`,
-  stars: `<path d="M38 352 54 340 72 348 88 336 106 344 122 334" stroke-dasharray="none" opacity=".75"/>${[[38, 352], [54, 340], [72, 348], [88, 336], [106, 344], [122, 334]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.2" class="fill"/>`).join("")}`
+  wave:  `<path d="M40 262q10-7 20 0t20 0 20 0 20 0 20 0"/><path d="M48 272q8-6 16 0t16 0 16 0 16 0"  opacity=".6"/>`,
+  coin:  `<g stroke-width="1"><circle cx="42" cy="150" r="8"/><rect x="39" y="147" width="6" height="6"/><circle cx="118" cy="150" r="8"/><rect x="115" y="147" width="6" height="6"/></g><path d="M42 158v16M118 158v16" stroke-width=".8" stroke-dasharray="1 2.5"/><g stroke-width="1"><circle cx="80" cy="268" r="9"/><rect x="76.5" y="264.5" width="7" height="7"/></g>`,
+  knot:  `<path d="M32 128c22 6 28 24 48 22s26-16 48-22" stroke-width="1"/><path d="M80 254c-6 6 4 10 0 16s-10 6-4 10 10 0 4-6" stroke-width="1"/>`,
+  stars: `<path d="M44 270 58 260 72 266 88 256 102 263 116 254" stroke-width=".8"/>${[[44, 270], [58, 260], [72, 266], [88, 256], [102, 263], [116, 254]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.4" class="fill"/>`).join("")}`
 };
 function talisman(d, i) {
-  const t = TALI[d.id], R = rnd(17 + i * 31), W = 160, H = 480, id = "tf" + i;
-  // 灰點：細灰從符腳往下散
-  let ash = ""; for (let k = 0; k < 70; k++) { const x = 30 + R() * 100, y = 430 + Math.pow(R(), .6) * 44; ash += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(R() * .9 + .25).toFixed(2)}" opacity="${(R() * .5 + .25).toFixed(2)}"/>`; }
+  const t = TALI[d.id], R = rnd(17 + i * 31), W = 160, H = 320, id = "tf" + i;
+  let ash = ""; for (let k = 0; k < 60; k++) { const x = 36 + R() * 88, y = 300 + Math.pow(R(), .6) * 12; ash += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(R() * .7 + .2).toFixed(2)}" opacity="${(R() * .5 + .2).toFixed(2)}"/>`; }
+  // 紙纖維：細短直線
+  let fib = ""; for (let k = 0; k < 90; k++) { const x = R() * W, y = R() * H, l = 4 + R() * 16; fib += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${((R() - .5) * 2).toFixed(1)} ${l.toFixed(1)}"/>`; }
   const ch = (s, x, y0, size, gap, cls = "") => [...s].map((c, k) => `<text class="tf-ch ${cls}" x="${x}" y="${y0 + k * gap}" font-size="${size}" style="--k:${k}">${c}</text>`).join("");
   return `<svg class="tf-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${d.name}符：${t.main}">
   <defs>
-    <filter id="${id}p" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".55 .035" numOctaves="3" seed="${i + 3}" result="n"/><feColorMatrix in="n" values="0 0 0 0 .55  0 0 0 0 .4  0 0 0 0 .1  0 0 0 .28 0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in2="SourceGraphic" mode="multiply"/></filter>
-    <filter id="${id}b"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="${i + 9}"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
-    <radialGradient id="${id}g" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#f1da86"/><stop offset=".7" stop-color="#e5c45e"/><stop offset="1" stop-color="#cfa440"/></radialGradient>
+    <filter id="${id}p" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9 .06" numOctaves="3" seed="${i + 3}" result="n"/><feColorMatrix in="n" values="0 0 0 0 .5  0 0 0 0 .36  0 0 0 0 .1  0 0 0 .16 0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in2="SourceGraphic" mode="multiply"/></filter>
+    <filter id="${id}b" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="${i + 9}" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale=".9" result="d"/><feColorMatrix in="t" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.9 1.55" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>
+    <linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd690"/><stop offset=".5" stop-color="#e4c873"/><stop offset="1" stop-color="#d6b45c"/></linearGradient>
+    <radialGradient id="${id}v" cx="50%" cy="45%" r="70%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#6b4c12" stop-opacity=".22"/></radialGradient>
   </defs>
   <path d="${deckle(R, W, H)}" fill="url(#${id}g)" filter="url(#${id}p)"/>
-  <path d="${deckle(R, W, H)}" fill="none" stroke="#a9852e" stroke-width=".5" opacity=".5"/>
-  <rect x="10" y="10" width="${W - 20}" height="${H - 20}" fill="none" stroke="${RED}" stroke-width=".7" opacity=".45"/>
-  <rect x="13.5" y="13.5" width="${W - 27}" height="${H - 27}" fill="none" stroke="${RED}" stroke-width=".35" opacity=".35"/>
+  <g stroke="#b18a32" stroke-width=".35" opacity=".35">${fib}</g>
+  <path d="${deckle(R, W, H)}" fill="url(#${id}v)"/>
+  <path d="M0 ${H * .5}H${W}" stroke="#9c7a2c" stroke-width=".5" opacity=".25"/><path d="M0 ${H * .5 + 1}H${W}" stroke="#fff6d4" stroke-width=".6" opacity=".35"/>
+  <rect x="9" y="9" width="${W - 18}" height="${H - 18}" fill="none" stroke="${RED}" stroke-width=".55" opacity=".5"/>
   <g filter="url(#${id}b)">
-    <g class="tf-ink" fill="none" stroke="${RED}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-      <!-- 符頭：雲頭＋三清三勾 -->
-      <path pathLength="1" style="--s:0" d="M40 34c12-12 28-12 40-3 12-9 28-9 40 3"/>
-      <path pathLength="1" style="--s:1" d="M62 40v18c0 4-3 6-7 4"/><path pathLength="1" style="--s:2" d="M80 38v22c0 4-3 6-7 4"/><path pathLength="1" style="--s:3" d="M98 40v18c0 4-3 6-7 4"/>
-      <!-- 符膽外圈 -->
-      <circle pathLength="1" style="--s:6" cx="80" cy="200" r="27"/><circle pathLength="1" style="--s:6.4" cx="80" cy="200" r="22" stroke-width="1"/>
-      <!-- 中軸長筆：一筆貫下 -->
-      <path pathLength="1" style="--s:9" d="M80 228c-2 30 3 60-1 92" stroke-width="1.4" opacity=".55"/>
-      <g class="tf-motif" style="--s:8" stroke-width="1.6">${MOTIF[t.motif].replace(/class="fill"/g, `fill="${RED}" stroke="none"`)}</g>
+    <g class="tf-ink" fill="none" stroke="${RED}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path pathLength="1" style="--s:0" d="M46 26c10-9 23-9 34-2 11-7 24-7 34 2"/>
+      <path pathLength="1" style="--s:1" d="M64 31v12c0 3-2 4-5 3"/><path pathLength="1" style="--s:2" d="M80 29v15c0 3-2 4-5 3"/><path pathLength="1" style="--s:3" d="M96 31v12c0 3-2 4-5 3"/>
+      <circle pathLength="1" style="--s:6" cx="80" cy="150" r="19"/><circle pathLength="1" style="--s:6.4" cx="80" cy="150" r="15.5" stroke-width=".6"/>
+      <path pathLength="1" style="--s:9" d="M80 170c-1 22 2 46-1 70" stroke-width=".8" opacity=".5"/>
+      <g class="tf-motif" style="--s:8" stroke-width="1.3">${MOTIF[t.motif].replace(/class="fill"/g, `fill="${RED}" stroke="none"`)}</g>
     </g>
-    <g class="tf-txt" fill="${RED}" font-family="Noto Serif TC, serif" font-weight="900" text-anchor="middle">
-      ${ch("敕令", 80, 104, 30, 34, "big")}
-      <text class="tf-ch g" x="80" y="211" font-size="30" style="--k:2">${t.g}</text>
-      ${ch(t.main, 80, 256, 21, 23.5, "mid")}
+    <g class="tf-txt" fill="${RED}" font-family="Noto Serif TC, serif" font-weight="700" text-anchor="middle">
+      ${ch("敕令", 80, 80, 24, 27, "big")}
+      <text class="tf-ch g" x="80" y="158" font-size="21" style="--k:2">${t.g}</text>
+      ${ch(t.main, 80, 192, 15, 17.5, "mid")}
     </g>
-    <g class="tf-side" fill="${RED}" font-family="Noto Serif TC, serif" font-weight="600" font-size="9.5" text-anchor="middle" opacity=".85">
-      ${ch("灰燼生花敬奉", 133, 240, 9.5, 12)}${ch(t.side, 27, 240, 9.5, 12)}
+    <g class="tf-side" fill="${RED}" font-family="Noto Serif TC, serif" font-weight="500" font-size="7.5" text-anchor="middle" opacity=".85">
+      ${ch("灰燼生花敬奉", 132, 186, 7.5, 9.5)}${ch(t.side, 28, 186, 7.5, 9.5)}
     </g>
-    <!-- 符腳：以灰入墨 -->
-    <g class="tf-ash" fill="none" stroke="${ASHINK}" stroke-width="2.6" stroke-linecap="round">
-      <text class="tf-ch" x="80" y="404" font-size="22" fill="${ASHINK}" stroke="none" font-family="Noto Serif TC, serif" font-weight="900" text-anchor="middle" style="--k:6">罡</text>
-      <path pathLength="1" style="--s:12" d="M80 414c0 7 11 7 11 0s-22-7-22 4 28 9 28-5M66 436h28M70 444h20"/>
-      <path pathLength="1" style="--s:13" d="M80 450c-1 8 1 12 0 18" stroke-width="1.6"/>
+    <g class="tf-ash" fill="none" stroke="${ASHINK}" stroke-width="1.4" stroke-linecap="round">
+      <text class="tf-ch" x="80" y="296" font-size="15" fill="${ASHINK}" stroke="none" font-family="Noto Serif TC, serif" font-weight="700" text-anchor="middle" style="--k:6">罡</text>
+      <path pathLength="1" style="--s:12" d="M68 302h24M72 307h16"/>
     </g>
   </g>
   <g fill="${ASHINK}" class="tf-dust">${ash}</g>
-  <!-- 寶印：蓋在敕令上 -->
-  <g class="tf-seal" transform="translate(97 132) rotate(-5) scale(.82)"><g class="tf-seal-in">
-    <rect x="-21" y="-21" width="42" height="42" rx="2" fill="${RED}" opacity=".8" style="mix-blend-mode:multiply"/>
+  <g class="tf-seal" transform="translate(112 108) rotate(-6) scale(.52)"><g class="tf-seal-in">
+    <rect x="-21" y="-21" width="42" height="42" rx="2" fill="${RED}" opacity=".78" style="mix-blend-mode:multiply"/>
     <rect x="-17.5" y="-17.5" width="35" height="35" fill="none" stroke="#f3dc8c" stroke-width="1"/>
     <g fill="#f3dc8c" font-family="Noto Serif TC, serif" font-weight="900" font-size="13.5" text-anchor="middle"><text x="7.5" y="-2.5">灰</text><text x="7.5" y="13">燼</text><text x="-7.5" y="-2.5">生</text><text x="-7.5" y="13">花</text></g>
   </g></g>
-  <g class="tf-seal2" transform="translate(124 396) rotate(6)"><circle r="12" fill="none" stroke="${RED}" stroke-width="1.4"/><text y="4.5" font-size="11" fill="${RED}" font-family="Noto Serif TC, serif" font-weight="900" text-anchor="middle">${d.name.slice(0, 1)}</text></g>
+  <g class="tf-seal2" transform="translate(126 290) rotate(6)"><circle r="8" fill="none" stroke="${RED}" stroke-width="1"/><text y="3" font-size="8" fill="${RED}" font-family="Noto Serif TC, serif" font-weight="700" text-anchor="middle">${d.name.slice(0, 1)}</text></g>
   </svg>`;
 }
 function back(d, i) {

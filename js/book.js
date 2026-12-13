@@ -205,7 +205,8 @@ const fitH = () => Math.max(300, Math.min(innerHeight - topH() - (innerWidth < 7
 function measure() {
   const [mw, mh] = book.mm, sw = stage.clientWidth - (innerWidth < 700 ? 16 : 150), maxH = fitH();
   single = innerWidth < 700;
-  u = Math.min((single ? sw : sw) / (single ? mw : mw * 2), maxH / mh, 4.2);
+  // 三本用同一個比例尺顯示（真實大小比例一致）：取三本中最小的 u，月老不會因為書寬而被放大
+  u = Math.min(...BOOKS.map(x => Math.min(sw / (single ? x.mm[0] : x.mm[0] * 2), maxH / x.mm[1])), 4.2);
   bk.style.setProperty("--u", u + "px");
   bk.style.setProperty("--W", mw); bk.style.setProperty("--H", mh);
   bk.style.width = mw * 2 * u + "px"; bk.style.height = mh * u + "px";

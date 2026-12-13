@@ -201,3 +201,12 @@
 .card dl{margin:0;flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:0}
 .card dl div{flex-direction:column;gap:2px;border-bottom:0;border-left:1px solid var(--line-d);padding:2px 12px}
 @media (max-width:900px){.card{flex-direction:column;align-items:flex-start}.card dl{grid-template-columns:repeat(4,1fr);row-gap:10px;width:100%}}
+/* 香爐 v2 */
+.censers{max-width:720px;gap:20px}
+.cs svg{max-width:150px}
+.cs .heap{transform-origin:50% 52px;transform-box:view-box}
+.cs .smk path{stroke-dasharray:4 8;animation:csmk 3.6s linear infinite}
+.cs .smk path:nth-child(2){animation-delay:-1.2s}.cs .smk path:nth-child(3){animation-delay:-2.4s}
+@keyframes csmk{to{stroke-dashoffset:-24}}
+.cs.empty .sticks,.cs.empty .smk{opacity:.25}
+.cs:hover svg{filter:drop-shadow(0 0 14px rgba(242,154,74,.18))}

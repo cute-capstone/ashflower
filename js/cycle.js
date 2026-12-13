@@ -62,11 +62,49 @@ function card() {
 }
 
 /* ---------- 0 收灰 ---------- */
+// 廟裡的三足圓爐：爐口、雙耳、回紋帶、獅爪足；爐內灰堆＋三炷香（香腳紅、香頭有火）
+function censerSVG(i, c) {
+  const id = "cz" + i;
+  const key = Array.from({ length: 13 }, (_, k) => { const x = 34 + k * 7.4; return `M${x} 66.5h4v-3.2h-2.4v1.6`; }).join("");
+  return `<svg viewBox="0 0 160 132" aria-hidden="true">
+  <defs>
+    <linearGradient id="${id}b" x1="0" x2="1"><stop offset="0" stop-color="#2a2622"/><stop offset=".32" stop-color="#5a524a"/><stop offset=".5" stop-color="#6e655b"/><stop offset=".75" stop-color="#3d3732"/><stop offset="1" stop-color="#211e1b"/></linearGradient>
+    <radialGradient id="${id}a" cx=".5" cy="1" r=".9"><stop offset="0" stop-color="#b9b2a6"/><stop offset=".7" stop-color="#8b847a"/><stop offset="1" stop-color="#6f695f"/></radialGradient>
+    <radialGradient id="${id}g" r=".5"><stop offset="0" stop-color="#ffe2b0"/><stop offset=".35" stop-color="#f29a4a"/><stop offset="1" stop-color="#f29a4a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="80" cy="126" rx="52" ry="4" fill="#000" opacity=".45"/>
+  <g class="smk" fill="none" stroke="rgba(236,232,225,.35)" stroke-width=".7" stroke-linecap="round">
+    <path d="M62 14c-4-5 3-8 -1-13"/><path d="M80 8c4-5-3-8 1-13" /><path d="M98 16c-4-5 3-8-1-13"/>
+  </g>
+  <g class="sticks">
+    <path d="M62 50V16M80 48V10M98 50V18" stroke="#7b4a2c" stroke-width="1.5"/>
+    <path d="M62 50v-9M80 48v-9M98 50v-9" stroke="#b2302a" stroke-width="1.9"/>
+    <circle cx="62" cy="16" r="4.5" fill="url(#${id}g)"/><circle cx="80" cy="10" r="4.5" fill="url(#${id}g)"/><circle cx="98" cy="18" r="4.5" fill="url(#${id}g)"/>
+    <circle cx="62" cy="16" r="1" fill="#ffd7a0"/><circle cx="80" cy="10" r="1" fill="#ffd7a0"/><circle cx="98" cy="18" r="1" fill="#ffd7a0"/>
+  </g>
+  <g class="heap"><path d="M30 52 Q52 34 80 36 Q108 34 130 52Z" fill="url(#${id}a)"/>
+    <g fill="#d8d2c6" opacity=".55">${Array.from({ length: 22 }, (_, k) => `<circle cx="${38 + (k * 37) % 86}" cy="${45 + (k * 13) % 7}" r=".55"/>`).join("")}</g></g>
+  <path d="M18 51c-8-1-12-6-10-12 1-3 5-4 7-2" fill="none" stroke="#8d8378" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M142 51c8-1 12-6 10-12-1-3-5-4-7-2" fill="none" stroke="#8d8378" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M24 54C22 80 44 104 80 104S138 80 136 54Z" fill="url(#${id}b)"/>
+  <path d="M24 54C22 80 44 104 80 104S138 80 136 54" fill="none" stroke="rgba(236,232,225,.35)" stroke-width=".7"/>
+  <ellipse cx="80" cy="52.5" rx="60" ry="5.2" fill="#4a433c" stroke="#a69c8f" stroke-width=".9"/>
+  <ellipse cx="80" cy="52" rx="51" ry="3.2" fill="#1b1816"/>
+  <path d="M28 62Q80 70 132 62M30 70Q80 78 130 70" fill="none" stroke="${c}" stroke-width=".8" opacity=".8"/>
+  <path d="${key}" fill="none" stroke="#c9bfb2" stroke-width=".55" opacity=".6"/>
+  <path d="M56 82q24 10 48 0" fill="none" stroke="rgba(236,232,225,.18)" stroke-width=".6"/>
+  <g fill="url(#${id}b)" stroke="rgba(236,232,225,.3)" stroke-width=".6">
+    <path d="M40 94c-2 10-6 18-12 24h14c2-6 4-14 6-20z"/><path d="M120 94c2 10 6 18 12 24h-14c-2-6-4-14-6-20z"/><path d="M74 103c0 8-2 14-5 17h22c-3-3-5-9-5-17z"/>
+  </g>
+  <path d="M28 118h14M118 118h14M69 120h22" stroke="#a69c8f" stroke-width="1"/>
+  <path d="M38 60c10 8 20 10 26 10" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="3" stroke-linecap="round"/>
+</svg>`;
+}
 const censers = $("#censers"), jarAsh = $("#jarAsh"), jarG = $("#jarG");
 const scoops = [3, 3, 3, 3];
 DEITIES.forEach((d, i) => {
   const b = document.createElement("button"); b.className = "cs";
-  b.innerHTML = `<svg viewBox="0 0 120 80" aria-hidden="true"><g class="heap"><path d="M22 34 Q60 6 98 34Z" fill="#8b867e" opacity=".85"/></g><path d="M10 34h100M16 34c6 26 22 38 44 38s38-12 44-38M40 72l-6 8M80 72l6 8" fill="none" stroke="currentColor"/><path d="M44 30v-24M60 26v-22M76 30v-20" stroke="#8e4a33" stroke-width="1.6"/></svg><b>${d.temple.replace(/^(臺北市|台北市)/, "")}</b><small>${d.name}</small>`;
+  b.innerHTML = censerSVG(i, d.color) + `<b>${d.temple.replace(/^(臺北市|台北市)/, "")}</b><small>${d.name}</small>`;
   b.addEventListener("click", () => scoop(i, b));
   censers.append(b);
 });

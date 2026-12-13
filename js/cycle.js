@@ -48,7 +48,7 @@ function go(n) {
   sts.forEach(s => s.classList.toggle("on", +s.dataset.s === n));
   const c = COPY[n];
   copy.innerHTML = `<p class="no">${c.no}</p><h2>${c.t}</h2><p>${c.p}</p><div class="ctl" id="ctl"></div><p class="fact"><b>${c.f[0]}</b><span>${c.f[1]}</span></p>`;
-  SETUP[n](); markLoop(); card();
+  SETUP[n](); markLoop(); card(); window.ASH.ipSet($("#wsIp"), n, 6);
 }
 stepsLi.forEach((li, i) => li.addEventListener("click", () => { if (i <= maxStep) go(i); }));
 const ctl = () => $("#ctl");
@@ -169,7 +169,7 @@ function upd2() {
 /* ---------- 3 壓製 ---------- */
 let pressing = false, pRaf = 0;
 function setPsi(p) {
-  W.psi = p; $("#needle").style.setProperty("--n", (-90 + p * 1.8) + "deg"); $("#psi").textContent = Math.round(p);
+  W.psi = p; $("#needle").style.setProperty("--n", (-90 + p * 1.8) + "deg"); $("#psi").textContent = Math.round(p); const pb = $("#pressBtn"); if (pb) window.ASH.holdSet(pb, p / 100);
   $("#ram").style.setProperty("--rh", (60 + p * 1.2) + "px"); $("#cake").style.setProperty("--ch", (96 - p * .4) + "px");
 }
 let pT = 0;
@@ -177,7 +177,7 @@ function pressLoop(now) { if (!pressing) return; const dt = pT ? Math.min(50, no
 function release() {
   if (!pressing) return; pressing = false; pT = 0; cancelAnimationFrame(pRaf);
   const p = W.psi, cake = $("#cake"), b = $("#ctl .btn-fill");
-  if (p >= 60 && p <= 85) { msg("剛剛好！塊體紮實，表面平整。"); burst(cake, 26, { sprite: "light", alpha: .25 }); b.disabled = false; $("#pressBtn").disabled = true; card(); }
+  if (p >= 60 && p <= 85) { msg("剛剛好！塊體紮實，表面平整。"); window.ASH.stamp($("#press"), { x: 78, y: 70, life: 2600 }); burst(cake, 26, { sprite: "light", alpha: .25 }); b.disabled = false; $("#pressBtn").disabled = true; card(); }
   else if (p > 85) { cake.classList.add("crack"); msg("壓過頭，裂開了。重新填料再試一次。"); burst(cake, 30, { sprite: "dark", alpha: .35, vy: -.2 }); setTimeout(() => { cake.classList.remove("crack"); setPsi(0); }, 1600); }
   else if (p > 5) msg(`壓力 ${Math.round(p)}，還太鬆。繼續按住加壓。`);
 }
@@ -287,9 +287,9 @@ const SETUP = [
   },
   () => {
     $("#cake").style.setProperty("--mc", mix.style.getPropertyValue("--mc") || "#8b867e");
-    ctl().innerHTML = `<div class="act"><button class="btn" id="pressBtn">按住加壓</button></div>`;
+    ctl().innerHTML = `<div class="act"><button class="hold" id="pressBtn"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" class="hold-bg"/><circle cx="40" cy="40" r="37" class="hold-zone"/><circle cx="40" cy="40" r="37" class="hold-fg"/></svg><span>按住<br>加壓</span></button></div>`;
     $(".act", ctl()).append(nextBtn("去陰乾 →", 4, W.psi >= 60 && W.psi <= 85));
-    const pb = $("#pressBtn"); if (W.psi >= 60 && W.psi <= 85) pb.disabled = true;
+    const pb = $("#pressBtn"); window.ASH.holdZone(pb, .6, .85); window.ASH.holdSet(pb, W.psi / 100); if (W.psi >= 60 && W.psi <= 85) pb.disabled = true;
     pb.addEventListener("pointerdown", e => { e.preventDefault(); if (pressing || pb.disabled) return; pressing = true; pRaf = requestAnimationFrame(pressLoop); });
     pb.addEventListener("pointerup", release); pb.addEventListener("pointerleave", release);
     pb.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !e.repeat && !pressing) { e.preventDefault(); pressing = true; pRaf = requestAnimationFrame(pressLoop); } });

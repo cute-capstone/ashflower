@@ -446,83 +446,22 @@ body.reading .meter,body.reading .ic{opacity:0;pointer-events:none;transition:op
 .pg[data-paper="w"] .cell img{filter:invert(1) contrast(1.15)}
 .poem.pv{right:5em}
 .poem.pv p{margin-left:calc(var(--gap) * .7%)}.poem.pv{left:0}
-/* ===== 封面 v2：燙箔題簽、模切香孔、書衣、雲龍紙＋四目綴（書架與閱讀器共用，1em=1mm） ===== */
-.cva{position:absolute;inset:0;overflow:hidden;font-family:var(--serif,"Noto Serif TC",serif);--foil:linear-gradient(115deg,#5f666b 0%,#cfd5d8 18%,#8d9398 34%,#f6f8f8 48%,#9aa0a5 62%,#d9dde0 80%,#6f767b 100%)}
-.cva.wenchang,.cva.yuelao{--foil:linear-gradient(115deg,#6e1910 0%,#c63d2c 20%,#8e2519 36%,#f08a6c 50%,#a02c1e 64%,#d24a36 82%,#721a11 100%)}
-.cva .cv-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cva.yuelao .cv-img{object-position:50% 40%}
-.cva-grain{position:absolute;inset:0;opacity:.45;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.cva-sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.10),rgba(255,255,255,0) 35%,rgba(0,0,0,0) 60%,rgba(0,0,0,.28)),radial-gradient(120% 90% at 30% 20%,transparent 55%,rgba(0,0,0,.35));box-shadow:inset 0 0 0 .25em rgba(255,255,255,.03),inset -.6em 0 1em rgba(0,0,0,.45)}
-.foil{background:var(--foil);background-size:260% 100%;background-position:0 0;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position 1.6s cubic-bezier(.22,.7,.2,1);filter:drop-shadow(0 .12em .05em rgba(0,0,0,.75)) drop-shadow(0 -.05em 0 rgba(255,255,255,.06))}
-.sh-book:hover .foil,.bk.opening .foil{background-position:100% 0}
-/* 題簽：細燙箔雙框，不貼米色紙 */
-.cva-lab{position:absolute;left:13em;top:15em;width:21em;padding:3.2em 0 3em;display:flex;flex-direction:column;align-items:center;gap:1.6em}
-.cva-lab::before,.cva-lab::after{content:"";position:absolute;inset:0;border:.35em solid transparent;border-image:var(--foil) 1;opacity:.9}
-.cva-lab::after{inset:.9em;border-width:.12em;opacity:.55}
-.cva-lab b{font-size:13.5em;font-weight:900;line-height:1;letter-spacing:0}
-.cva-rule{width:.14em;height:5em;background:var(--foil);opacity:.7}
-.cva-lab span{writing-mode:vertical-rl;font-size:4em;font-weight:600;letter-spacing:.55em}
-.cva-lab em{writing-mode:vertical-rl;font-style:normal;font-size:2.6em;letter-spacing:.4em;opacity:.85}
-.cva-mk{position:absolute;left:7em;bottom:9em;writing-mode:vertical-rl;font-size:3em;letter-spacing:.9em;margin:0}
-.cva-en{position:absolute;right:16em;bottom:9em;margin:0;writing-mode:vertical-rl;font:300 2.4em var(--latin,serif);letter-spacing:.5em}
-/* 書背壓線 */
-.cva-hinge{position:absolute;top:0;bottom:0;right:9em;width:.5em;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.2) 45%,rgba(255,255,255,.09) 60%,transparent)}
-/* 媽祖：描圖紙題簽＋模切香孔（透出內頁象牙紙與一撮灰） */
-.cva.mazu .cva-lab{background:linear-gradient(rgba(220,228,230,.10),rgba(220,228,230,.06));box-shadow:inset 0 0 0 .1em rgba(255,255,255,.08),0 .3em 1em rgba(0,0,0,.35)}
-.cva-hole{position:absolute;left:23.5em;bottom:34em;width:9em;height:9em;border-radius:50%;background:radial-gradient(circle at 50% 60%,#ddd6c8,#c8c0b0 60%,#a59d8e);box-shadow:inset .5em .7em .9em rgba(0,0,0,.75),inset -.2em -.2em .3em rgba(255,255,255,.12),0 0 0 .15em rgba(255,255,255,.08)}
-.cva-hole i{position:absolute;left:28%;right:22%;bottom:30%;height:22%;border-radius:50% 50% 10% 10%;background:radial-gradient(ellipse at 50% 100%,#8b867e,#a7a196 60%,transparent 72%)}
-.cva-hole::after{content:"";position:absolute;left:50%;top:-14em;width:.25em;height:16.5em;background:linear-gradient(transparent,rgba(196,190,180,.5) 40%,#8e4a33 92%,#f29a4a);transform:translateX(-50%)}
-/* 文昌：硃砂燙紅＋米白棉紙書衣腰封 */
-.cva.wenchang .cva-lab{left:11em;top:15em;width:19em}
-.cva-band{position:absolute;left:0;right:0;bottom:30em;height:46em;background:linear-gradient(90deg,#e9e3d6,#f2ede3 40%,#e3dccd);box-shadow:0 .4em 1.2em rgba(0,0,0,.5),inset 0 .15em 0 rgba(255,255,255,.6),inset 0 -.15em 0 rgba(0,0,0,.15);display:flex;flex-direction:row-reverse;align-items:center;justify-content:center;gap:4em;color:#1c1916}
-.cva-band::before{content:"";position:absolute;inset:0;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .4' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .42 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");background-size:60em 24em}
-.cva-band span{position:relative;writing-mode:vertical-rl;font-size:3em;letter-spacing:.6em;color:#5a554f}
-.cva-band b{position:relative;writing-mode:vertical-rl;font-size:5.4em;font-weight:900;letter-spacing:.4em;color:#a8382a}
-.cva-seal{position:relative;font-style:normal;width:9em;height:9em;display:grid;place-items:center;background:#a8382a;color:#f2e6d4;font-size:1em;transform:rotate(-4deg);box-shadow:inset 0 0 0 .5em #a8382a,inset 0 0 0 .7em #f2e6d4}
-.cva-seal::before{content:"墨";font-size:5.6em;font-weight:900;line-height:1}
-.cva-seal{font-size:1em;color:transparent}
-/* 月老：半透明雲龍紙罩＋紅線四目綴、線頭留長 */
-.cva-yun{position:absolute;left:0;top:0;bottom:0;width:64%;background:rgba(236,232,225,.13);backdrop-filter:blur(.15em);clip-path:polygon(0 0,100% 0,98% 8%,100% 17%,97.5% 28%,99.5% 40%,97% 52%,100% 63%,98% 74%,99.5% 86%,97.5% 100%,0 100%);box-shadow:inset -.2em 0 0 rgba(255,255,255,.18)}
-.cva-yun::before{content:"";position:absolute;inset:0;opacity:.85;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='y'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='4' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.6 -1.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23y)'/%3E%3C/svg%3E");background-size:44em 44em;mix-blend-mode:screen}
-.cva.yuelao .cva-lab{left:14em;top:13em;width:21em}
-.cva-thread{position:absolute;right:0;top:0;bottom:0;width:11em}
-.cva-thread b{position:absolute;left:0;top:12%;bottom:12%;width:.55em;background:linear-gradient(90deg,#7e1e15,#d4473a 50%,#8a2419);box-shadow:.15em .15em .2em rgba(0,0,0,.6)}
-.cva-thread i{position:absolute;left:-.4em;right:0;height:.55em;margin-top:-.27em;background:linear-gradient(#d4473a,#8a2419);box-shadow:0 .15em .2em rgba(0,0,0,.6)}
-.cva-thread i::before{content:"";position:absolute;left:0;top:50%;width:1.35em;height:1.35em;margin:-.67em 0 0;border-radius:50%;background:#050505;box-shadow:inset 0 .1em .2em rgba(255,255,255,.12)}
-.cva-tail{position:absolute;right:10em;top:88%;width:.55em;height:20em;background:linear-gradient(90deg,#8a2419,#d4473a 50%,#8a2419);transform-origin:top;transform:rotate(14deg);box-shadow:.2em .2em .3em rgba(0,0,0,.6)}
-.cva-tail u{position:absolute;left:50%;bottom:-1.2em;width:1.8em;height:2.4em;margin-left:-.9em;border-radius:45%;background:radial-gradient(circle at 40% 35%,#e05a48,#8a2419)}
-/* 閱讀器：封面不再用舊題簽 */
-.pg.cover .tq,.pg.cover .cv-mark,.pg.cover .bind,.pg.cover .band{display:none}
-.cva-yun{background:rgba(236,232,225,.07)}
-.cva-yun::before{opacity:.38;background-size:70em 70em}
-.sh-book .cva-yun{background:rgba(236,232,225,.08)}
-/* 封面 v2.1：題簽放大，移到封面中段留白處 */
-.cva{--foil:linear-gradient(115deg,#8a9196 0%,#e6eaec 18%,#a3a9ae 34%,#ffffff 48%,#b4babe 62%,#eef1f2 80%,#8d9499 100%)}
-.cva.wenchang,.cva.yuelao{--foil:linear-gradient(115deg,#8e2417 0%,#e0503b 20%,#b0321f 36%,#ff9c7c 50%,#c03a26 64%,#e85a42 82%,#8e2417 100%)}
-.cva-lab{left:44em;top:30em;width:34em;padding:6em 0 5em;gap:2.6em}
-.cva-lab b{font-size:22em}
-.cva-rule{height:7em;width:.2em}
-.cva-lab span{font-size:5.6em}
-.cva-lab em{font-size:3.2em}
-.cva-lab::before{border-width:.45em}
-.cva-lab::after{inset:1.3em;border-width:.16em}
-.cva.mazu .cva-lab{background:linear-gradient(rgba(210,220,224,.07),rgba(210,220,224,.03))}
-.cva.wenchang .cva-lab{left:40em;top:32em;width:32em}
-.cva.yuelao .cva-lab{left:72em;top:26em;width:32em;padding:4.5em 0 4em;gap:2em}
-.cva.yuelao .cva-lab b{font-size:19em}
-.cva.yuelao .cva-rule{height:4em}
-.cva-hole{left:30em;bottom:28em}
-.cva-mk{left:8em;bottom:8em;font-size:3.2em}
-.cva-en{right:14em;bottom:8em}
-.cva-yun::before{opacity:.22;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='y'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .18' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 3 -1.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23y)'/%3E%3C/svg%3E");background-size:90em 90em}
-.cva.yuelao .cva-lab{left:62em}
-.cva-yun::before{display:none}
-.cva-yun{background:linear-gradient(100deg,rgba(236,232,225,.10),rgba(236,232,225,.05) 70%,rgba(236,232,225,.09))}
-.cva-yun svg{position:absolute;inset:0;width:100%;height:100%}
-.cva-thread{width:12em}
-.cva-thread b{width:.9em;left:-.2em}
-.cva-thread i{height:.9em;margin-top:-.45em}
-.cva-thread i::before{width:2.2em;height:2.2em;margin-top:-1.1em;left:-.4em}
-.cva-tail{width:.9em;right:11em}
-.cva-thread i::before{background:radial-gradient(circle,#000 45%,#3a3633 60%,#6b655d 75%,transparent 80%);box-shadow:none}
-.cva-yun svg{filter:blur(.04em)}
+/* 題簽 v3：像一張真的印好再貼上的紙籤——薄紙、印刷雙框、墨色微暈、貼痕陰影很淺 */
+.tq{background:#e8e1d2;color:#29231e;outline:0;box-shadow:0 .12em .18em rgba(0,0,0,.55),0 .6em 1.4em -.4em rgba(0,0,0,.45);transform:rotate(-.35deg);clip-path:polygon(0 .2%,30% 0,62% .3%,100% 0,99.8% 35%,100% 70%,99.7% 100%,55% 99.7%,20% 100%,.2% 99.8%,0 60%,.3% 25%);padding:3.4em 0 3em;gap:1.6em}
+.tq::before{content:"";position:absolute;inset:1.5em;border:.32em solid rgba(41,35,30,.88);pointer-events:none}
+.tq::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.9;background:
+  radial-gradient(120% 80% at 50% 50%,transparent 60%,rgba(120,96,60,.18)),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .25' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E") 0 0/30em 30em}
+.tq>span{position:relative;z-index:1}
+.tq-g{color:#231d19;text-shadow:0 0 .03em rgba(35,29,25,.6);font-weight:900}
+.tq-t{color:#2f2924;font-weight:600;text-shadow:0 0 .03em rgba(35,29,25,.5)}
+.tq-s{color:#a3382a;filter:none;opacity:.9}
+/* 封面紙層：媽祖描圖紙腰封、月老雲龍紙書衣（半透明，透出底下的黑紙與插畫） */
+.vel{position:absolute;left:0;right:0;bottom:30em;height:44em;z-index:2;background:linear-gradient(180deg,rgba(236,240,241,.16),rgba(236,240,241,.11) 50%,rgba(236,240,241,.15));-webkit-backdrop-filter:blur(.55em) brightness(1.35) saturate(.6);backdrop-filter:blur(.55em) brightness(1.35) saturate(.6);box-shadow:0 .25em .6em rgba(0,0,0,.45),inset 0 .12em 0 rgba(255,255,255,.22),inset 0 -.12em 0 rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center}
+.vel::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.07) 46%,transparent 60%);pointer-events:none}
+.vel p{margin:0;font-size:3.1em;letter-spacing:.7em;color:rgba(236,240,241,.78);text-shadow:0 0 .2em rgba(0,0,0,.3)}
+.yun{position:absolute;left:0;top:0;bottom:0;right:9em;z-index:1;background:rgba(236,232,225,.07);-webkit-backdrop-filter:blur(.3em) brightness(1.22);backdrop-filter:blur(.3em) brightness(1.22);box-shadow:.15em 0 .5em rgba(0,0,0,.35),inset -.1em 0 0 rgba(255,255,255,.18)}
+.yun svg{position:absolute;inset:0;width:100%;height:100%}
+.pg.cover .tq{z-index:3}.pg.cover .bind{z-index:3}
+.tq-g{font-size:10em}
+.yun{background:radial-gradient(40% 30% at 30% 35%,rgba(236,232,225,.07),transparent),radial-gradient(35% 28% at 70% 75%,rgba(236,232,225,.06),transparent),rgba(236,232,225,.06)}

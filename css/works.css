@@ -426,8 +426,14 @@ section.tri,section.shelf,section.temples,section.altar,section.route,section.ta
 .tf-k{white-space:nowrap}
 .tf-steps{grid-template-rows:auto auto;align-content:space-evenly;gap:0 1.2em}
 .tf-step img{height:10em}
-/* 書架：封面 v2 */
-.sx-front{background:#0c0b0a!important}
-.sx-front .cva-sheen{box-shadow:inset -.6em 0 1em rgba(0,0,0,.5)}
-.sh-book .cva-yun{backdrop-filter:none;background:rgba(236,232,225,.16)}
-.sx-cv{position:absolute;left:0;top:0;font-size:10px;transform-origin:0 0}
+/* 書架題簽 v3：同閱讀器，印刷紙籤 */
+.sx-label{background:#e8e1d2;color:#29231e;box-shadow:0 .5px 1px rgba(0,0,0,.6),0 2px 4px -1px rgba(0,0,0,.4);transform:rotate(-.35deg);padding:.6em 0 .55em}
+.sx-label::before{content:"";position:absolute;inset:.18em;border:.06em solid rgba(41,35,30,.85);pointer-events:none}
+.sx-label::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background:radial-gradient(120% 80% at 50% 50%,transparent 55%,rgba(120,96,60,.22))}
+.sx-label b,.sx-label span{position:relative;z-index:1}
+.sx-label b{color:#231d19}
+/* 書架：同樣的紙層（3D 內不用 backdrop-filter，改半透明白） */
+.mazu .sx-front::after{content:"";position:absolute;left:0;right:0;bottom:14%;height:21%;background:linear-gradient(180deg,rgba(225,230,232,.32),rgba(225,230,232,.22) 50%,rgba(225,230,232,.3));box-shadow:0 1px 3px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+.yuelao .sx-front::after{content:"";position:absolute;left:0;top:0;bottom:0;right:9%;background:rgba(236,232,225,.13);box-shadow:1px 0 3px rgba(0,0,0,.35),inset -1px 0 0 rgba(255,255,255,.2)}
+.sx-label{z-index:2}
+.sx-label b{font-size:1.45em}

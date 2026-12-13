@@ -14,6 +14,7 @@ function go(n) {
   S.step = n;
   scenes.forEach(s => s.classList.toggle("on", +s.dataset.s === n));
   rite.forEach((li, i) => { li.classList.toggle("on", i === n); li.classList.toggle("done", i < n); });
+  window.ASH.ipSet($("#riteIp"), n, rite.length - 1);
   const sh = $("#shrine"); if (sh.getBoundingClientRect().top < -40) sh.scrollIntoView({ behavior: RM ? "auto" : "smooth" });
   ENTER[n] && ENTER[n]();
 }

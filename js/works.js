@@ -129,7 +129,9 @@ function buildShelf() {
     <div class="sx-f sx-edge"></div>
     <div class="sx-f sx-top"></div>
     <div class="sx-f sx-spine"><i></i></div>
-    <div class="sx-f sx-front"><div class="sx-cv" style="width:${b.mm[0] * 10}px;height:${b.mm[1] * 10}px;transform:scale(${K / 10})">${window.BOOK.coverArt(b)}</div></div>
+    <div class="sx-f sx-front" style="background-image:url(${b.cover})">
+      <div class="sx-label"><b>${b.glyph}</b><span>${b.god}書冊</span></div>${BIND[b.id]}<i class="sx-sheen"></i>
+    </div>
   </div><i class="sx-shadow" style="--w:${w}px"></i></div>
   <div class="sh-meta"><strong>${b.god}《${b.glyph}》</strong><span>${b.mm[0]} × ${b.mm[1]} mm・${b.label}</span><span>${b.fold}</span>
   <i aria-hidden="true">${SWATCH[b.id].map(c => `<em style="background:${c}"></em>`).join("")}</i></div></button>`; }).join("");
@@ -187,7 +189,7 @@ $("#alTray").addEventListener("click", e => {
     if (pl) pl.insertAdjacentHTML("beforeend", `<div class="on-table"><img src="${x.img}" alt="${x.k}"><span>${x.k}</span></div>`);
     m.className = "al-msg"; m.innerHTML = `<b>${x.k}</b>・${x.m}`;
     const left = $$(".al-it[data-ok=true]:not(.used)").length;
-    if (!left) { m.innerHTML = `供桌擺好了。${alBook.god}的桌上沒有一樣放錯。　<a class="btn al-done" href="pray.html">去祈願殿點一炷香 →</a>`; burst($(".al-burner"), 40, { size: 16, life: 200 }); }
+    if (!left) { m.innerHTML = `供桌擺好了。${alBook.god}的桌上沒有一樣放錯。　<a class="btn al-done" href="pray.html">去祈願殿點一炷香 →</a>`; burst($(".al-burner"), 40, { size: 16, life: 200 }); window.ASH.stamp($("#alTable"), { x: 88, y: 18 }); }
   } else {
     b.classList.add("wrong"); m.className = "al-msg bad"; m.innerHTML = `<b>${x.k}</b> 不宜：${x.m}`;
   }

@@ -124,13 +124,7 @@ function placeTags(cur) {
 addEventListener("resize", ub);
 window.ASH.onScroll(ub); ub();
 
-/* ---------- 驅蟲粉 ---------- */
-const TALI = { mazu: ["海上護佑", "出入平安", "護"], caishen: ["招財納福", "五路亨通", "財"], yuelao: ["良緣和合", "人和情長", "緣"], wenchang: ["智慧開通", "金榜題名", "文"] };
-$("#tlRow").innerHTML = ORDER.map(d => { const t = TALI[d.id]; return `<div class="tl reveal" style="--c:${d.color}"><button aria-label="翻開${d.name}符包"><div class="tl-in">
-  <div class="tl-f"><span class="seal">灰燼生花・${d.name}</span><span class="main">${t[0]}</span><span class="stamp">${t[2]}<br>守</span></div>
-  <div class="tl-b"><img src="assets/flower-${d.id}.png" alt=""><small>${d.name}・驅蟲粉</small><b>${t[0]}・${t[1]}</b><p>以${d.name}的守護寓意為符面，內裝細篩香灰驅蟲粉，放在盆栽或花圃周圍。${d.flower}象徵${d.mean}。</p></div>
-  </div></button></div>`; }).join("");
-$$(".tl").forEach(t => { window.ASH.observe(t); $("button", t).addEventListener("click", () => t.classList.toggle("flip")); });
+/* ---------- 驅蟲粉：見 talisman.js ---------- */
 
 /* ---------- 圖庫 ---------- */
 const GAL = [["product.jpg", "淨化塊與包裝情境"], ["pack-mazu.jpg", "媽祖・白雛菊｜封面與展開"], ["pack-caishen.jpg", "財神・金盞花｜封面與展開"], ["pack-yuelao.jpg", "月老・滿天星｜封面與展開"], ["pack-wenchang.jpg", "文昌帝君・勿忘草｜封面與展開"], ["giftbox.jpg", "禮盒外觀"], ["package-back.jpg", "禮盒背面｜成分與循環說明"], ["poster-jin.jpg", "主視覺｜燼"]];

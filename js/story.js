@@ -26,7 +26,10 @@ onScroll(() => {
   stick.style.setProperty("--ash", Math.min(ashLen, 30) + "px");
   censerAsh.style.setProperty("--h", (3 + burnP * 22 + clamp((p - .66) / .2, 0, 1) * 6) + "px");
   const active = r.top < innerHeight * .2 && r.bottom > innerHeight * .8 && burnP < 1;
-  setEmitter("life", tip, { active, rate: .8, size: 11, life: 320, alpha: .5, vy: -1.1, spread: .15, grow: .22 });
+  // 煙從灰柱頂端冒出：先是一條直直的細煙，升高後才散開
+  const ashTop = -Math.min(ashLen, 30) - 2;
+  setEmitter("life", tip, { active, rate: .8, size: 9, life: 320, alpha: .5, vy: -1.1, vx: 0, spread: .04, grow: .2, straight: 70, jit: .6, dy: ashTop });
+  setEmitter("lifeThin", tip, { active, rate: .6, size: 2.6, life: 70, alpha: .55, vy: -1.3, vx: 0, spread: .01, grow: .05, straight: 90, jit: 0, dy: ashTop });
 });
 function dropAsh() {
   const d = document.createElement("i"); d.className = "drop";

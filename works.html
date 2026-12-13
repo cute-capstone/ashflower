@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@200;300;400;600;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/common.css">
 <link rel="stylesheet" href="css/works.css">
+<link rel="stylesheet" href="css/book.css">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
@@ -94,16 +95,18 @@
         <div class="rd-tabs" id="rdTabs" role="tablist" aria-label="選擇書冊"></div>
       </div>
       <div class="rd-stage" id="rdStage">
-        <button class="rd-nav rd-prev" id="rdPrev" aria-label="上一頁">←</button>
+        <i class="rd-lamp" aria-hidden="true"></i><i class="rd-desk" aria-hidden="true"></i>
+        <button class="rd-nav rd-next" id="rdNext" aria-label="往後翻（書往左翻開）">往後<br>翻</button>
         <div class="bk-wrap" id="bkWrap"><div class="bk" id="bk"></div></div>
-        <button class="rd-nav rd-next" id="rdNext" aria-label="下一頁">→</button>
+        <button class="rd-nav rd-prev" id="rdPrev" aria-label="往前翻">往前<br>翻</button>
+        <p class="rd-how">直排右翻，和經書一樣：點左頁或往右拖，翻到下一頁；鍵盤 ← →</p>
       </div>
       <div class="wrap rd-bar">
         <span class="rd-count" id="rdCount"></span>
         <button class="fold-btn" id="foldBtn" hidden></button>
-        <div class="rd-thumbs" id="rdThumbs"></div>
+        <button class="rd-snd" id="rdSound" aria-pressed="true">紙聲 開</button>
       </div>
-      <div class="wrap rd-notes" id="rdNotes"></div>
+      <div class="wrap"><div class="rd-thumbs" id="rdThumbs"></div><div class="rd-notes" id="rdNotes"></div></div>
     </div>
   </section>
 
@@ -189,6 +192,9 @@
 </main>
 <script src="js/common.js"></script>
 <script src="js/print-data.js"></script>
+<script src="js/poems.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/book.js"></script>
 <script src="js/works.js"></script>
 </body>
 </html>

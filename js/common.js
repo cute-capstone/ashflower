@@ -49,13 +49,13 @@ function sprite(rgb) {
   g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return s;
 }
 const SP = { light: sprite("226,221,212"), dark: sprite("74,69,64"), fire: sprite("242,160,100") };
-function resize() { DPR = 1; /* 煙霧是柔邊，不需高解析 */ W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+function resize() { DPR = 1; /* 煙霧是柔邊，不需高解析 */ W = document.documentElement.clientWidth; H = document.documentElement.clientHeight; cv.style.width = W + "px"; cv.style.height = H + "px"; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
 resize(); addEventListener("resize", resize);
 function spawn(x, y, o = {}) {
-  if (parts.length > 220) return;
+  if (parts.length > 320) return;
   parts.push({ x, y, vx: (o.vx || 0) + (Math.random() - .5) * (o.spread ?? .3), vy: (o.vy ?? -.55) - Math.random() * .5,
     r: (o.size || 10) * (.6 + Math.random() * .8), gr: o.grow ?? .16, life: 0, max: (o.life || 260) * (.7 + Math.random() * .6),
-    a: o.alpha ?? .5, seed: Math.random() * 1000, sp: o.sprite || null, g: o.gravity || 0 });
+    a: o.alpha ?? .5, st: o.straight || 0, seed: Math.random() * 1000, sp: o.sprite || null, g: o.gravity || 0 });
 }
 for (let i = 0; i < 60; i++) flecks.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, s: Math.random() * 1.6 + .4, vy: Math.random() * .35 + .1, ph: Math.random() * 6.28, a: Math.random() * .5 + .2 });
 addEventListener("pointermove", e => {
@@ -69,7 +69,8 @@ addEventListener("pointermove", e => {
 function frame() {
   tick++; ctx.clearRect(0, 0, W, H);
   const base = state.tone === "light" ? SP.dark : SP.light;
-  emitters.forEach(em => { if (!em.active) return; em.acc = (em.acc || 0) + em.rate; while (em.acc >= 1) { em.acc--; spawn(em.x + (Math.random() - .5) * 2, em.y, em); } });
+  emitters.forEach(em => { if (!em.active) return;
+    if (em.el && tick % 2 === 0) { const r = em.el.getBoundingClientRect(); em.x = r.left + r.width / 2 + (em.dx || 0); em.y = r.top + r.height / 2 + (em.dy || 0); } em.acc = (em.acc || 0) + em.rate; while (em.acc >= 1) { em.acc--; spawn(em.x + (Math.random() - .5) * (em.jit ?? 2), em.y, em); } });
   if (state.ambient && tick % 24 === 0) spawn(Math.random() * W, H + 40, { size: 40, life: 520, alpha: .09, vy: -.35, grow: .12, spread: .4 });
   const t = tick * .012;
   for (let i = parts.length - 1; i >= 0; i--) {
@@ -77,9 +78,10 @@ function frame() {
     const k = p.life / p.max;
     if (k >= 1 || p.y < -140 || p.y > H + 200) { parts.splice(i, 1); continue; }
     const curl = Math.sin(p.y * .012 + t + p.seed) * .22 + Math.sin(p.y * .031 - t * 1.7 + p.seed * .5) * .12;
-    p.vx += curl * .06;
+    const calm = p.st ? Math.min(1, p.life / p.st) : 1;
+    p.vx += curl * .06 * calm * calm; if (p.st && p.life < p.st) p.vx *= .9;
     const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
-    if (d2 < 14000) { const f = (1 - d2 / 14000) * .09; p.vx += mouse.vx * f * .25 + dx * .0015; p.vy += mouse.vy * f * .25; }
+    if (d2 < 14000 && (!p.st || p.life > p.st * .6)) { const f = (1 - d2 / 14000) * .09; p.vx += mouse.vx * f * .25 + dx * .0015; p.vy += mouse.vy * f * .25; }
     p.vx *= .985; p.vy = p.vy * .995 - .002 + p.g;
     p.x += p.vx; p.y += p.vy; p.r += p.gr;
     ctx.globalAlpha = Math.max(0, p.a * Math.sin(Math.PI * Math.min(1, k * 1.15)) * (k < .08 ? k / .08 : 1));
@@ -100,7 +102,7 @@ function frame() {
 if (!RM) requestAnimationFrame(frame);
 function setEmitter(name, el, opt) {
   if (!el) return; const r = el.getBoundingClientRect(), em = emitters.get(name) || {};
-  Object.assign(em, opt, { x: r.left + r.width / 2 + (opt.dx || 0), y: r.top + r.height / 2 + (opt.dy || 0) }); emitters.set(name, em);
+  Object.assign(em, opt, { el, x: r.left + r.width / 2 + (opt.dx || 0), y: r.top + r.height / 2 + (opt.dy || 0) }); emitters.set(name, em);
 }
 function burst(el, n = 26, o = {}) {
   if (RM || !el) return; const r = el.getBoundingClientRect ? el.getBoundingClientRect() : el;

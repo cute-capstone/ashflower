@@ -93,22 +93,6 @@
 .tali{padding:clamp(100px,13vw,170px) 0}
 .tl-head{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,80px);align-items:end;margin-bottom:50px}
 .tl-row{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,28px)}
-.tl{perspective:900px;height:clamp(300px,34vw,420px)}
-.tl-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1.1s var(--ease)}
-.tl.flip .tl-in{transform:rotateY(180deg)}
-.tl-f,.tl-b{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;padding:22px 16px;box-shadow:0 20px 40px -20px rgba(20,19,18,.5)}
-.tl-f{background:linear-gradient(#efd98a,#e2c568);color:#a8261c}
-.tl-f::before{content:"";position:absolute;inset:8px;border:1.5px solid rgba(168,38,28,.6)}
-.tl-f .seal{font-family:var(--serif);font-size:12px;letter-spacing:.3em}
-.tl-f .main{flex:1;writing-mode:vertical-rl;font-family:var(--serif);font-weight:900;font-size:clamp(26px,2.6vw,36px);letter-spacing:.2em;display:grid;place-items:center;margin:10px 0}
-.tl-f .stamp{width:46px;height:46px;border:2px solid #a8261c;display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:13px;line-height:1.1;text-align:center;transform:rotate(-6deg)}
-.tl-b{transform:rotateY(180deg);background:var(--bone);border-top:3px solid var(--c);color:var(--ink);text-align:left;align-items:flex-start;justify-content:flex-end;overflow:hidden}
-.tl-b img{position:absolute;right:-20px;top:-10px;width:70%;opacity:.25}
-.tl-b small{font-size:10.5px;letter-spacing:.3em;color:#8b867e}
-.tl-b b{font-family:var(--serif);font-weight:900;font-size:22px;letter-spacing:.16em;margin:6px 0}
-.tl-b p{margin:0;font-size:13px;line-height:1.95;color:#3a3631}
-.tl button{all:unset;display:block;width:100%;height:100%;cursor:pointer}
-.tl button:focus-visible{outline:2px solid var(--fire);outline-offset:4px}
 
 /* 使用 */
 .use{padding:clamp(90px,12vw,150px) 0}
@@ -240,3 +224,56 @@
 .mine-slips li{padding:8px 12px;border-left:3px solid var(--c);background:rgba(20,19,18,.04)}
 .mine-slips b{font-family:var(--serif);letter-spacing:.12em;margin-right:8px}
 @media (max-width:900px){.mine-in{grid-template-columns:1fr}}
+
+/* ---------- 香灰驅蟲粉・符包 ---------- */
+.tali{background:radial-gradient(120% 80% at 50% 110%,#e4ddd0,transparent 60%),var(--bone)}
+.tl-side .muted{margin-top:0}
+.tl-anat{list-style:none;margin:22px 0 18px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;counter-reset:a}
+.tl-anat li{counter-increment:a;font-size:13px;line-height:1.7;color:#5a554f;padding-left:26px;position:relative}
+.tl-anat li::before{content:counter(a);position:absolute;left:0;top:1px;width:18px;height:18px;border:1px solid #b0241a;color:#b0241a;font:600 10px/17px var(--latin);text-align:center;border-radius:50%}
+.tl-anat b{display:block;font-family:var(--serif);font-weight:900;font-size:15px;letter-spacing:.24em;color:#2a2622}
+.tl-row{align-items:start;gap:clamp(18px,3vw,44px)}
+.tl{--rx:0deg;--ry:0deg;--lx:50%;perspective:1100px}
+.tl button{all:unset;display:block;width:100%;aspect-ratio:1/3;cursor:pointer;position:relative}
+.tl button:focus-visible{outline:2px solid #b0241a;outline-offset:6px}
+.tl-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.2s var(--ease);transform:rotateX(var(--rx)) rotateY(var(--ry))}
+.tl.flip .tl-in{transform:rotateY(180deg)}
+.tl-f,.tl-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.tl-f{filter:drop-shadow(0 22px 22px rgba(60,40,10,.22)) drop-shadow(0 2px 2px rgba(60,40,10,.18))}
+.tl-f::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,250,225,.35) 48%,transparent 62%);background-size:260% 100%;background-position:calc(100% - var(--lx)) 0;mix-blend-mode:soft-light;pointer-events:none}
+.tf-svg{display:block;width:100%;height:100%;overflow:visible}
+/* 寫符：筆畫依序畫出、字依序浮出、最後蓋印 */
+.tf-ink path,.tf-ink circle,.tf-ash path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .55s cubic-bezier(.5,0,.3,1) calc(var(--s,0) * .16s + .2s)}
+.tf-ink .tf-motif{opacity:0;transition:opacity 1s calc(var(--s) * .16s + .2s)}
+.tf-ink .tf-motif *{stroke-dasharray:none!important;stroke-dashoffset:0!important}
+.tf-ch{opacity:0;transition:opacity .5s calc(var(--d,0s) + var(--k) * .14s)}
+.tf-txt .big{--d:.75s}.tf-txt .g{--d:.7s}.tf-txt .mid{--d:1.7s}.tf-side .tf-ch{--d:2.3s}.tf-ash .tf-ch{--d:1.2s}
+.tf-dust{opacity:0;transition:opacity 1.4s 2.8s}
+.tf-seal-in{transform:scale(1.6);opacity:0;transition:transform .45s cubic-bezier(.3,1.6,.5,1) 3s,opacity .2s 3s}
+.tf-seal2{opacity:0;transition:opacity .6s 3.4s}
+.tl.write .tf-ink path,.tl.write .tf-ink circle,.tl.write .tf-ash path{stroke-dashoffset:0}
+.tl.write .tf-ink .tf-motif,.tl.write .tf-ch,.tl.write .tf-dust,.tl.write .tf-seal2{opacity:1}
+.tl.write .tf-ch.mid,.tl.write .tf-side{opacity:1}
+.tl.write .tf-seal-in{transform:none;opacity:1}
+.tl:nth-child(2){--o:.25s}.tl:nth-child(3){--o:.5s}.tl:nth-child(4){--o:.75s}
+.tl-cap{display:flex;justify-content:space-between;align-items:baseline;margin:22px 2px 0;border-top:1px solid var(--line-l);padding-top:12px}
+.tl-cap b{font-family:var(--serif);font-weight:900;font-size:15px;letter-spacing:.2em;color:#2a2622}
+.tl-cap span{font-size:12px;letter-spacing:.3em;color:#8b867e}
+/* 背面：半透明符袋 */
+.tl-b{transform:rotateY(180deg)}
+.tb-pouch{position:absolute;inset:0;border-radius:3px;overflow:hidden;background:linear-gradient(180deg,rgba(250,248,242,.92),rgba(236,232,224,.86));box-shadow:0 22px 40px -18px rgba(40,30,20,.4),inset 0 0 0 1px rgba(20,19,18,.08)}
+.tb-pouch::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 3px,rgba(20,19,18,.018) 3px 4px);pointer-events:none}
+.tb-seam{position:absolute;left:0;right:0;top:0;height:9%;background:repeating-linear-gradient(90deg,rgba(176,36,26,.65) 0 5px,transparent 5px 9px) center 70%/100% 1px no-repeat,linear-gradient(rgba(20,19,18,.05),transparent)}
+.tb-ash{position:absolute;left:8%;right:8%;bottom:4%;height:30%;border-radius:40% 40% 6px 6px/22% 22% 6px 6px;background:radial-gradient(120% 90% at 50% 100%,#8f8981,#b9b3aa 55%,rgba(200,194,186,.3));filter:blur(.2px)}
+.tb-ash i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#4f4a44;opacity:var(--o)}
+.tb-fl{position:absolute;right:-14%;top:9%;width:72%;opacity:.16;filter:grayscale(.3)}
+.tb-label{position:absolute;left:10%;right:10%;top:13%;display:flex;flex-direction:column;align-items:flex-start;color:#2a2622}
+.tb-label small{font-size:10px;letter-spacing:.34em;color:#8b867e}
+.tb-label b{font-family:var(--serif);font-weight:900;font-size:clamp(20px,2vw,26px);letter-spacing:.2em;margin:8px 0 2px;color:#b0241a}
+.tb-label em{font-style:normal;font-family:var(--serif);font-size:12px;letter-spacing:.2em;color:#5a554f;padding-bottom:14px;border-bottom:1px solid rgba(20,19,18,.15);width:100%}
+.tb-label dl{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:12px;line-height:1.6}
+.tb-label dt{color:#b0241a;letter-spacing:.2em;font-weight:500}
+.tb-label dd{margin:0;color:#3a3631}
+.tb-label p{margin:14px 0 0;font-size:11.5px;letter-spacing:.14em;color:#8b867e}
+@media (max-width:1100px){.tl-row{grid-template-columns:1fr 1fr;gap:40px 28px}.tl{max-width:300px;justify-self:center;width:100%}}
+@media (max-width:520px){.tl-anat{grid-template-columns:1fr}}

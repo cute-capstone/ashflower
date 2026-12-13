@@ -113,7 +113,7 @@ section.tri,section.shelf,section.temples,section.altar,section.route,section.ta
 .tf-flat figcaption{font-size:12px;letter-spacing:.2em;color:var(--ash);margin-bottom:10px}
 .tf-row{display:flex;justify-content:center;gap:0;font-size:calc(var(--fm,1.7) * 2.9px)}
 .tf-row>div{position:relative;height:calc(var(--fm,1.7) * 210px);overflow:hidden;outline:1px dashed rgba(242,178,122,.35);outline-offset:-1px}
-.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-d);margin-top:clamp(40px,6vw,70px);border:1px solid var(--line-d)}
+.spec{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-d);margin-top:clamp(40px,6vw,70px);border:1px solid var(--line-d)}
 .spec>div{background:var(--ink);padding:20px 22px}
 .spec small{display:block;font-size:11px;letter-spacing:.3em;color:var(--ash);margin-bottom:6px}
 .spec p{margin:0;font-size:13px;line-height:1.9;color:var(--mist)}
@@ -304,3 +304,96 @@ section.tri,section.shelf,section.temples,section.altar,section.route,section.ta
 .ro-plan .tplan .pl-st.done .pl-ring{fill:#d9d2c5;stroke:#a39d94}
 .ro-plan .tplan .pl-st.now .pl-ring{fill:var(--cinnabar);stroke:var(--cinnabar)}
 .ro-plan .tplan .pl-st.now .pl-n{fill:#fff}
+
+/* ============ 書架 v3：立體裝幀 ============ */
+.sh-row{gap:clamp(40px,7vw,110px);padding:60px 0 0;border-bottom:0;perspective:1600px}
+.sh-row::before{content:"";position:absolute;left:-4%;right:-4%;bottom:-22px;height:22px;background:linear-gradient(#3a2a1e,#241912 55%,#150f0b);box-shadow:inset 0 1px 0 rgba(255,220,180,.18),0 24px 40px -10px rgba(0,0,0,.8)}
+.sh-row::after{bottom:-30px;height:8px;background:linear-gradient(rgba(0,0,0,.6),transparent)}
+.sh-book{gap:0}
+.sh-meta{padding:44px 0 0}
+.sh-sc{position:relative;perspective:1500px}
+.sx{position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateX(-6deg) rotateY(-28deg);transition:transform .9s var(--ease)}
+.sh-book:hover .sx,.sh-book.on .sx{transform:rotateX(-4deg) rotateY(-12deg) translateY(-14px)}
+.sx-f{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.sx-front{inset:0;transform:translateZ(calc(var(--t) / 2));background-size:cover;background-position:center;background-color:#121110;border-radius:1px 3px 3px 1px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset -2px 0 3px rgba(0,0,0,.5);overflow:hidden}
+.sx-front::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sx-sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.03) 28%,transparent 45%,rgba(0,0,0,.18) 80%,rgba(0,0,0,.35));transition:opacity .8s}
+.sh-book:hover .sx-sheen{opacity:.7}
+.sx-back{inset:0;transform:translateZ(calc(var(--t) / -2)) rotateY(180deg);background:#0c0b0a}
+/* 書背在右（直排右翻）；書口在左 */
+.sx-spine{top:0;right:0;width:var(--t);height:100%;transform-origin:right center;transform:translateZ(calc(var(--t) / -2)) rotateY(90deg);background:linear-gradient(90deg,#0b0a09,#1d1b19 40%,#0e0d0c)}
+.sx-edge{top:1.5%;bottom:1.5%;left:0;width:var(--t);height:97%;transform-origin:left center;transform:translateZ(calc(var(--t) / -2)) rotateY(-90deg);background:repeating-linear-gradient(90deg,#2c2a27 0 1px,#141312 1px 2.2px)}
+.sx-top{left:0;right:2px;top:0;height:var(--t);transform-origin:center top;transform:translateZ(calc(var(--t) / -2)) rotateX(90deg);background:repeating-linear-gradient(180deg,#34312d 0 1px,#181715 1px 2.2px)}
+.wenchang .sx-edge{background:repeating-linear-gradient(90deg,#e9e3d6 0 1px,#b9b1a3 1px 2px),#ddd6c9}
+.wenchang .sx-top{background:repeating-linear-gradient(180deg,#eee8dc 0 1.4px,#b3ab9c 1.4px 2px);right:0}
+/* 經摺裝的書背：摺頁鋸齒 */
+.wenchang .sx-spine{background:repeating-linear-gradient(180deg,#e6dfd2 0 3px,#a69e90 3px 4px)}
+.sx-spine i{position:absolute;inset:0}
+.mazu .sx-spine i{background:repeating-linear-gradient(180deg,transparent 0 calc(var(--h) / 6 - 2px),#6f8f95 calc(var(--h) / 6 - 2px) calc(var(--h) / 6));opacity:.9}
+.yuelao .sx-spine i{background:repeating-linear-gradient(180deg,transparent 0 calc(var(--h) / 5 - 2px),#c13a2e calc(var(--h) / 5 - 2px) calc(var(--h) / 5))}
+/* 題簽 */
+.sx-label{position:absolute;left:11%;top:7%;width:24%;padding:.55em 0 .7em;display:flex;flex-direction:column;align-items:center;gap:.35em;background:linear-gradient(#efe9dd,#e2dbcd);color:#1c1916;box-shadow:0 1px 2px rgba(0,0,0,.5),inset 0 0 0 .12em #efe9dd,inset 0 0 0 .17em #1c1916;font-family:var(--serif)}
+.sx-label b{font-size:1.9em;font-weight:900;line-height:1}
+.sx-label span{writing-mode:vertical-rl;font-size:.62em;letter-spacing:.45em;font-weight:600}
+.wenchang .sx-label{top:6%;width:22%}
+.yuelao .sx-label{left:auto;right:auto;left:12%;width:22%}
+/* 穿線：書背側（右）的針孔與縫線 */
+.sx-stitch{position:absolute;right:0;top:0;bottom:0;width:9%}
+.sx-stitch i{position:absolute;right:0;width:100%;height:1.5px;background:#7f9ca2;box-shadow:0 .5px 0 rgba(0,0,0,.5)}
+.sx-stitch i::before{content:"";position:absolute;left:-1px;top:-1.5px;width:4px;height:4px;border-radius:50%;background:#050505;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.mazu .sx-stitch i:nth-child(1){top:8%}.mazu .sx-stitch i:nth-child(2){top:29%}.mazu .sx-stitch i:nth-child(3){top:50%}.mazu .sx-stitch i:nth-child(4){top:71%}.mazu .sx-stitch i:nth-child(5){top:92%}
+.sx-stitch.red i{background:#c13a2e}
+.sx-stitch.red i:nth-child(1){top:12%}.sx-stitch.red i:nth-child(2){top:37%}.sx-stitch.red i:nth-child(3){top:63%}.sx-stitch.red i:nth-child(4){top:88%}
+.sx-tail{position:absolute;right:4%;top:88%;width:1.5px;height:30%;background:#c13a2e;transform-origin:top;transform:rotate(9deg);box-shadow:1px 1px 1px rgba(0,0,0,.4)}
+/* 文昌：書衣腰封 */
+.sx-band{position:absolute;left:0;right:0;bottom:16%;height:14%;background:linear-gradient(#b23d2e,#8e2b20);box-shadow:0 2px 4px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.15);display:grid;place-items:center}
+.sx-band span{font-family:var(--serif);font-size:.55em;letter-spacing:.6em;color:#f2e2c8}
+/* 落地陰影 */
+.sx-shadow{position:absolute;left:50%;bottom:-6px;width:calc(var(--w) * 1.15);height:18px;transform:translateX(-46%);background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);filter:blur(2px);pointer-events:none;z-index:-1}
+.sh-book.on .sx-shadow{opacity:.6;transform:translateX(-46%) scale(.9)}
+.sh-book.on .sx-front{box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),0 0 0 1px var(--c)}
+.sx{transform:rotateX(-8deg) rotateY(-36deg)}
+.sh-book:hover .sx,.sh-book.on .sx{transform:rotateX(-6deg) rotateY(-20deg) translateY(-12px)}
+/* 書放在層板上：說明文字在層板下方 */
+.sh-meta{height:150px;box-sizing:border-box;padding:46px 0 0}
+.sh-row::before{bottom:128px}
+.sh-row::after{bottom:120px}
+.sh-sc{perspective:760px}
+.mazu .sx-spine,.yuelao .sx-spine{background:linear-gradient(90deg,#3a3734,#24221f 45%,#121110)}
+.sx-spine::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 30%,rgba(0,0,0,.3))}
+.sx-front{box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset -3px 0 4px rgba(0,0,0,.6),inset 2px 0 0 rgba(255,255,255,.05)}
+.sx-shadow{width:calc(var(--w) * 1.35);height:26px;transform:translateX(-62%) skewX(30deg);bottom:-10px}
+.sh-book.on .sx-front{box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset -3px 0 4px rgba(0,0,0,.6)}
+.sh-book.on .sx{filter:drop-shadow(0 0 18px color-mix(in srgb,var(--c) 30%,transparent))}
+
+/* 三折頁內頁 v3：統一邊距（上 11・左右 9・下 10 mm）、對齊基線 */
+.tfz{padding:calc(var(--mm) * 11px) calc(var(--mm) * 9px) calc(var(--mm) * 10px)}
+.tf-k{font-size:2em;min-height:1.2em}
+.tf-k small{font-size:.46em}
+.tf-rule{margin:.8em 0 1.2em;opacity:.3}
+.tf-p{font-size:.84em;line-height:1.95;letter-spacing:.06em;text-align:justify}
+.tf-p b{font-size:1em;float:none;margin:0;line-height:inherit}
+/* A：數據軸 */
+.tf-data{margin-top:1.4em}
+.tf-data .stick{left:4%}
+.tf-data .ember{left:4%}
+.tf-dt{left:17%;padding-left:1.1em}
+.tf-dt strong{font-size:2.2em}
+.tf-dt em{font-size:.76em;line-height:1.75}
+/* B：四步驟改「圖在上、文在下」兩欄格 */
+.tf-steps{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1.2em 1.1em;margin-top:.2em}
+.tf-step{display:flex;flex-direction:column;align-items:flex-start;gap:.5em;border-top:1px solid rgba(33,29,25,.22);padding-top:.7em}
+.tf-step:first-child{border-top:1px solid rgba(33,29,25,.22)}
+.tf-step b{font-size:1em;letter-spacing:.1em;opacity:.55}
+.tf-step img{width:100%;height:5.2em;max-height:none;object-fit:contain;object-position:left center;margin:.2em 0 .3em}
+.tf-step h4{font-size:1.05em;letter-spacing:.24em;margin:0}
+.tf-step p{font-size:.74em;line-height:1.75}
+/* C：成品 */
+.tf-cube{width:40%;margin:1em auto .4em}
+.tf-icons{margin:.6em 0 1.2em;font-size:.62em}
+.tf-notes{gap:.7em;padding-top:1em;border-top:1px solid rgba(33,29,25,.22)}
+.tf-notes div{font-size:.74em;line-height:1.7}
+/* 熱點縮小，少擋字 */
+.hs{width:1.3em;height:1.3em;margin:-.65em;font-size:max(10px,.75em);background:rgba(18,17,16,.75)}
+.tf-steps{align-content:stretch}.tf-step img{height:auto;flex:1;min-height:0;max-height:11em;object-position:center}.tf-step{padding-bottom:.4em}
+.tf-cube{width:46%}

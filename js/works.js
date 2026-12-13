@@ -106,19 +106,36 @@ $("#triSpec").innerHTML = `
   <div><small>尺寸</small><p>${TRI.size}</p></div>
   <div><small>紙材與加工</small><p>${TRI.stock}</p></div>
   <div><small>摺法</small><p>捲摺：先摺入「灰變成什麼」，再蓋上封面。打開的順序就是閱讀的順序：灰的顏色 → 灰去了哪裡 → 如何重塑 → 變成什麼。</p></div>
-  <div><small>這一版改了什麼</small><p>原稿三欄等寬、文字散落。改成封面窄、內摺略窄的「階梯寬」，以一根香做數據軸，步驟加上編號與對齊線。</p></div>
-  <div class="cmp"><img src="${P("orig-tri-1")}" alt="原稿外側"><p><small>原稿（12/09 版）</small>保留了組員的插畫、香灰六階、四神字陣與注意事項，重新整理閱讀順序、字級層次與留白。</p></div>`;
+`;
 
 /* =====================================================================
    02 書架＋閱讀器
    ===================================================================== */
 const shRow = $("#shRow"); let K = 1.08;
-const STITCH = { mazu: "st-thread", wenchang: "st-acc", yuelao: "st-red" };
+const THICK = { mazu: 7, wenchang: 11, yuelao: 8 };       // 書背厚度（公釐）
 const SWATCH = { mazu: ["#1a1918", "rgba(236,232,225,.35)", "#5fb3c2"], wenchang: ["#121110", "#ebe6dc", "#a8382a"], yuelao: ["#1a1918", "rgba(236,232,225,.5)", "#b3332a"] };
-function buildShelf() { K = Math.min(1.08, (shRow.clientWidth - 40) / (148 + 128 + 170 + 40)); const cur = ($(".sh-book.on") || {}).dataset; shRow.innerHTML = BOOKS.map(b => `<button class="sh-book${cur && cur.b === b.id ? " on" : ""}" data-b="${b.id}" style="--c:${b.color}">
-  <div class="sh-obj"><div class="sh-side"></div><div class="sh-cv ${STITCH[b.id]}" style="width:${b.mm[0] * K}px;height:${b.mm[1] * K}px;background-image:url(${b.cover});font-size:${Math.min(b.mm[0], b.mm[1]) * K / 9.5}px"><i class="spine"></i><b>${b.glyph}</b><small>${b.sub}</small></div></div>
+const BIND = {
+  mazu: `<i class="sx-stitch">${"<i></i>".repeat(5)}</i>`,
+  wenchang: `<i class="sx-band"><span>經摺裝</span></i>`,
+  yuelao: `<i class="sx-stitch red">${"<i></i>".repeat(4)}</i><i class="sx-tail"></i>`
+};
+function buildShelf() {
+  K = Math.min(1.25, (shRow.clientWidth - 80) / (148 + 128 + 170 + 60));
+  const cur = ($(".sh-book.on") || {}).dataset;
+  shRow.innerHTML = BOOKS.map(b => { const w = b.mm[0] * K, h = b.mm[1] * K, t = THICK[b.id] * K * 1.5;
+    return `<button class="sh-book${cur && cur.b === b.id ? " on" : ""}" data-b="${b.id}" style="--c:${b.color}">
+  <div class="sh-sc"><div class="sx ${b.id}" style="--w:${w}px;--h:${h}px;--t:${t}px;font-size:${Math.min(w, h) / 9.5}px">
+    <div class="sx-f sx-back"></div>
+    <div class="sx-f sx-edge"></div>
+    <div class="sx-f sx-top"></div>
+    <div class="sx-f sx-spine"><i></i></div>
+    <div class="sx-f sx-front" style="background-image:url(${b.cover})">
+      <div class="sx-label"><b>${b.glyph}</b><span>${b.god}書冊</span></div>${BIND[b.id]}<i class="sx-sheen"></i>
+    </div>
+  </div><i class="sx-shadow" style="--w:${w}px"></i></div>
   <div class="sh-meta"><strong>${b.god}《${b.glyph}》</strong><span>${b.mm[0]} × ${b.mm[1]} mm・${b.label}</span><span>${b.fold}</span>
-  <i aria-hidden="true">${SWATCH[b.id].map(c => `<em style="background:${c}"></em>`).join("")}</i></div></button>`).join(""); }
+  <i aria-hidden="true">${SWATCH[b.id].map(c => `<em style="background:${c}"></em>`).join("")}</i></div></button>`; }).join("");
+}
 buildShelf(); addEventListener("resize", buildShelf);
 
 const openBook = (id, scroll) => window.BOOK.open(id, scroll);
@@ -216,5 +233,5 @@ $("#tbList").addEventListener("click", e => { const b = e.target.closest("button
 /* 由其他頁連進來：works.html?book=yuelao#shelf */
 const q = new URLSearchParams(location.search).get("book");
 openBook(q && byId(q) ? q : "mazu", false);
-if (q) setTimeout(() => $("#reader").scrollIntoView({ block: "start" }), 300);
+if (q) setTimeout(() => window.BOOK.scrollToBook(), 300);
 })();

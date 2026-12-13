@@ -51,11 +51,11 @@ const NOTES = [
 
 /* ---------- 版面元件 ---------- */
 const P = (cls, h, paper) => ({ cls, h, paper });
-function shuko(b, side, n, title) {   // 書口（版心）：外側一欄
-  return `<div class="sk ${side}"><span class="sk-t">${b.glyph}・${b.god}</span><i class="yw"></i><span class="sk-v">${LOOK[b.id].vol}</span><span class="sk-c">${title}</span><i class="yw dn"></i><span class="sk-n">${cnNum(n)}</span></div>`;
+function shuko(b, side, n, title) {   // 頁眉（外側上角）＋頁碼（外側下角），不再畫版框
+  return `<div class="rh ${side}"><b>${b.glyph}</b><span>${b.god}</span><i></i><span>${title}</span></div><div class="fol ${side}">${String(n).padStart(2, "0")}</div>`;
 }
 function frame(b, side, n, title, inner, extra = "") {
-  return `<div class="kf ${side} ${extra}">${shuko(b, side, n, title)}<div class="kf-in">${inner}</div></div>`;
+  return `${shuko(b, side, n, title)}<div class="kf ${side} ${extra}"><div class="kf-in">${inner}</div></div>`;
 }
 const seal = (t, cls = "") => `<span class="seal ${cls}">${[...t].map(c => `<i>${c}</i>`).join("")}</span>`;
 const span = (src, side, style = "") => `<div class="span ${side}" style="${style}"><img src="${src}" alt="" draggable="false"></div>`;
@@ -82,15 +82,16 @@ function pages(b) {
   add("", `<img class="smoke-img" src="${PRINT.P("smoke-pile")}" alt="" draggable="false"><img class="stick-img" src="${PRINT.P("stick-line")}" alt="" draggable="false">
     <div class="open-t"><p class="vt sm">${tv(b.open)}</p></div>`);
 
-  // 03 廟誌：天頭線稿橫跨兩頁、年份、眉批
+  // 03 廟誌：右頁年份＋廟誌全文；左頁完整廟宇線稿，小知識寫在圖下
   const yr = tv(b.year);
-  add("temple", span(b.templeImg, "R", "") + frame(b, "R", 3, "廟誌", `<div class="yr"><b>${yr}</b><span>${tv(b.place)}・${b.temple}</span></div>
-      <div class="vt kz">${b.story.slice(0, 1).map(p => `<p>${tv(p)}</p>`).join("")}</div>`, "low"));
-  add("temple", span(b.templeImg, "L", "") + `<div class="mei"><p>${tv(b.tidbit)}</p></div>` + frame(b, "L", 4, "廟誌", `<div class="vt kz">${b.story.slice(1).map(p => `<p>${tv(p)}</p>`).join("")}</div>`, "low"));
+  add("", frame(b, "R", 3, "廟誌", `<div class="yr"><b>${yr}</b><span>${tv(b.place)}・${b.temple}</span></div>
+      <div class="vt kz">${b.story.map(p => `<p>${tv(p)}</p>`).join("")}</div>`));
+  add("temple", `<figure class="tp-fig"><img src="${b.templeImg}" alt="${b.temple}" draggable="false"></figure>
+      <div class="tp-note"><span>小知識</span><p>${b.tidbit}</p></div>` + shuko(b, "L", 4, "廟誌"));
 
   // 04 神名：右滿版名號／左傳說（擡頭）
   add("name " + b.id, `<img class="nm-img" src="${b.name}" alt="${b.god}" draggable="false">`, b.id === "mazu" ? "k" : L.paper);
-  add("", frame(b, "L", 6, "傳說", `<h3 class="vh">${tv(b.legendT[0])}</h3><div class="vt kz tt">${taitou(b.legendP[0])}</div>`));
+  add("lg-pg", `<div class="lg-k">${b.glyph}</div><div class="lg-t"><small>傳說　Legend</small><h3>${b.legendT[0]}</h3><p>${b.legendP[0].replace(GODS, "<b class=\"god\">$1</b>")}</p></div>` + shuko(b, "L", 6, "傳說"));
 
   // 05 傳說插畫跨頁＋簽條
   const slipT = b.legendT[1] ? b.legendT[1] : "小知識", slipP = b.legendP[1] || b.tidbit2;
@@ -168,14 +169,17 @@ function pageHTML(p, side, n) {
 }
 
 /* ---------- 尺寸 ---------- */
+// 書要整本落在視窗內：扣掉頁首、上下留白與下方控制列
+const topH = () => (document.querySelector(".top") || { offsetHeight: 70 }).offsetHeight;
+const fitH = () => Math.max(300, Math.min(innerHeight - topH() - (innerWidth < 700 ? 190 : 150), 860));
 function measure() {
-  const [mw, mh] = book.mm, sw = stage.clientWidth - (innerWidth < 700 ? 16 : 150), maxH = Math.min(innerHeight * .8, 860);
+  const [mw, mh] = book.mm, sw = stage.clientWidth - (innerWidth < 700 ? 16 : 150), maxH = fitH();
   single = innerWidth < 700;
   u = Math.min((single ? sw : sw) / (single ? mw : mw * 2), maxH / mh, 4.2);
   bk.style.setProperty("--u", u + "px");
   bk.style.setProperty("--W", mw); bk.style.setProperty("--H", mh);
   bk.style.width = mw * 2 * u + "px"; bk.style.height = mh * u + "px";
-  wrap.style.height = mh * u + 40 + "px";
+  wrap.style.height = mh * u + 16 + "px";
   wrap.style.width = (single ? mw : mw * 2) * u + "px";
   place();
 }
@@ -184,11 +188,11 @@ function place() {   // 闔起來時置中；單頁模式只露出一頁
   if (single) x = (s === 0 ? 0 : s === NS ? -W : half === "R" ? -W : 0);
   else x = s === 0 ? W / 2 : s === NS ? -W / 2 : 0;
   let sc = 1, ty = 0; const Hp = book.mm[1] * u;
-  wrap.style.height = Hp + 40 + "px";
+  wrap.style.height = Hp + 16 + "px";
   if (unfolded && !single) {
-    const sw = stage.clientWidth - 150, maxH = Math.min(innerHeight * .8, 860);
+    const sw = stage.clientWidth - 150, maxH = fitH();
     if (book.id === "mazu") { sc = Math.min(1, sw / (4 * W)); x += W * sc; }
-    else if (book.id === "wenchang") { sc = Math.min(1, maxH / (2 * Hp)); ty = 1.5 * Hp * sc - Hp / 2; wrap.style.height = 2 * Hp * sc + 40 + "px"; }
+    else if (book.id === "wenchang") { sc = Math.min(1, maxH / (2 * Hp)); ty = 1.5 * Hp * sc - Hp / 2; wrap.style.height = 2 * Hp * sc + 16 + "px"; }
   }
   bk.style.transform = `translate(${x}px, ${ty}px) scale(${sc})`;
   bk.classList.toggle("closed", s === 0 || s === NS);
@@ -374,7 +378,13 @@ function open(id, scroll) {
   stage.dataset.book = b.id; stage.style.setProperty("--c", b.color);
   tabs(); measure(); render();
   $$(".sh-book").forEach(x => x.classList.toggle("on", x.dataset.b === id));
-  if (scroll) $("#reader").scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" });
+  if (scroll) scrollToBook();
 }
-return { open, go, turn, get state() { return { id: book.id, s, unfolded, single, half }; } };
+function scrollToBook() {
+  const y = stage.getBoundingClientRect().top + scrollY - topH() - 6;
+  window.scrollTo({ top: y, behavior: RM ? "auto" : "smooth" });
+}
+// 閱讀時淡出右側香條與左下香爐，避免擋住翻頁
+new IntersectionObserver(es => es.forEach(e => document.body.classList.toggle("reading", e.intersectionRatio > .55)), { threshold: [0, .55, 1] }).observe(stage);
+return { open, go, turn, scrollToBook, get state() { return { id: book.id, s, unfolded, single, half }; } };
 })();

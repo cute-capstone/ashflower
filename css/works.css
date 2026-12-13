@@ -397,3 +397,32 @@ section.tri,section.shelf,section.temples,section.altar,section.route,section.ta
 .hs{width:1.3em;height:1.3em;margin:-.65em;font-size:max(10px,.75em);background:rgba(18,17,16,.75)}
 .tf-steps{align-content:stretch}.tf-step img{height:auto;flex:1;min-height:0;max-height:11em;object-position:center}.tf-step{padding-bottom:.4em}
 .tf-cube{width:46%}
+
+/* DM v4 細修 */
+.tf-row{--mm:var(--fm,1.7)}
+/* 外側・香灰六階：標題與內容拉開、文字可讀 */
+.tf-spec .rows{padding:calc(var(--mm) * 20px) 0 calc(var(--mm) * 10px) calc(var(--mm) * 9px);gap:calc(var(--mm) * 2.2px)}
+.tf-spec h3{left:calc(var(--mm) * 9px);top:calc(var(--mm) * 9px);font-size:.78em;letter-spacing:.42em;font-weight:600;opacity:.8}
+.tf-spec h3::after{content:"";display:block;width:calc(var(--mm) * 62px);height:1px;background:currentColor;opacity:.3;margin-top:.9em}
+.tf-spec .r{grid-template-columns:32% 1fr;gap:1em}
+.tf-spec .tex{height:100%;font-size:1.3em}
+.tf-spec .r p{font-size:.7em;line-height:1.8;padding-right:1.2em}
+.tf-spec .edge i{font-size:.66em;letter-spacing:.3em}
+/* 外側・四神四花：字不出血、色條與文字對齊 */
+.tf-gods{gap:0;background:none;border-top:1px solid rgba(233,228,218,.18);border-left:1px solid rgba(233,228,218,.18);margin-top:1.2em}
+.tf-god{padding:1.1em;border-right:1px solid rgba(233,228,218,.18);border-bottom:1px solid rgba(233,228,218,.18)}
+.tf-god b{right:.28em;top:.3em;font-size:3.4em;-webkit-text-stroke:.7px rgba(233,228,218,.5);letter-spacing:.02em}
+.tf-god i{width:1.6em;height:2px}
+.tf-god span{font-size:.68em;letter-spacing:.32em}
+.tf-colo{margin-top:1.4em;padding-top:1em;border-top:1px solid rgba(233,228,218,.18);font-size:.6em}
+.tff[data-face="B-out"] .tf-k,.tf-row .paper-black>.tf-k{font-size:1.3em!important;letter-spacing:.3em}
+.paper-black>h3{position:absolute;left:calc(var(--mm) * 9px);top:calc(var(--mm) * 9px);margin:0;font-size:.78em;letter-spacing:.42em;font-weight:600;opacity:.85;z-index:2}
+.paper-black>h3::after{content:"";display:block;width:calc(var(--mm) * 64px);height:1px;background:currentColor;opacity:.3;margin-top:.9em}
+.tf-steps{grid-template-rows:1fr 1fr;gap:1.6em 1.2em}
+.tf-step{justify-content:flex-start}
+.tf-step img{flex:none;height:8.5em;max-height:none}
+.tf-cube{width:62%;margin:1.6em auto .8em}
+.tf-icons{margin:1em 0 auto}
+.tf-k{white-space:nowrap}
+.tf-steps{grid-template-rows:auto auto;align-content:space-evenly;gap:0 1.2em}
+.tf-step img{height:10em}

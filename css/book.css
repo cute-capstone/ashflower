@@ -392,3 +392,34 @@ body.reading .meter,body.reading .ic{opacity:0;pointer-events:none;transition:op
 .emb{font-size:78em;color:rgba(236,232,225,.025);-webkit-text-stroke:.0028em rgba(236,232,225,.24);text-shadow:none}
 .pg[data-paper="w"] .emb{color:rgba(38,34,30,.03);-webkit-text-stroke:.0028em rgba(38,34,30,.28);text-shadow:none}
 .endp-m{font-weight:200;color:transparent;-webkit-text-stroke:.004em var(--mute);opacity:.5}
+
+/* 版權頁 */
+.cp{position:absolute;inset:0;display:flex;flex-direction:column;font-family:var(--serif)}
+.cp-top{display:flex;align-items:flex-end;gap:4em;padding-bottom:5em;border-bottom:.2em solid var(--ink-c)}
+.cp-g{font-size:22em;font-weight:900;line-height:.86;color:var(--acc)}
+.cp-t{display:flex;flex-direction:column;gap:1.2em;padding-bottom:.6em}
+.cp-t b{font-size:6em;font-weight:600;letter-spacing:.3em}
+.cp-t small{font-family:var(--latin,serif);font-style:italic;font-size:2.6em;letter-spacing:.12em;color:var(--mute)}
+.cp-dl{margin:auto 0 0;padding:0}
+.cp-dl div{display:grid;grid-template-columns:12em 1fr;align-items:baseline;padding:1.5em 0;border-bottom:.1em solid var(--rule)}
+.cp-dl dt{font-size:2.5em;letter-spacing:.6em;color:var(--acc)}
+.cp-dl dd{margin:0;font-size:2.9em;line-height:1.6;letter-spacing:.06em}
+.cp-ft{display:flex;align-items:center;gap:4em;margin-top:5em}
+.cp-ft p{margin:0;font-size:2.4em;line-height:1.8;letter-spacing:.12em;color:var(--mute)}
+.cp-seal{font-size:.7em;transform:rotate(-3deg);flex:none}
+.cp-mt{margin:auto 0;font-size:3.4em;letter-spacing:.5em;line-height:1.8;color:var(--mute);font-weight:300}
+.cp-mt::before{content:"";display:block;width:2.2em;height:.06em;background:var(--acc);margin-bottom:1em}
+.cp-dl{margin:0}
+
+/* 封底資訊 */
+.back .cv-img{opacity:.35}
+.bk-logo{top:22%;width:26em}
+.bk-t{top:36%;bottom:auto;font-size:3em}
+.bk-blurb{position:absolute;left:16%;right:16%;top:48%;margin:0;font-size:3em;line-height:2;letter-spacing:.08em;color:rgba(236,232,225,.78);text-align:justify;font-weight:300}
+.bk-meta{position:absolute;left:12em;bottom:12em;display:flex;flex-direction:column;gap:1em;font-size:2.3em;letter-spacing:.14em;color:rgba(236,232,225,.6)}
+.bk-meta span:first-child{color:rgba(236,232,225,.85);letter-spacing:.3em}
+.bk-bar{position:absolute;right:10em;bottom:10em;width:40em;padding:2.2em 2.6em 1.6em;background:#f4f1ea;color:#111;display:flex;flex-direction:column;align-items:center;gap:.8em}
+.bk-bar small{font-family:var(--latin,serif);font-size:2.1em;letter-spacing:.08em}
+.bk-bar .ean{width:100%;height:auto;fill:#111}
+.bk-bar .ean text{font:7px/1 "Courier New",monospace}
+.bk-bar em{font-style:normal;font-size:2.2em;letter-spacing:.5em}

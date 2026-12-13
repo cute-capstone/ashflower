@@ -45,7 +45,7 @@ const NOTES = [
   "右頁是「禮單」：一欄一件供品；左頁是「告示」：不宜的供品被朱筆劃掉，理由寫在旁邊。",
   "參拜順序在右、廟宇平面在左；平面上的號碼和右頁一一對應。",
   "一支籤配一段結語——祈願殿的籤詩也從這裡來；結語後蓋上書的朱印。",
-  "版權頁同時是規格頁：尺寸、紙、裝訂、拉頁，都寫在牌記框裡。",
+  "版權頁：書名、著者、出品、香灰出處、開本與用紙、初版年月，最後蓋上灰燼生花的朱印。",
   "封底只留標誌與一小段話。"
 ];
 
@@ -59,6 +59,21 @@ function frame(b, side, n, title, inner, extra = "") {
 }
 const seal = (t, cls = "") => `<span class="seal ${cls}">${[...t].map(c => `<i>${c}</i>`).join("")}</span>`;
 const span = (src, side, style = "") => `<div class="span ${side}" style="${style}"><img src="${src}" alt="" draggable="false"></div>`;
+
+/* ---------- 條碼（EAN-13，書號為示意） ---------- */
+const ean13check = d => { let t = 0; [...d].forEach((c, i) => t += +c * (i % 2 ? 3 : 1)); return (10 - t % 10) % 10; };
+const isbnFmt = n => `${n.slice(0, 3)}-${n.slice(3, 6)}-${n.slice(6, 11)}-${n.slice(11, 12)}-${n.slice(12)}`.replace(/-$/, "");
+function ean13(d12) {
+  const d = d12 + ean13check(d12), L = ["0001101","0011001","0010011","0111101","0100011","0110001","0101111","0111011","0110111","0001011"];
+  const G = L.map(c => [...c].map(x => x === "0" ? "1" : "0").reverse().join("")), R = L.map(c => [...c].map(x => x === "0" ? "1" : "0").join(""));
+  const P = ["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"][+d[0]];
+  let bits = "101"; for (let i = 1; i <= 6; i++) bits += (P[i - 1] === "L" ? L : G)[+d[i]];
+  bits += "01010"; for (let i = 7; i <= 12; i++) bits += R[+d[i]]; bits += "101";
+  const guard = new Set([0, 1, 2, 45, 46, 47, 48, 49, 92, 93, 94]);
+  const bars = [...bits].map((b, i) => b === "1" ? `<rect x="${i + 9}" y="0" width="1" height="${guard.has(i) ? 54 : 48}"/>` : "").join("");
+  const txt = `<text x="3" y="60">${d[0]}</text><text x="${9 + 3 + 21}" y="60" text-anchor="middle">${d.slice(1, 7)}</text><text x="${9 + 50 + 21}" y="60" text-anchor="middle">${d.slice(7)}</text>`;
+  return `<svg class="ean" viewBox="0 0 113 62" aria-label="條碼">${bars}${txt}</svg>`;
+}
 
 /* ---------- 頁面 ---------- */
 function pages(b) {
@@ -121,12 +136,25 @@ function pages(b) {
   add("", `<div class="qian"><div class="qian-in"><span class="q-no">第　一　籤</span><span class="q-t">${po[0]}</span><div class="q-p">${po[1].split("|").map(l => `<p>${l}</p>`).join("")}</div><span class="q-k">上上</span></div><p class="q-c">${po[2]}</p><a class="q-go" href="pray.html">到祈願殿求一支 →</a></div>`);
   add("", `<div class="end"><p class="end-m">${tv(b.motto)}</p><p class="end-b vt sm">香燒完了，灰被收起、篩細、壓成塊，或寫成一張符。${b.temple}的這一撮灰，最後會回到土裡，開出一朵花。</p>${seal(L.seal, "end-seal")}<img class="end-logo" src="${PRINT.P("logo-ash")}" alt="灰燼生花"></div>`);
 
-  // 11 版權頁（規格）
-  add("", frame(b, "R", 19, "版權", `<div class="colo"><h3>${b.god}書冊《${b.glyph}》</h3><dl>${[["開本", tv(b.mm[0] + "×" + b.mm[1]) + "公釐・" + b.label], ["用紙", tv(b.stock)], ["裝訂", tv(b.bind)], ["拉頁", b.fold], ...b.craft.map((c, i) => [i ? "　" : "工藝", tv(c)])].map(([k, v]) => `<div class="cr"><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl><p class="colo-f">灰燼生花　畢業專題　${tv("2026")}</p></div>`));
+  // 11 版權頁：書名、著者、出品、版次、規格、香灰出處、版權宣告
+  const VOLN = { mazu: "一", wenchang: "二", yuelao: "三" }[b.id];
+  const CR = [["書名", `${b.god}書冊《${b.glyph}》`], ["系列", `灰燼生花・神明書冊　卷${VOLN}`], ["著者", "李昕璇　俞婷枚　梁妤婕"],
+    ["出品", "中國科技大學　視覺傳達設計系<br>第二十一屆畢業專題"], ["香灰", `${b.temple}（${b.place}）`],
+    ["開本", `${b.mm[0]} × ${b.mm[1]} mm　${b.label}`], ["用紙", b.stock], ["裝訂", b.bind], ["初版", "2026 年 12 月"]];
+  add("colo-pg", frame(b, "R", 19, "版權", `<div class="cp">
+      <div class="cp-top"><span class="cp-g">${b.glyph}</span><div class="cp-t"><b>${b.god}書冊</b><small>Ashes into Bloom・Vol. ${VOLN === "一" ? "I" : VOLN === "二" ? "II" : "III"}</small></div></div>
+      <p class="cp-mt">${b.motto}</p>
+      <dl class="cp-dl">${CR.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+      <div class="cp-ft">${seal("灰燼生花", "cp-seal")}<p>© 2026 灰燼生花 Ashes into Bloom<br>版權所有・翻印必究　非賣品</p></div>
+    </div>`, "open"));
   add("endp", `<div class="endp-m">${b.glyph}</div>`);
 
-  // 封底（在右側）
-  add("back", `<img class="cv-img" src="${b.cover}" alt="" draggable="false"><img class="bk-logo" src="${PRINT.P("logo-ash")}" alt=""><p class="bk-t">${tv(b.motto)}</p>`, "c");
+  // 封底（在右側）：標誌、題詞、簡介、系列、條碼（示意）
+  const code = { mazu: "978626000001", wenchang: "978626000002", yuelao: "978626000003" }[b.id];
+  add("back", `<img class="cv-img" src="${b.cover}" alt="" draggable="false"><img class="bk-logo" src="${PRINT.P("logo-ash")}" alt=""><p class="bk-t">${tv(b.motto)}</p>
+    <p class="bk-blurb">${b.temple}的一炷香燒完了。這本書記下這座廟的傳說、供品與參拜次第，也收著從這裡帶回來的香灰——它會被篩細、壓成塊，最後回到土裡，開出一朵花。</p>
+    <div class="bk-meta"><span>灰燼生花・神明書冊　卷${VOLN}</span><span>中國科技大學 視覺傳達設計系 第二十一屆畢業專題</span></div>
+    <div class="bk-bar"><small>ISBN ${isbnFmt(code + ean13check(code))}</small>${ean13(code)}<em>非賣品</em></div>`, "c");
   return pg;
 }
 
@@ -260,6 +288,7 @@ function setLeaf(p) {
   bk.style.setProperty("--cp", p.toFixed(3));
 }
 function endLeaf(done) {
+  if (!leaf) return;            // 翻頁途中換了另一本書
   if (done) s += leafDir;
   if (single) half = leafDir > 0 ? "R" : "L";
   leaf.remove(); leaf = null; strips = []; bk.classList.remove("turning");

@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@200;300;400;600;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/common.css">
-<link rel="stylesheet" href="css/works.css?v=1213l">
-<link rel="stylesheet" href="css/book.css?v=1213l">
+<link rel="stylesheet" href="css/works.css?v=1213s">
+<link rel="stylesheet" href="css/book.css?v=1213s">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
@@ -23,15 +23,52 @@
     <div class="chap-body">
       <p class="eyebrow"><b>陸</b><span>印刷作品</span><em>Print Works</em></p>
       <h1 class="display" data-split>灰的去處，<br><strong>寫進紙裡。</strong></h1>
-      <p class="chap-sub reveal">一張三折頁、三本神明書冊。摺頁講香灰從哪裡來、往哪裡去；書冊記下三座廟的傳說、供品與參拜禮俗。</p>
-      <div class="chap-meta reveal"><span>三折頁<b>一張・三摺</b></span><span>書冊<b>三本・三種尺寸</b></span><span>拉頁<b>橫拉・上拉・對開</b></span></div>
+      <p class="chap-sub reveal">三本神明書冊、一張三折頁。書冊記下三座廟的傳說、供品與參拜禮俗；摺頁講香灰從哪裡來、往哪裡去。</p>
+      <div class="chap-meta reveal"><span>書冊<b>三本・三種尺寸</b></span><span>三折頁<b>一張・三摺</b></span><span>拉頁<b>橫拉・上拉・對開</b></span></div>
     </div>
     <nav class="wk-jump reveal" aria-label="本章段落">
-      <a href="#tri"><b>01</b>三折頁</a><a href="#shelf"><b>02</b>書冊</a><a href="#temples"><b>03</b>三座廟</a><a href="#altar"><b>04</b>供桌</a><a href="#route"><b>05</b>參拜路線</a><a href="#taboo"><b>06</b>禁忌</a>
+      <a href="#shelf"><b>01</b>書冊</a><a href="#tri"><b>02</b>三折頁</a><a href="#temples"><b>03</b>三座廟</a><a href="#altar"><b>04</b>供桌</a><a href="#route"><b>05</b>參拜路線</a><a href="#taboo"><b>06</b>禁忌</a>
     </nav>
   </section>
 
-  <!-- 01 三折頁 -->
+  <!-- 01 書架 -->
+  <section class="shelf" id="shelf" data-tone="dark">
+    <div class="wrap">
+      <header class="sec-head">
+        <div>
+          <p class="eyebrow"><span>三本書・三種翻法</span><em>Three Books</em></p>
+          <h2 class="display" data-split>每一位神明，<br><strong>都有自己的書形。</strong></h2>
+        </div>
+        <div class="sec-side reveal">
+          <p class="muted">媽祖《潮》以橫拉頁展開進香航線，文昌《墨》以直式長開本呼應筆與塔，月老《緣》以方形對開門收束一段緣分。三本依實際尺寸陳列。</p>
+          <p class="how">點選書冊開始閱讀；有拉頁的跨頁可展開</p>
+        </div>
+      </header>
+      <div class="sh-row" id="shRow"></div>
+    </div>
+
+    <div class="reader" id="reader">
+      <div class="wrap rd-head">
+        <div class="rd-title" id="rdTitle"></div>
+        <div class="rd-tabs" id="rdTabs" role="tablist" aria-label="選擇書冊"></div>
+      </div>
+      <div class="rd-stage" id="rdStage">
+        <i class="rd-lamp" aria-hidden="true"></i><i class="rd-desk" aria-hidden="true"></i>
+        <button class="rd-nav rd-next" id="rdNext" aria-label="往後翻（書往左翻開）">往後<br>翻</button>
+        <div class="bk-wrap" id="bkWrap"><div class="bk" id="bk"></div></div>
+        <button class="rd-nav rd-prev" id="rdPrev" aria-label="往前翻">往前<br>翻</button>
+        <p class="rd-how">直排右翻：點左頁或向右拖曳翻頁，鍵盤 ← →</p>
+      </div>
+      <div class="wrap rd-bar">
+        <span class="rd-count" id="rdCount"></span>
+        <button class="fold-btn" id="foldBtn" hidden></button>
+        <button class="rd-snd" id="rdSound" aria-pressed="true">紙聲 開</button>
+      </div>
+      <div class="wrap"><div class="rd-thumbs" id="rdThumbs"></div><div class="rd-notes" id="rdNotes"></div></div>
+    </div>
+  </section>
+
+  <!-- 02 三折頁 -->
   <section class="tri" id="tri" data-tone="dark">
     <div class="wrap">
       <header class="sec-head">
@@ -70,43 +107,6 @@
       </div>
 
       <div class="spec reveal" id="triSpec"></div>
-    </div>
-  </section>
-
-  <!-- 02 書架 -->
-  <section class="shelf" id="shelf" data-tone="dark">
-    <div class="wrap">
-      <header class="sec-head">
-        <div>
-          <p class="eyebrow"><span>三本書・三種翻法</span><em>Three Books</em></p>
-          <h2 class="display" data-split>每一位神明，<br><strong>都有自己的書形。</strong></h2>
-        </div>
-        <div class="sec-side reveal">
-          <p class="muted">媽祖《潮》以橫拉頁展開進香航線，文昌《墨》以直式長開本呼應筆與塔，月老《緣》以方形對開門收束一段緣分。三本依實際尺寸陳列。</p>
-          <p class="how">點選書冊開始閱讀；有拉頁的跨頁可展開</p>
-        </div>
-      </header>
-      <div class="sh-row" id="shRow"></div>
-    </div>
-
-    <div class="reader" id="reader">
-      <div class="wrap rd-head">
-        <div class="rd-title" id="rdTitle"></div>
-        <div class="rd-tabs" id="rdTabs" role="tablist" aria-label="選擇書冊"></div>
-      </div>
-      <div class="rd-stage" id="rdStage">
-        <i class="rd-lamp" aria-hidden="true"></i><i class="rd-desk" aria-hidden="true"></i>
-        <button class="rd-nav rd-next" id="rdNext" aria-label="往後翻（書往左翻開）">往後<br>翻</button>
-        <div class="bk-wrap" id="bkWrap"><div class="bk" id="bk"></div></div>
-        <button class="rd-nav rd-prev" id="rdPrev" aria-label="往前翻">往前<br>翻</button>
-        <p class="rd-how">直排右翻：點左頁或向右拖曳翻頁，鍵盤 ← →</p>
-      </div>
-      <div class="wrap rd-bar">
-        <span class="rd-count" id="rdCount"></span>
-        <button class="fold-btn" id="foldBtn" hidden></button>
-        <button class="rd-snd" id="rdSound" aria-pressed="true">紙聲 開</button>
-      </div>
-      <div class="wrap"><div class="rd-thumbs" id="rdThumbs"></div><div class="rd-notes" id="rdNotes"></div></div>
     </div>
   </section>
 
@@ -200,8 +200,8 @@
 <script src="js/common.js"></script>
 <script src="js/print-data.js"></script>
 <script src="js/poems.js"></script>
-<script src="js/plan.js?v=1213l"></script>
-<script src="js/book.js?v=1213l"></script>
-<script src="js/works.js?v=1213l"></script>
+<script src="js/plan.js?v=1213s"></script>
+<script src="js/book.js?v=1213s"></script>
+<script src="js/works.js?v=1213s"></script>
 </body>
 </html>

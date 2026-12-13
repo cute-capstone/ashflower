@@ -227,3 +227,51 @@
 .jar.full::after{border-top-style:solid;border-color:rgba(242,178,122,.8)}
 .jar.full::before{color:#f2b27a;content:"300 g ✓"}
 .ctl .msg{color:var(--mist)}
+
+/* ===== 示意圖 v2：和香爐同一套材質（竹、陶、木、鋼、玻璃） ===== */
+.ws-stage{--grain-d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 -.5'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-l:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 .96 0 0 0 1.3 -.75'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ca-defs{position:absolute;width:0;height:0;overflow:hidden}
+.jar svg{overflow:visible}
+/* 過篩 */
+.sieve{color:inherit;filter:drop-shadow(0 18px 14px rgba(0,0,0,.45))}
+.tray{height:30px;border:0;background:none;bottom:34px}
+.tray::before{content:"";position:absolute;inset:0 0 9px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#2a2019,#140f0b 75%);box-shadow:0 0 0 4px #5e4431,0 0 0 4.6px rgba(232,207,158,.25),inset 0 3px 6px rgba(0,0,0,.7)}
+.tray::after{content:"";position:absolute;left:-4px;right:-4px;top:10px;bottom:0;border-radius:0 0 50% 50%/0 0 70% 70%;background:linear-gradient(#5e4431,#3a2a1d 60%,#24190f);box-shadow:0 14px 16px -8px rgba(0,0,0,.7);z-index:2;clip-path:inset(40% 0 0 0)}
+.tray i{left:10%;right:10%;bottom:12px;z-index:1;background:var(--grain-d),radial-gradient(ellipse at 50% 0,#d3ccc0,#8b857c 80%);border-radius:50% 50% 0 0/100% 100% 0 0}
+/* 調配 */
+.mixbowl{color:inherit}
+.mixbowl .mb-back{position:relative;display:block;width:100%}
+.mixbowl .mb-lip{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.mix{left:9.4%;right:auto;width:81.2%;top:12.4%;height:18.4%;border-radius:50%;z-index:1;box-shadow:inset 0 5px 10px rgba(0,0,0,.55),inset 0 -2px 4px rgba(255,255,255,.08);background-color:var(--mc,#8b867e);background-image:var(--grain-d),radial-gradient(ellipse at 40% 30%,rgba(255,255,255,.14),transparent 60%)}
+.mix::after{background:repeating-radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.05) 0 1px,transparent 1px 7px)}
+.mixbowl img{z-index:2;top:-10%;width:24%}
+/* 壓製 */
+.press{height:314px;padding-bottom:26px}
+.pr-frame{position:absolute;inset:0;width:100%;height:100%}
+.ram{top:14px;height:calc(var(--rh,60px) + 22px);z-index:1}
+.ram::before{width:14px;background:linear-gradient(90deg,#2f2c29,#8f8a82 35%,#c2bbb1 48%,#5e5953 70%,#26231f)}
+.ram i{width:156px;height:20px;border-radius:2px;background:linear-gradient(#b0aaa1,#6e6962 40%,#3e3a36);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 10px -5px rgba(0,0,0,.7)}
+.mold{border:0;border-bottom:7px solid #2a1e15;padding:0 0 3px;background:linear-gradient(90deg,#3a2a1e,#6b4c35 5px,#4b3626 10px,rgba(0,0,0,.45) 10px,rgba(0,0,0,.25) 50%,rgba(0,0,0,.45) calc(100% - 10px),#4b3626 calc(100% - 10px),#6b4c35 calc(100% - 4px),#3a2a1e);box-shadow:0 1px 0 rgba(232,207,158,.18)}
+.cake{background-color:var(--mc,#8b867e);background-image:var(--grain-d),linear-gradient(rgba(255,255,255,.16),transparent 10%,transparent 80%,rgba(0,0,0,.3));box-shadow:inset 0 -6px 12px rgba(0,0,0,.3),0 1px 0 rgba(255,255,255,.08)}
+/* 陰乾 */
+.dry-mat{position:absolute;inset:24%;transform:rotateX(58deg) rotateZ(45deg) translateZ(-30px);background:repeating-linear-gradient(90deg,#8c6c3f 0 7px,#5e4528 7px 8px,#a7834f 8px 15px,#4a3620 15px 16px);opacity:.55;box-shadow:0 0 30px 6px rgba(0,0,0,.5);border-radius:2px}
+.dry-mat::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 22px,rgba(40,28,16,.8) 22px 24px)}
+.dry-cake{inset:33%;transform:rotateX(58deg) rotateZ(45deg);transform-style:preserve-3d;background-color:var(--dc,#4a4540);background-image:var(--grain-d),linear-gradient(135deg,rgba(255,255,255,.1),transparent 50%);box-shadow:none;transition:background-color .3s}
+.dry-cake img{width:56%;transform:rotate(-45deg)}
+.dc-s1,.dc-s2{position:absolute;background-color:color-mix(in srgb,var(--dc,#4a4540) 70%,#000);background-image:var(--grain-d)}
+.dc-s1{left:0;right:0;top:100%;height:28px;transform-origin:top;transform:rotateX(-90deg)}
+.dc-s2{top:0;bottom:0;left:100%;width:28px;transform-origin:left;transform:rotateY(90deg);background-color:color-mix(in srgb,var(--dc,#4a4540) 52%,#000)}
+/* 使用 */
+.room{background:#141211}
+.room svg.rm{color:inherit}
+.use-cake{left:var(--ux,50%);bottom:var(--uy,16%);width:46px;height:46px;margin-left:-23px;background:none;box-shadow:none;animation:breathe2 3.2s ease-in-out infinite;z-index:1;transition:left .6s var(--ease),bottom .6s var(--ease)}
+.use-cake svg{display:block;width:100%;height:100%}
+@keyframes breathe2{50%{filter:drop-shadow(0 0 12px rgba(242,178,122,.45))}}
+.meters{padding:10px 12px;width:170px;background:rgba(14,13,12,.55);backdrop-filter:blur(4px);border:1px solid rgba(236,232,225,.08);z-index:2}
+/* 回歸 */
+.soil{left:14%;right:14%;background:var(--grain-l),linear-gradient(#5a4a3c,#3a2f26);background-blend-mode:normal}
+.soil.mixed{background:var(--grain-l),var(--grain-l),linear-gradient(#8b867e,#5a4a3c 40%,#3a2f26)}
+.crush{filter:drop-shadow(0 16px 14px rgba(0,0,0,.55))}
+.crush i{background-color:#b9b3a8;background-image:var(--grain-d),linear-gradient(rgba(255,255,255,.18),transparent 30%,rgba(0,0,0,.2));box-shadow:inset 0 -4px 8px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.3)}
+.dry-mat{opacity:.3;filter:saturate(.55)}

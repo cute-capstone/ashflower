@@ -87,3 +87,6 @@
 .hx .scroll-hint{display:none}
 .scroll .s-deity{top:44%;height:68%}
 @media (max-width:900px){.toc-head{flex-direction:column;gap:0}.toc-head .eyebrow{margin-bottom:10px}}
+
+/* 目錄滑過不再浮出大圖 */
+.toc-prev{display:none!important}

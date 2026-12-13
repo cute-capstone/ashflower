@@ -126,7 +126,7 @@ footer.innerHTML = `<div class="wrap foot-grid">
   <div><p class="ft">以循環設計延續灰燼價值</p><p>祭祀廢棄香灰與環境永續議題設計研究<br>中國科技大學 視覺傳達設計系 第二十一屆畢業專題</p></div>
   <div><p class="ft">灰燼生花 Ashes into Bloom</p><p>李昕璇・俞婷枚・梁妤婕</p></div>
   <nav class="foot-nav" aria-label="頁尾選單">${PAGES.map(p => `<a href="${p.href}">${p.no ? p.no + "　" : ""}${p.name}</a>`).join("")}</nav>
-</div><p class="wrap foot-b"><span>ASHES INTO BLOOM · GRADUATION PROJECT 2026</span><span>網站內容與產品為專題設計成果示意，實際以成果展為準</span></p>`;
+</div><p class="wrap foot-b"><span>ASHES INTO BLOOM · GRADUATION PROJECT 2026</span></p>`;
 if (!document.body.hasAttribute("data-nofoot")) document.body.append(footer);
 
 const nav = $("#topNav"), menuBtn = $("#menuBtn");

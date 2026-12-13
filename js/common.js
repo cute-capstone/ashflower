@@ -146,6 +146,15 @@ document.addEventListener("click", e => {
   if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto")) return;
   const [file] = href.split("#"); if (!file.endsWith(".html")) return;
   e.preventDefault();
+  // 連到「同一頁的某一段」：不蓋換頁黑幕，直接捲過去（否則網址只換錨點、頁面不重載，黑幕會一直蓋著）
+  const url = new URL(href, location.href);
+  if (url.pathname === location.pathname) {
+    const t = url.hash && document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    if (url.hash) history.pushState(null, "", url.hash);
+    if (t) t.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" }); else scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" });
+    document.dispatchEvent(new CustomEvent("ash:samepage", { detail: url.hash }));
+    return;
+  }
   if (RM) { location.href = href; return; }
   const to = PAGES.find(p => href.startsWith(p.href));
   pt.querySelector(".pt-word").textContent = to ? (to.no ? to.no + "・" : "") + to.name : "";
@@ -154,6 +163,7 @@ document.addEventListener("click", e => {
   setTimeout(() => { location.href = href; }, 820);
 });
 addEventListener("pageshow", e => { if (e.persisted) pt.classList.remove("cover"); });
+addEventListener("hashchange", () => pt.classList.remove("cover"));
 
 // 換頁後一律回到頁首（或錨點）：
 // 線上版的網頁放在一個嵌入框裡，外層有時會沿用上一頁的捲動位置，
@@ -251,5 +261,5 @@ requestAnimationFrame(onScroll);
 window.ASH = { $, $$, RM, clamp, lerp, DEITIES, PAGES, spawn, burst, setEmitter, emitters, state, observe, splitChars, scatterText, countUp, onScroll: f => scrollHooks.push(f), refresh: onScroll, mouse };
 
 /* 全站的香：左下角一炷會燒完的香（js/incense.js） */
-if (!document.body.hasAttribute("data-noincense")) { const s = document.createElement("script"); s.src = "js/incense.js?v=1214f"; s.defer = true; document.body.append(s); }
+if (!document.body.hasAttribute("data-noincense")) { const s = document.createElement("script"); s.src = "js/incense.js?v=1214g"; s.defer = true; document.body.append(s); }
 })();

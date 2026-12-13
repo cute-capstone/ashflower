@@ -158,6 +158,7 @@ function liveUpdate() {
 }
 btn.addEventListener("click", () => panel.hidden ? openPanel() : closePanel());
 box.querySelector("#icX").addEventListener("click", closePanel);
+document.addEventListener("ash:samepage", closePanel);
 addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) closePanel(); });
 view.addEventListener("click", e => {
   const gb = e.target.closest("[data-g]");

@@ -275,8 +275,3 @@
 .crush{filter:drop-shadow(0 16px 14px rgba(0,0,0,.55))}
 .crush i{background-color:#b9b3a8;background-image:var(--grain-d),linear-gradient(rgba(255,255,255,.18),transparent 30%,rgba(0,0,0,.2));box-shadow:inset 0 -4px 8px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.3)}
 .dry-mat{opacity:.3;filter:saturate(.55)}
-
-/* 使用場景 v3：近拍靜物線稿 */
-.use-cake{width:40px;height:40px;margin-left:-20px}
-.meters{left:16px;top:14px;padding:0 0 0 12px;width:150px;background:none;backdrop-filter:none;border:0;border-left:1px solid rgba(236,232,225,.22)}
-.odor i{background:radial-gradient(circle,rgba(190,184,160,.16),transparent 70%)}

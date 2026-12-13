@@ -24,7 +24,8 @@ function holdZone(btn, a, b) { btn && (btn.style.setProperty("--zd", `${(C * (b 
 /* 5 蓋印 */
 function stamp(host, opt = {}) {
   if (!host) return; const s = document.createElement("i"); s.className = "stamp";
-  s.innerHTML = (opt.text || "灰燼生花").split("").map(c => `<span>${c}</span>`).join("");
+  const t = (opt.text || "灰燼生花").split(""), ord = t.length === 4 ? [t[0], t[2], t[1], t[3]] : t; // 印文：右行先讀、由上而下
+  s.innerHTML = ord.map(c => `<span>${c}</span>`).join("");
   if (getComputedStyle(host).position === "static") host.style.position = "relative";
   s.style.left = (opt.x ?? 82) + "%"; s.style.top = (opt.y ?? 30) + "%"; s.style.setProperty("--r", (opt.r ?? -6) + "deg");
   host.append(s); requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add("on")));

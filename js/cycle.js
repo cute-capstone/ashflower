@@ -108,15 +108,76 @@ DEITIES.forEach((d, i) => {
   b.addEventListener("click", () => scoop(i, b));
   censers.append(b);
 });
+/* 收灰：一匙香灰從爐裡舀起，沿弧線灑進罐子，落在罐底堆成一座小灰丘 */
+const GREY = ["#c9c2b5", "#b5aea2", "#a39c90", "#8f897f", "#7a746c", "#d8d2c6", "#6a655e"];
+const FX = document.createElement("canvas"); FX.className = "ash-fx"; document.body.append(FX);
+const fx = FX.getContext("2d"); let FXd = 1, P = [], D = [], fxRaf = 0;
+function fxSize() { FXd = Math.min(2, devicePixelRatio || 1); FX.width = innerWidth * FXd; FX.height = innerHeight * FXd; }
+fxSize(); addEventListener("resize", fxSize);
+// 罐內灰丘：高度圖＋休止角滑落
+const jarEl = $("#jar"), JC = document.createElement("canvas"); JC.className = "jar-cv"; jarEl.insertBefore(JC, jarEl.querySelector("svg"));
+const jc = JC.getContext("2d"); let JW = 0, JH = 0, Jd = 1, cols = [], COLW = 1.5;
+const IN = { l: 15 / 160, r: 145 / 160, b: 189 / 200, mouth: 22 / 200 };   // 罐內壁（viewBox 比例）
+function jarSize() { const r = jarEl.getBoundingClientRect(); Jd = Math.min(2, devicePixelRatio || 1); JW = r.width; JH = r.height; JC.width = JW * Jd; JC.height = JH * Jd;
+  const n = Math.round((IN.r - IN.l) * JW / COLW); if (cols.length !== n) { const old = cols; cols = new Array(n).fill(0).map((_, i) => old[Math.floor(i / n * old.length)] || 0); } drawJar(); }
+const grain = (() => { const c = document.createElement("canvas"); c.width = c.height = 96; const g = c.getContext("2d");
+  g.fillStyle = "#8d877d"; g.fillRect(0, 0, 96, 96);
+  for (let k = 0; k < 2600; k++) { g.fillStyle = GREY[k % GREY.length]; g.globalAlpha = .35 + Math.random() * .6; const z = Math.random() < .85 ? 1 : 2; g.fillRect(Math.random() * 96, Math.random() * 96, z, z); }
+  g.globalAlpha = .8; for (let k = 0; k < 26; k++) { g.fillStyle = Math.random() < .5 ? "#3f342c" : "#5a4a3c"; g.fillRect(Math.random() * 96, Math.random() * 96, 1, 1); }
+  return c; })();
+let grainPat = null;
+function drawJar() {
+  if (!JW) return; jc.setTransform(Jd, 0, 0, Jd, 0, 0); jc.clearRect(0, 0, JW, JH);
+  const x0 = IN.l * JW, yb = IN.b * JH; if (!cols.some(h => h > .2)) return;
+  grainPat = grainPat || jc.createPattern(grain, "repeat");
+  jc.save(); jc.beginPath(); jc.moveTo(x0, yb);
+  cols.forEach((h, i) => jc.lineTo(x0 + (i + .5) * COLW, yb - h)); jc.lineTo(x0 + cols.length * COLW, yb); jc.closePath();
+  jc.fillStyle = grainPat; jc.fill();
+  const sh = jc.createLinearGradient(0, yb - Math.max(...cols), 0, yb); sh.addColorStop(0, "rgba(255,250,240,.10)"); sh.addColorStop(1, "rgba(0,0,0,.35)"); jc.fillStyle = sh; jc.fill();
+  jc.restore();
+  jc.beginPath(); cols.forEach((h, i) => { const x = x0 + (i + .5) * COLW; i ? jc.lineTo(x, yb - h) : jc.moveTo(x, yb - h); }); jc.strokeStyle = "rgba(230,224,212,.35)"; jc.lineWidth = .6; jc.stroke();
+}
+function relax() { for (let it = 0; it < 3; it++) for (let i = 0; i < cols.length - 1; i++) { const d = cols[i] - cols[i + 1]; if (Math.abs(d) > 1.1) { const m = (Math.abs(d) - 1.1) * .45 * Math.sign(d); cols[i] -= m; cols[i + 1] += m; } } }
+const settle = (sx, amt) => { const r = jarEl.getBoundingClientRect(); const i = Math.floor((sx - r.left - IN.l * JW) / COLW); if (i >= 0 && i < cols.length) cols[i] += amt; };
+const surfY = sx => { const r = jarEl.getBoundingClientRect(); const i = Math.max(0, Math.min(cols.length - 1, Math.floor((sx - r.left - IN.l * JW) / COLW))); return r.top + IN.b * JH - (cols[i] || 0); };
+function fxLoop() {
+  fx.setTransform(FXd, 0, 0, FXd, 0, 0); fx.clearRect(0, 0, innerWidth, innerHeight);
+  const jr = jarEl.getBoundingClientRect(), wl = jr.left + IN.l * JW + 2, wr = jr.left + IN.r * JW - 2;
+  for (let k = P.length - 1; k >= 0; k--) { const p = P[k]; p.t++;
+    if (p.t < p.delay) continue;
+    p.vy += .32; p.vx *= p.in ? .9 : .995; p.x += p.vx + (p.in ? 0 : Math.sin(p.t * .3 + p.ph) * .08); p.y += p.vy;
+    if (!p.in && p.y > jr.top + IN.mouth * JH && p.x > wl && p.x < wr) p.in = true;
+    if (p.in) { p.x = Math.max(wl, Math.min(wr, p.x)); const sy = surfY(p.x); if (p.y >= sy) { settle(p.x, p.v); if (Math.random() < .025) D.push({ x: p.x, y: sy - 2, r: 3 + Math.random() * 5, a: .09, vy: -.25 }); P.splice(k, 1); continue; } }
+    if (p.y > innerHeight + 20) { P.splice(k, 1); continue; }
+    fx.globalAlpha = p.a; fx.fillStyle = p.c; if (p.stick) { fx.save(); fx.translate(p.x, p.y); fx.rotate(p.t * .1); fx.fillRect(-2, -.5, 4, 1); fx.restore(); } else fx.fillRect(p.x, p.y, p.s, p.s);
+  }
+  for (let k = D.length - 1; k >= 0; k--) { const d = D[k]; d.y += d.vy; d.x += Math.sin(d.y * .05) * .2; d.r += .12; d.a -= .0016; if (d.a <= 0) { D.splice(k, 1); continue; }
+    const gr = fx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r); gr.addColorStop(0, `rgba(200,194,184,${d.a})`); gr.addColorStop(1, "rgba(200,194,184,0)"); fx.globalAlpha = 1; fx.fillStyle = gr; fx.beginPath(); fx.arc(d.x, d.y, d.r, 0, 7); fx.fill(); }
+  fx.globalAlpha = 1; relax(); drawJar();
+  if (P.length || D.length) fxRaf = requestAnimationFrame(fxLoop); else fxRaf = 0;
+}
 function scoop(i, b) {
   if (scoops[i] <= 0) return; scoops[i]--;
+  if (!JW) jarSize();
+  const heap = $(".heap", b).getBoundingClientRect(), jr = jarEl.getBoundingClientRect();
   $(".heap", b).style.setProperty("--k", (.2 + scoops[i] * .27).toFixed(2)); if (!scoops[i]) b.classList.add("empty");
-  const r = b.getBoundingClientRect(), j = $("#jar").getBoundingClientRect(), s = document.createElement("i"); s.className = "scoop";
-  s.style.left = r.left + r.width / 2 + "px"; s.style.top = r.top + 30 + "px"; document.body.append(s);
-  burst({ left: r.left, top: r.top, width: r.width, height: 40 }, 8, { sprite: "light", alpha: .2, size: 8 });
-  requestAnimationFrame(() => { s.style.transform = `translate(${j.left + j.width / 2 - r.left - r.width / 2}px,${j.top + 20 - r.top - 30}px)`; });
-  setTimeout(() => { s.remove(); W.g += 34 + Math.round(Math.random() * 8); jarAsh.style.setProperty("--h", Math.min(88, W.g / 480 * 88) + "%"); jarG.textContent = W.g + " g"; burst(j, 10, { sprite: "light", alpha: .2, size: 8 }); upd0(); card(); }, 720);
+  const add = 34 + Math.round(Math.random() * 8), area = add / 480 * .86 * (IN.b - IN.mouth) * JH * (IN.r - IN.l) * JW, N = RM ? 0 : 520;
+  if (RM) { const per = area / cols.length; cols = cols.map(h => h + per); drawJar(); }
+  for (let k = 0; k < N; k++) {
+    const sx = heap.left + heap.width * (.3 + Math.random() * .4), sy = heap.top + heap.height * (.2 + Math.random() * .5);
+    const tx = jr.left + JW * (.5 + (Math.random() - .5) * .34), ty = jr.top + IN.mouth * JH, T = 26 + Math.random() * 10;
+    const vx = (tx - sx) / T, vy = (ty - sy - .5 * .32 * T * T) / T;
+    const dark = Math.random(), stick = dark < .012;
+    P.push({ x: sx, y: sy, vx: vx * (.96 + Math.random() * .08), vy: vy * (.96 + Math.random() * .08), t: 0, delay: Math.floor(Math.pow(Math.random(), 1.6) * 22), ph: Math.random() * 6,
+      s: Math.random() < .8 ? .9 + Math.random() * .7 : 1.8 + Math.random(), a: .55 + Math.random() * .45, c: stick ? "#8e3a2a" : dark < .05 ? "#3f342c" : GREY[(Math.random() * GREY.length) | 0], stick, v: area / N / COLW });
+  }
+  for (let k = 0; k < 14; k++) D.push({ x: heap.left + heap.width * (.25 + Math.random() * .5), y: heap.top + heap.height * .4, r: 4 + Math.random() * 8, a: .08 + Math.random() * .05, vy: -.3 - Math.random() * .4 });
+  window.ASH.sound && window.ASH.sound("ash");
+  if (!fxRaf && !RM) fxRaf = requestAnimationFrame(fxLoop);
+  setTimeout(() => { W.g += add; jarG.textContent = W.g + " g"; upd0(); card(); }, RM ? 0 : 900);
 }
+function jarReset() { cols = cols.map(() => 0); drawJar(); }
+addEventListener("resize", () => JW && jarSize());
 function upd0() { const b = $("#ctl button"); if (b) b.disabled = W.g < 300; if (W.g >= 300) msg(`已收 ${W.g} 公克，夠做一塊了。`); }
 
 /* ---------- 1 過篩 ---------- */
@@ -258,7 +319,7 @@ function bloom() {
 function reset() {
   Object.assign(W, { g: 0, fine: 0, psi: 0, day: 0, room: "", bloom: false }); maxStep = 0; done = false; hits = 0; seeded = false; water = 0;
   scoops.fill(3); $$(".cs").forEach(b => { b.classList.remove("empty"); $(".heap", b).style.setProperty("--k", 1); });
-  jarAsh.style.setProperty("--h", "0%"); jarG.textContent = "0 g"; trayAsh.style.setProperty("--h", "0px"); debris.classList.remove("show"); sx = 0; sieve.style.setProperty("--sx", "0px");
+  jarReset(); jarG.textContent = "0 g"; trayAsh.style.setProperty("--h", "0px"); debris.classList.remove("show"); sx = 0; sieve.style.setProperty("--sx", "0px");
   setPsi(0); setDay(0); crush.className = "crush"; soil.className = "soil"; soil.style.setProperty("--sh", "26px"); sprout.style.setProperty("--st", "0px"); sprout.style.setProperty("--bs", 0);
   W.room = ""; $$("button", rooms).forEach(b => b.setAttribute("aria-pressed", "false"));
   go(0);

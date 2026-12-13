@@ -210,3 +210,9 @@
 @keyframes csmk{to{stroke-dashoffset:-24}}
 .cs.empty .sticks,.cs.empty .smk{opacity:.25}
 .cs:hover svg{filter:drop-shadow(0 0 14px rgba(242,154,74,.18))}
+
+/* 收灰 v2：灰粒在畫布上飛、罐底堆成灰丘 */
+.ash-fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
+.jar i#jarAsh{display:none}
+.jar-cv{position:absolute;inset:0;width:100%;height:100%}
+.scoop{display:none}

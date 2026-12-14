@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#121110">
 <title>關於專題｜灰燼生花</title>
-<meta name="description" content="灰燼生花的品牌、色彩與字體系統、設計項目、研究目的與團隊。">
+<meta name="description" content="灰燼生花的循環、品牌名稱、色彩與字體系統、八件設計與研究目的。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@200;300;400;600;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/common.css">
 <link rel="stylesheet" href="css/kit.css?v=1214e">
-<link rel="stylesheet" href="css/about.css?v=1214b">
+<link rel="stylesheet" href="css/about.css?v=1214c">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
@@ -23,45 +23,100 @@
     <div class="chap-body">
       <p class="eyebrow"><b>柒</b><span>關於專題</span><em>About</em></p>
       <h1 class="display" data-split>為什麼是灰，<br><strong>為什麼是花。</strong></h1>
-      <p class="chap-sub reveal">「祭祀廢棄香灰與環境永續議題設計研究」。我們用視覺傳達設計回答一個問題：信仰留下的灰，可不可以不是終點？這一章是灰燼生花的設計系統、研究與團隊。</p>
+      <p class="chap-sub reveal">「祭祀廢棄香灰與環境永續議題設計研究」。我們用視覺傳達設計回答一個問題：信仰留下的灰，可不可以不是終點？這一章是灰燼生花的循環、設計系統與研究。</p>
       <div class="chap-meta reveal"><span>類別<b>畢業專題</b></span><span>系所<b>視覺傳達設計系</b></span><span>屆別<b>第二十一屆</b></span></div>
     </div>
   </section>
 
-  <!-- 名字 -->
-  <section class="name" data-tone="dark">
+  <!-- 一、循環一覽 -->
+  <section class="loop" id="loop" data-tone="dark">
     <div class="wrap">
-      <p class="eyebrow"><span>品牌名稱</span><em>The Name</em></p>
-      <p class="how">點一下每一個字，讀它的意思</p>
-      <div class="nm" id="nm">
-        <button><b>灰</b><span>完成使命的香，<br>留下最後的形狀。</span></button>
-        <button><b>燼</b><span>將滅未滅，<br>介於消逝與重生之間。</span></button>
-        <button><b>生</b><span>被收集、被再製，<br>有了第二段生命。</span></button>
-        <button><b>花</b><span>回到土裡，<br>開成下一份祝福。</span></button>
+      <p class="eyebrow"><span>三十秒看懂</span><em>The Loop</em></p>
+      <h2 class="h2 reveal">一炷香的六個時刻，<br>也是品牌的六個顏色。</h2>
+      <p class="how">拖動香條，或點下方六個步驟；背景會跟著由墨轉白</p>
+    </div>
+    <div class="lp" id="lp">
+      <div class="lp-stage">
+        <div class="lp-figs" id="lpFigs"></div>
+        <div class="lp-txt">
+          <p class="lp-k"><b id="lpNo">01</b><span id="lpShade">墨</span><em id="lpEn">Pray</em></p>
+          <h3 id="lpT">祈願</h3>
+          <p id="lpD"></p>
+          <a id="lpA" href="pray.html" class="lp-go">到祈願殿走一遍 →</a>
+        </div>
       </div>
-      <div class="logo-row">
-        <figure><div class="lg-box dark"><img src="assets/logo-light.png" alt="灰燼生花標誌（反白）"></div><figcaption>標誌・深底</figcaption></figure>
-        <figure><div class="lg-box light"><img src="assets/logo-dark.png" alt="灰燼生花標誌"></div><figcaption>標誌・淺底</figcaption></figure>
-        <figure><div class="lg-box poster"><img src="assets/poster-jin.jpg" alt="主視覺：燃燒中的「燼」字"></div><figcaption>主視覺・燼</figcaption></figure>
+      <div class="wrap lp-ctl">
+        <input type="range" id="lpR" min="0" max="5" step="1" value="0" aria-label="循環步驟">
+        <ol class="lp-steps" id="lpSteps"></ol>
+        <button class="lp-play" id="lpPlay" aria-pressed="false">▶ 自動播放</button>
       </div>
     </div>
   </section>
 
-  <!-- 色彩 -->
+  <!-- 二、名字 -->
+  <section class="name" data-tone="dark">
+    <div class="wrap">
+      <p class="eyebrow"><span>品牌名稱</span><em>The Name</em></p>
+      <h2 class="h2 reveal">四個字，就是整個循環。</h2>
+      <p class="how">點一個字，看它的意思、插圖與對應的章節</p>
+      <div class="nm" id="nm">
+        <button class="on" data-i="0"><b>灰</b><span>完成使命的香，<br>留下最後的形狀。</span></button>
+        <button data-i="1"><b>燼</b><span>將滅未滅，<br>介於消逝與重生之間。</span></button>
+        <button data-i="2"><b>生</b><span>被收集、被再製，<br>有了第二段生命。</span></button>
+        <button data-i="3"><b>花</b><span>回到土裡，<br>開成下一份祝福。</span></button>
+      </div>
+      <div class="nm-panel" id="nmPanel" aria-live="polite"></div>
+
+      <div class="lg-lab">
+        <div class="lg-left">
+          <p class="eyebrow"><span>標誌試色</span><em>Logo on Ash</em></p>
+          <div class="lg-stage" id="lgStage"><img id="lgImg" src="assets/logo-light.png" alt="灰燼生花標誌"></div>
+          <div class="lg-chips" id="lgChips" role="group" aria-label="切換底色"></div>
+          <p class="lg-note" id="lgNote"></p>
+        </div>
+        <div class="lg-right">
+          <p class="eyebrow"><span>主視覺・燼</span><em>Key Visual</em></p>
+          <div class="lens" id="lens"><img src="assets/poster-jin.jpg" alt="主視覺：燃燒中的「燼」字"><i class="lens-g" aria-hidden="true"></i></div>
+          <p class="lg-note">滑過海報放大看：「燼」字下半還是完整的筆畫，上半已經散成灰粒，一個字裡同時有「還在」與「正在消失」。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三、色彩 -->
   <section class="color" data-tone="dark">
     <div class="wrap">
       <p class="eyebrow"><span>灰之六色</span><em>The Shades of Ash</em></p>
       <h2 class="h2 reveal">從未燃的墨，到可以孕育種子的白。</h2>
-      <p class="how">點一下色塊展開，再點一次複製色碼</p>
+      <p class="how">點一下色塊展開（每一色都疊著書冊裡真正的香灰筆觸），再點一次複製色碼</p>
     </div>
     <div class="spec6" id="spec6"></div>
-    <div class="wrap deity-c">
-      <p class="eyebrow"><span>四神色</span><em>Deity Accents</em></p>
-      <div class="dc" id="dc"></div>
+
+    <div class="wrap fit">
+      <div class="fit-ctl">
+        <p class="eyebrow"><span>配色試穿台</span><em>Try the Palette</em></p>
+        <h3 class="h3">一個底色＋一位神明的顏色</h3>
+        <p class="muted fit-p">灰階是品牌的骨架，四神色只當點綴。選一個底色、再選一位神明，右邊的淨化塊標籤會即時換裝，下面同時算出對比度，看看小字讀不讀得清楚。</p>
+        <small class="fit-lb">底色</small>
+        <div class="fit-sh" id="fitSh" role="group" aria-label="底色"></div>
+        <small class="fit-lb">神明色</small>
+        <div class="fit-dc" id="fitDc" role="group" aria-label="神明色"></div>
+      </div>
+      <div class="fit-view">
+        <div class="tag" id="tag">
+          <img class="tag-lg" id="tagLg" src="assets/logo-light.png" alt="">
+          <i class="tag-fl" id="tagFl" aria-hidden="true"></i>
+          <p class="tag-k" id="tagK">媽祖・白雛菊</p>
+          <p class="tag-n">香灰淨化塊</p>
+          <p class="tag-e">Incense Ash Purifying Block</p>
+          <p class="tag-s" id="tagS">平安・守護　7 × 7 cm</p>
+        </div>
+        <div class="cr" id="cr"></div>
+      </div>
     </div>
   </section>
 
-  <!-- 字體 -->
+  <!-- 四、字體 -->
   <section class="type light" data-tone="light">
     <div class="wrap">
       <p class="eyebrow"><span>字體</span><em>Typography</em></p>
@@ -70,8 +125,16 @@
           <h2 class="h2 reveal">粗細之間，<br>是香從燃起到成灰。</h2>
           <p class="muted reveal">標題使用思源宋體，從極細的 200 到最粗的 900；細字像煙，粗字像落定的灰。英文搭配 Cormorant Garamond 斜體，內文使用思源黑體。</p>
           <label class="wt"><span>字重</span><input type="range" id="wt" min="200" max="900" step="100" value="900"><output id="wtV">900</output></label>
+          <p class="wt-say" id="wtSay"></p>
+          <label class="ty-in"><span>換成你想試的字</span><input id="tyIn" maxlength="8" value="灰燼生花" autocomplete="off"></label>
+          <div class="ty-tabs" id="tyTabs" role="tablist" aria-label="三套字體">
+            <button role="tab" class="on" data-f="serif">思源宋體<small>標題</small></button>
+            <button role="tab" data-f="latin">Cormorant<small>英文</small></button>
+            <button role="tab" data-f="sans">思源黑體<small>內文</small></button>
+          </div>
+          <p class="ty-use" id="tyUse"></p>
         </div>
-        <div class="ty-demo">
+        <div class="ty-demo" id="tyDemo">
           <p class="ty-big" id="tyBig">灰燼生花</p>
           <p class="ty-en">Ashes into Bloom</p>
           <p class="ty-body">祈願之後，香灰被好好收下，成為下一朵花的養分。</p>
@@ -81,54 +144,54 @@
     </div>
   </section>
 
-  <!-- 設計項目 -->
+  <!-- 五、設計項目 -->
   <section class="works" data-tone="dark">
     <div class="wrap">
       <p class="eyebrow"><span>設計項目</span><em>Deliverables</em></p>
-      <h2 class="h2 reveal">一個循環，七件設計。</h2>
+      <h2 class="h2 reveal">一個循環，八件設計。</h2>
+      <p class="how">用類別篩選，點卡片看規格與設計重點</p>
+      <div class="wk-f" id="wkF" role="group" aria-label="篩選設計項目"></div>
       <div class="wk" id="wk"></div>
     </div>
+    <dialog class="wk-dlg" id="wkDlg" aria-label="設計項目說明">
+      <button class="wk-x" id="wkX" aria-label="關閉">×</button>
+      <div class="wk-dbody" id="wkBody"></div>
+    </dialog>
   </section>
 
-  <!-- 研究 -->
+  <!-- 六、研究 -->
   <section class="research light" data-tone="light">
-    <div class="wrap rs-grid">
-      <div>
-        <p class="eyebrow"><span>研究</span><em>Research</em></p>
-        <h2 class="h2 reveal">四個研究目的</h2>
-        <ol class="aims">
-          <li class="reveal"><b>01</b><div><h3>延長生命週期</h3><p>運用循環設計，把祭祀後的香灰重新再製。</p></div></li>
-          <li class="reveal"><b>02</b><div><h3>開發再利用產品</h3><p>設計具除味、調濕功能的淨化塊與天然驅蟲粉，驗證可行性。</p></div></li>
-          <li class="reveal"><b>03</b><div><h3>建立完整循環</h3><p>從回收、再製、使用到回歸自然，實踐永續循環。</p></div></li>
-          <li class="reveal"><b>04</b><div><h3>連結信仰文化</h3><p>結合神明意象與包裝設計，讓更多人認識香灰再利用。</p></div></li>
-        </ol>
-      </div>
-      <div>
-        <h3 class="h3 reveal">對象</h3>
-        <div class="ta">
-          <div class="reveal"><small>主要對象</small><b>40–60 歲</b><p>有固定拜拜習慣、重視家庭平安，也在意生活環境與居家氣味的族群。</p></div>
-          <div class="reveal"><small>次要對象</small><b>文創・香氛使用者</b><p>喜歡具有文化故事的生活小物，願意為設計與永續理念買單的年輕族群。</p></div>
-        </div>
-        <h3 class="h3 reveal" style="margin-top:50px">資料來源</h3>
-        <ul class="refs reveal">
-          <li>環境部，線香、紙錢使用量與祭祀灰渣相關資料。</li>
-          <li>中央研究院社會學研究所（2021），臺灣民眾宗教信仰相關調查。</li>
-          <li>美國國務院（2023），國際宗教自由報告－臺灣部分。</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 團隊 -->
-  <section class="team" data-tone="dark">
     <div class="wrap">
-      <p class="eyebrow"><span>團隊</span><em>Team</em></p>
-      <div class="tm" id="tm">
-        <div class="reveal"><b>李昕璇</b><span>Designer</span></div>
-        <div class="reveal"><b>俞婷枚</b><span>Designer</span></div>
-        <div class="reveal"><b>梁妤婕</b><span>Designer</span></div>
+      <p class="eyebrow"><span>研究</span><em>Research</em></p>
+      <h2 class="h2 reveal">四個研究目的</h2>
+      <p class="how">點一個目的，右邊的插圖頁會翻到對應說明</p>
+      <div class="rs-grid">
+        <ol class="aims" id="aims">
+          <li><button class="on" data-i="0"><b>01</b><span><strong>延長生命週期</strong><em>運用循環設計，把祭祀後的香灰重新再製。</em></span></button></li>
+          <li><button data-i="1"><b>02</b><span><strong>開發再利用產品</strong><em>設計具除味、調濕功能的淨化塊與天然驅蟲粉，驗證可行性。</em></span></button></li>
+          <li><button data-i="2"><b>03</b><span><strong>建立完整循環</strong><em>從回收、再製、使用到回歸自然，實踐永續循環。</em></span></button></li>
+          <li><button data-i="3"><b>04</b><span><strong>連結信仰文化</strong><em>結合神明意象與包裝設計，讓更多人認識香灰再利用。</em></span></button></li>
+        </ol>
+        <div class="plate" id="aimPlate" aria-live="polite"></div>
       </div>
-      <p class="tm-sch reveal">中國科技大學　視覺傳達設計系　第二十一屆畢業專題</p>
+
+      <div class="ta-wrap">
+        <div>
+          <h3 class="h3 reveal">對象</h3>
+          <p class="muted">切換兩種對象，看他們會在什麼情境遇見灰燼生花。</p>
+          <div class="ta-sw" id="taSw" role="tablist">
+            <button role="tab" class="on" data-i="0"><small>主要對象</small><b>40–60 歲</b></button>
+            <button role="tab" data-i="1"><small>次要對象</small><b>文創・香氛使用者</b></button>
+          </div>
+          <h3 class="h3 reveal" style="margin-top:44px">資料來源</h3>
+          <ul class="refs reveal">
+            <li>環境部，線香、紙錢使用量與祭祀灰渣相關資料。</li>
+            <li>中央研究院社會學研究所（2021），臺灣民眾宗教信仰相關調查。</li>
+            <li>美國國務院（2023），國際宗教自由報告－臺灣部分。</li>
+          </ul>
+        </div>
+        <div class="ta-card" id="taCard" aria-live="polite"></div>
+      </div>
     </div>
   </section>
 
@@ -136,6 +199,6 @@
 </main>
 <script src="js/common.js?v=1214h"></script>
 <script src="js/kit.js?v=1214e"></script>
-<script src="js/about.js?v=1214b"></script>
+<script src="js/about.js?v=1214c"></script>
 </body>
 </html>
